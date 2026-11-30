@@ -1,0 +1,1216 @@
+---
+import BlogLayout from "../layouts/BlogLayout.astro";
+import Icon from "../components/Icon.astro";
+
+const skillGroups = [
+  {
+    label: "AI Systems & Harness Engineering",
+    items: [
+      "AI Software Factories",
+      "Multi-Agent Orchestration",
+      "Harness & Prompt Optimization",
+      "Context Engineering",
+      "Versioned Skills & Guardrails",
+      "MCP",
+      "Claude Code",
+      "Codex",
+      "Cross-Model Reviews",
+    ],
+  },
+  {
+    label: "Frontend & Mobile",
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "React 19",
+      "Next.js 15",
+      "TanStack Start",
+      "Tailwind CSS",
+      "Base UI",
+      "Radix",
+      "GraphQL",
+      "Apollo",
+      "React Query",
+      "Jotai",
+      "Redux",
+      "SwiftUI",
+      "Kotlin / Jetpack Compose",
+    ],
+  },
+  {
+    label: "Backend & Data",
+    items: [
+      "Go",
+      "Node.js",
+      "Ruby on Rails",
+      "Rust",
+      "tRPC",
+      "GraphQL",
+      "REST APIs",
+      "Cloud Spanner",
+      "ClickHouse",
+      "PostgreSQL",
+      "Redis",
+      "SQLite",
+      "Drizzle ORM",
+      "Cloudflare Workers & Durable Objects",
+    ],
+  },
+  {
+    label: "Infrastructure, Testing & Analytics",
+    items: [
+      "Docker",
+      "Turborepo",
+      "Turbopack",
+      "Vite",
+      "Terraform",
+      "GitHub Actions",
+      "Stripe",
+      "Playwright",
+      "Jest",
+      "React Testing Library",
+      "Cypress",
+      "RSpec",
+      "Storybook",
+      "Highcharts",
+      "AG Grid",
+      "PostHog",
+      "Sentry",
+    ],
+  },
+];
+---
+
+<BlogLayout
+  title="Résumé"
+  description="Staff Software Engineer II at Harness (acquired Augment Code). Full-stack systems, AI platforms & harnesses."
+>
+  <section class="page-shell resume-shell">
+    <header class="page-intro resume-intro">
+      <p class="paper-strip">Résumé · Josh Hamilton</p>
+      <h1 class="display">
+        Josh Hamilton.<br /><em>Staff Software Engineer II.</em>
+      </h1>
+      <p class="resume-summary">
+        Staff software engineer with <strong>10+ years</strong> shipping
+        full-stack platforms, data-intensive web apps, and AI coding systems.
+        Deep expertise building <strong>AI software factories</strong> and
+        <strong>optimizing agent harnesses</strong> via expert prompting,
+        context engineering, versioned skills, MCP boundaries, and verification
+        loops—end-to-end across Cloud Spanner, Go, ClickHouse, and React 19.
+      </p>
+
+      <div class="resume-actions">
+        <a
+          href="/resume.pdf"
+          download="Josh-Hamilton-Resume.pdf"
+          class="btn btn-accent"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" x2="12" y1="15" y2="3"></line>
+          </svg>
+          Download PDF
+        </a>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          class="btn"
+        >
+          View PDF
+          <Icon name="external" />
+        </a>
+        <button type="button" class="btn btn-ghost" data-print-resume>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path
+              d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+            ></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          Print
+        </button>
+      </div>
+
+      <ul class="resume-contact" aria-label="Contact links">
+        <li>Tulsa, OK</li>
+        <li>
+          <a href="tel:+19189382530">+1-918-938-2530</a>
+        </li>
+        <li>
+          <a href="mailto:nearbycoder@gmail.com">nearbycoder@gmail.com</a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/nearbycoder"
+            target="_blank"
+            rel="noreferrer"
+          >
+            github.com/nearbycoder ↗
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/joshuahamilton1/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            linkedin.com/in/joshuahamilton1 ↗
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <div class="resume-layout">
+      <nav class="resume-nav" aria-label="Résumé sections">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#ai-and-open-source" class="nav-link">AI &amp; Open Source</a>
+        <a href="#skills" class="nav-link">Technical Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <div class="resume-nav-meta">
+          <a href="/resume.pdf" download="Josh-Hamilton-Resume.pdf">
+            PDF edition ↓
+          </a>
+          <a href="/about">Full story →</a>
+        </div>
+      </nav>
+
+      <div class="resume-body">
+        <!-- EXPERIENCE -->
+        <section class="resume-section" id="experience">
+          <h2 class="resume-heading">Experience</h2>
+
+          <div class="role-list">
+            <!-- HARNESS / AUGMENT CODE -->
+            <article class="role-card role-card-featured">
+              <header class="role-head">
+                <div>
+                  <h3 class="role-company">
+                    <a
+                      href="https://www.harness.io/"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-link">Harness</a
+                    ><span class="role-note">
+                      {" "}(acquired <a
+                        href="https://www.harness.io/blog/harness-acquires-augment-code-cosmos"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="inline-link">Augment Code</a
+                      >) · Remote</span
+                    >
+                  </h3>
+                  <div class="role-track">
+                    <div class="role-track-row">
+                      <span class="role-title">
+                        Staff Software Engineer II <span>· Harness</span>
+                      </span>
+                      <span class="role-date">Oct 2026 – Present</span>
+                    </div>
+                    <div class="role-track-row">
+                      <span class="role-title">
+                        Member of Technical Staff{" "}
+                        <span>
+                          ·{" "}
+                          <a
+                            href="https://www.augmentcode.com/"
+                            target="_blank"
+                            rel="noreferrer"
+                            class="inline-link"
+                          >
+                            Augment Code
+                          </a>{" "}
+                          (Cosmos)
+                        </span>
+                      </span>
+                      <span class="role-date">Mar 2026 – Sep 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <p class="role-context">
+                Code owner across web and backend services for{" "}
+                <strong>Cosmos</strong>, an AI coding platform where engineering
+                teams run, automate, and manage software agents from data model
+                and API design through production rollout.
+              </p>
+
+              <ul class="role-bullets">
+                <li>
+                  <strong>Event-driven agent automations:</strong> Launched
+                  automations enabling teams to trigger coding agents from
+                  GitHub, Linear, Slack, PagerDuty, webhooks, or schedules,
+                  define per-trigger conditions, and inspect individual runs.
+                </li>
+                <li>
+                  <strong>Enterprise shared workspaces:</strong> Designed the
+                  Cloud Spanner schema, Go services, and React UI to organize
+                  agents, environments, secrets, and integrations across
+                  workspaces while preserving access controls; rolled out to all
+                  tenants.
+                </li>
+                <li>
+                  <strong>Versioned Skills Library &amp; harness workflows:</strong>{" "}
+                  Built an end-to-end Skills Library across web, CLI, and agent
+                  runtime so teams import GitHub workflows, share prompt/tool
+                  patterns, pin exact versions to agents, and track usage.
+                </li>
+                <li>
+                  <strong>Multi-channel notification platform:</strong> Shipped
+                  user-configurable alerts across in-app, email, Slack, and
+                  browser push for agent and automation events, backed by
+                  batched digests and resilient workers that recover interrupted
+                  sends.
+                </li>
+                <li>
+                  <strong>Full-stack performance optimization:</strong> Cut
+                  compressed web app startup JavaScript by <strong>24%</strong>{" "}
+                  and eliminated ~<strong>100 sequential authorization calls</strong>{" "}
+                  per page when loading 100 shared agent sessions.
+                </li>
+                <li>
+                  <strong>Enterprise admin &amp; frontend architecture:</strong>{" "}
+                  Built AI credit dashboards (by user, model, and day) and
+                  fleet-wide model controls; standardized shared React
+                  primitives and migrated ~37 dropdowns from Radix to Base UI.
+                </li>
+                <li>
+                  <strong>Velocity, mobile &amp; verification demos:</strong>{" "}
+                  Authored <strong>714 merged PRs</strong> and reviewed{" "}
+                  <strong>452 merged PRs</strong> across Augment; prototyped
+                  SwiftUI (iOS) and Jetpack Compose (Android) streaming clients;
+                  produced narrated verification demos spanning PR/CI triage
+                  through compiling, flashing, and testing firmware on physical
+                  ESP32 boards.
+                </li>
+              </ul>
+            </article>
+
+            <!-- TOKEN TERMINAL -->
+            <article class="role-card">
+              <header class="role-head">
+                <div>
+                  <h3 class="role-company">
+                    <a
+                      href="https://tokenterminal.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-link"
+                    >
+                      Token Terminal
+                    </a>
+                    <span class="role-note"> · Remote</span>
+                  </h3>
+                  <p class="role-title">Staff Software Engineer</p>
+                </div>
+                <span class="role-date">2024 – Feb 2026</span>
+              </header>
+              <ul class="role-bullets">
+                <li>
+                  Architected a full-stack analytics dashboard with
+                  drag-and-drop widgets, real-time chart building, and
+                  collaborative editing using React 19, Next.js 15, and
+                  GridStack.
+                </li>
+                <li>
+                  Led the migration to React 19, Next.js 15, Turbopack, and a
+                  Turborepo monorepo architecture, modernizing build pipelines
+                  and shared packages across the engineering team.
+                </li>
+                <li>
+                  Migrated high-volume analytics queries from PostgreSQL to
+                  ClickHouse, substantially accelerating query performance
+                  across large financial datasets.
+                </li>
+                <li>
+                  Built a market screener with sortable columns, pagination,
+                  saved presets, and Redis caching with distributed locks.
+                </li>
+                <li>
+                  Implemented Stripe subscription billing with usage tracking
+                  and plan-based feature gating; developed interactive charts,
+                  sparklines, and filterable tables with Highcharts and AG Grid.
+                </li>
+                <li>
+                  Built a custom Chrome DevTools extension inspecting ClickHouse
+                  queries and tRPC calls to speed up team debugging.
+                </li>
+              </ul>
+            </article>
+
+            <!-- FIREHYDRANT -->
+            <article class="role-card">
+              <header class="role-head">
+                <div>
+                  <h3 class="role-company">
+                    <a
+                      href="https://firehydrant.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-link"
+                    >
+                      FireHydrant
+                    </a>
+                    <span class="role-note"> · Remote</span>
+                  </h3>
+                  <p class="role-title">Staff Software Engineer</p>
+                </div>
+                <span class="role-date">2021 – 2024</span>
+              </header>
+              <ul class="role-bullets">
+                <li>
+                  Developed and maintained the Design System powering
+                  FireHydrant’s core incident management web application.
+                </li>
+                <li>
+                  Led the frontend migration from Ruby on Rails views to React,
+                  simplifying state from Redux to Context API with caching;
+                  architected a composable interface for third-party integration
+                  setup.
+                </li>
+                <li>
+                  Extended FireHydrant’s open-source Go Terraform provider (<a
+                    href="https://github.com/freshworks-oss/terraform-provider-firehydrant/pulls?q=is%3Apr+author%3Anearbycoder+is%3Amerged"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-link inline-code"
+                    >terraform-provider-firehydrant</a
+                  >, 8 merged PRs) with runbook rules, repeat intervals, owner
+                  assignment, team memberships, and user/schedule data, plus
+                  Opsgenie import in <a
+                    href="https://github.com/freshworks-oss/signals-migrator/pull/2"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-link inline-code">signals-migrator</a
+                  >.
+                </li>
+              </ul>
+            </article>
+
+            <!-- KODABLE -->
+            <article class="role-card">
+              <header class="role-head">
+                <div>
+                  <h3 class="role-company">
+                    <a
+                      href="https://www.kodable.com/"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-link"
+                    >
+                      Kodable
+                    </a>
+                    <span class="role-note"> · Remote</span>
+                  </h3>
+                  <p class="role-title">Senior Full Stack Engineer</p>
+                </div>
+                <span class="role-date">2020 – 2021</span>
+              </header>
+              <ul class="role-bullets">
+                <li>
+                  Rebuilt the parent dashboard from AngularJS to React backed by
+                  a Grape Ruby REST API.
+                </li>
+                <li>
+                  Optimized database architecture and query performance to
+                  handle severe traffic spikes during annual Hour of Code week.
+                </li>
+              </ul>
+            </article>
+
+            <!-- TEMPEST -->
+            <article class="role-card">
+              <header class="role-head">
+                <div>
+                  <h3 class="role-company">
+                    Tempest
+                    <span class="role-note"> · Remote</span>
+                  </h3>
+                  <p class="role-title">Lead Product Engineer</p>
+                </div>
+                <span class="role-date">2019 – 2020</span>
+              </header>
+              <ul class="role-bullets">
+                <li>
+                  Led a team of 3 engineers building a modern digital recovery
+                  program platform from architecture through launch.
+                </li>
+                <li>
+                  Transitioned the Ruby on Rails API to GraphQL and built a
+                  reusable component library documented in Storybook.
+                </li>
+                <li>
+                  Integrated Stripe subscription billing alongside third-party
+                  platforms including Absorb LMS and Salesforce.
+                </li>
+              </ul>
+            </article>
+
+            <!-- KAZOO HR -->
+            <article class="role-card">
+              <header class="role-head">
+                <div>
+                  <h3 class="role-company">
+                    Kazoo HR
+                    <span class="role-note">
+                      (formerly YouEarnedIt) · Remote
+                    </span>
+                  </h3>
+                  <p class="role-title">Lead Full Stack Engineer</p>
+                </div>
+                <span class="role-date">2018 – 2019</span>
+              </header>
+              <ul class="role-bullets">
+                <li>
+                  Led two squads of 5 engineers delivering rewards and
+                  recognition features for an enterprise employee engagement
+                  platform.
+                </li>
+                <li>
+                  Transitioned legacy REST APIs to GraphQL and re-architected
+                  the React frontend with Apollo Client; led{" "}
+                  <a
+                    href="https://github.com/youearnedit/YEI-lunchnlearn/issues?q=author%3Anearbycoder"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-link"
+                  >
+                    engineering talks
+                  </a>{" "}
+                  on GraphQL, Apollo, and React Hooks.
+                </li>
+              </ul>
+            </article>
+
+            <!-- EARLIER ROLES -->
+            <div class="resume-grid-2">
+              <article class="role-card role-card-compact">
+                <header class="role-head">
+                  <div>
+                    <h3 class="role-company">
+                      <a
+                        href="https://madebymunsters.com/"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="inline-link"
+                      >
+                        Made by Munsters
+                      </a>
+                    </h3>
+                    <p class="role-title">Full Stack Developer</p>
+                  </div>
+                  <span class="role-date">2016 – 2018</span>
+                </header>
+                <ul class="role-bullets">
+                  <li>
+                    Built SPAs in React, Angular, and Vue (including apps for
+                    MLB and ESPN) backed by RSpec-tested Rails APIs.
+                  </li>
+                  <li>
+                    Shipped OSS Rails/Angular tools (<a
+                      href="https://github.com/MadeByMunstersLLC/fuel/pulls?q=is%3Apr+author%3Anearbycoder+is%3Amerged"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-link inline-code">fuel</a
+                    >, <a
+                      href="https://github.com/MadeByMunstersLLC/angular-waiting-button"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-link inline-code">angular-waiting-button</a
+                    >) and mentored junior developers.
+                  </li>
+                </ul>
+              </article>
+
+              <article class="role-card role-card-compact">
+                <header class="role-head">
+                  <div>
+                    <h3 class="role-company">
+                      <a
+                        href="https://fabricut.com/"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="inline-link"
+                      >
+                        Fabricut Inc
+                      </a>
+                    </h3>
+                    <p class="role-title">Web Developer</p>
+                  </div>
+                  <span class="role-date">2015 – 2016</span>
+                </header>
+                <ul class="role-bullets">
+                  <li>
+                    Migrated legacy PHP ecommerce tooling to Ruby on Rails and
+                    AngularJS.
+                  </li>
+                  <li>
+                    Owned relational database schema design, indexing, and
+                    production data migrations.
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI SOFTWARE FACTORIES & SELECTED OPEN SOURCE -->
+        <section class="resume-section" id="ai-and-open-source">
+          <h2 class="resume-heading">
+            AI Software Factories &amp; Selected Open Source
+          </h2>
+          <div class="resume-grid-2">
+            <article class="showcase-card">
+              <div class="showcase-head">
+                <h3>Multi-Agent Software Factory</h3>
+                <a
+                  href="/articles/orchestrating-15-games-with-t3-code"
+                  class="showcase-link"
+                >
+                  Case study →
+                </a>
+              </div>
+              <p>
+                Engineered an autonomous software factory over T3 Code’s MCP
+                orchestrator: JSON prompt briefs, isolated git worktrees,
+                verification gates, and scheduled check-ins driving{" "}
+                <strong>210 parallel sessions</strong> and{" "}
+                <strong>1,475 verified commits</strong> across 15{" "}
+                <a href="/games" class="inline-link">
+                  game repositories
+                </a>
+                .
+              </p>
+              <div class="showcase-links">
+                <a href="/articles/orchestrating-15-games-with-t3-code">
+                  Read writeup →
+                </a>
+                <a href="/games">Browse games →</a>
+              </div>
+            </article>
+
+            <article class="showcase-card">
+              <div class="showcase-head">
+                <h3>Clank &amp; SoloAgent</h3>
+                <a
+                  href="https://github.com/nearbycoder/clank.run"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="showcase-link"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+              <p>
+                Built{" "}
+                <a href="/projects/clank-run" class="inline-link">
+                  <strong>Clank</strong>
+                </a>
+                , a TypeScript framework compiling typed server actions into
+                reactive web UIs and authenticated MCP servers, plus{" "}
+                <a href="/projects/soloagent" class="inline-link">
+                  <strong>SoloAgent</strong>
+                </a>
+                , a local Electron/React AI harness for context shaping,
+                streaming tool traces, PTY terminals, and git diffs.
+              </p>
+              <div class="showcase-links">
+                <a href="/projects/clank-run">Clank story →</a>
+                <a href="/projects/soloagent">SoloAgent story →</a>
+              </div>
+            </article>
+
+            <article class="showcase-card">
+              <div class="showcase-head">
+                <h3>Dex &amp; AGMX</h3>
+                <a
+                  href="https://github.com/nearbycoder/dex"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="showcase-link"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+              <p>
+                Created{" "}
+                <a href="/projects/dex" class="inline-link">
+                  <strong>Dex</strong>
+                </a>
+                , a Cloudflare Durable Objects AI agent platform with generative
+                UI, live per-chat cloud VMs, and skills/MCP support, plus{" "}
+                <a href="/projects/agmx-io" class="inline-link">
+                  <strong>AGMX</strong>
+                </a>
+                , open-source agent email inboxes with signed webhooks,
+                prompt-injection defense, and approval gates.
+              </p>
+              <div class="showcase-links">
+                <a href="/projects/dex">Dex story →</a>
+                <a href="/projects/agmx-io">AGMX story →</a>
+              </div>
+            </article>
+
+            <article class="showcase-card">
+              <div class="showcase-head">
+                <h3>AGFS &amp; Ferravex</h3>
+                <a
+                  href="https://github.com/nearbycoder/ferravex"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="showcase-link"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+              <p>
+                Built{" "}
+                <a href="/projects/agfs-dev" class="inline-link">
+                  <strong>AGFS</strong>
+                </a>
+                , a remote agent artifact filesystem and CLI turning cloud
+                screenshots, logs, and builds into one-command signed share
+                links, and{" "}
+                <a href="/projects/ferravex" class="inline-link">
+                  <strong>Ferravex</strong>
+                </a>
+                , a zero-dependency Rust 2D/3D WASM/WebGL2 game engine powering
+                39 browser games.
+              </p>
+              <div class="showcase-links">
+                <a href="/projects/agfs-dev">AGFS story →</a>
+                <a href="/projects/ferravex">Ferravex story →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section class="resume-section" id="skills">
+          <h2 class="resume-heading">Technical Skills</h2>
+          <div class="resume-grid-2">
+            {
+              skillGroups.map((group) => (
+                <div class="skill-panel">
+                  <h3>{group.label}</h3>
+                  <ul class="skill-tags">
+                    {group.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="resume-section" id="education">
+          <h2 class="resume-heading">Education</h2>
+          <div class="role-card">
+            <div class="role-head">
+              <div>
+                <h3 class="role-company">University of Phoenix</h3>
+                <p class="role-title">
+                  Bachelor of Science, Computer Software Engineering
+                </p>
+              </div>
+              <span class="role-date">2012</span>
+            </div>
+          </div>
+
+          <div class="resume-footer-cta">
+            <p>Need an offline or ATS-ready copy?</p>
+            <a
+              href="/resume.pdf"
+              download="Josh-Hamilton-Resume.pdf"
+              class="btn btn-accent"
+            >
+              Download PDF résumé
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document
+      .querySelector<HTMLButtonElement>("[data-print-resume]")
+      ?.addEventListener("click", () => window.print());
+  </script>
+</BlogLayout>
+
+<style>
+  .resume-shell {
+    padding-bottom: 72px;
+  }
+
+  .resume-summary {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 380;
+    line-height: 1.65;
+    color: var(--fg-muted);
+    max-width: 740px;
+  }
+
+  .resume-summary strong {
+    color: var(--fg);
+    font-weight: 560;
+  }
+
+  .resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 4px;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+  }
+
+  .resume-contact a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+    text-underline-offset: 4px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .resume-contact a:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent-ink);
+  }
+
+  .resume-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 44px;
+  }
+
+  .resume-nav {
+    position: sticky;
+    top: 108px;
+    align-self: start;
+    display: grid;
+    gap: 10px;
+  }
+
+  .resume-nav-meta {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .resume-nav-meta a:hover {
+    color: var(--accent-ink);
+  }
+
+  .resume-body {
+    min-width: 0;
+  }
+
+  .resume-section + .resume-section {
+    margin-top: 56px;
+  }
+
+  .resume-heading {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role-list {
+    display: grid;
+    gap: 20px;
+  }
+
+  .role-card {
+    padding: 24px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--border-dim);
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    min-width: 0;
+  }
+
+  .role-card-featured {
+    border-color: color-mix(in srgb, var(--accent-ink) 32%, var(--border));
+  }
+
+  .role-card-compact {
+    padding: 20px 22px;
+  }
+
+  .role-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .role-head > div {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .role-company {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 460;
+    line-height: 1.25;
+    color: var(--fg);
+  }
+
+  .role-note {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--fg-muted);
+  }
+
+  .role-title {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+  }
+
+  .role-title span {
+    font-weight: 400;
+    color: var(--fg-dim);
+  }
+
+  .role-track {
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .role-track-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .role-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent-ink) 26%, transparent);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .role-context {
+    margin-top: 14px;
+    padding-left: 14px;
+    border-left: 2px solid color-mix(in srgb, var(--accent-ink) 45%, var(--border));
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--fg-muted);
+  }
+
+  .role-context strong {
+    color: var(--fg);
+    font-weight: 560;
+  }
+
+  .role-bullets {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .role-bullets li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+  }
+
+  .role-bullets li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--fg-dim);
+  }
+
+  .role-bullets strong {
+    color: var(--fg);
+    font-weight: 560;
+  }
+
+  .inline-link {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .inline-link:hover {
+    color: var(--accent-ink);
+    text-decoration-color: var(--accent-ink);
+  }
+
+  .inline-code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+  }
+
+  .resume-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border-dim);
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    min-width: 0;
+  }
+
+  .showcase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .showcase-head h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 460;
+    line-height: 1.25;
+    color: var(--fg);
+  }
+
+  .showcase-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-ink);
+    white-space: nowrap;
+  }
+
+  .showcase-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .showcase-card p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+    margin: 0;
+  }
+
+  .showcase-card p strong {
+    color: var(--fg);
+    font-weight: 560;
+  }
+
+  .showcase-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+
+  .showcase-links a {
+    color: var(--fg);
+    transition: color 0.2s ease;
+  }
+
+  .showcase-links a:hover {
+    color: var(--accent-ink);
+  }
+
+  .skill-panel {
+    padding: 20px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border-dim);
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    min-width: 0;
+  }
+
+  .skill-panel h3 {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-tags li {
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: var(--fg);
+    background: var(--surface-2);
+    border: 1px solid var(--border-dim);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .resume-footer-cta {
+    margin-top: 24px;
+    padding: 22px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--glass-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .resume-footer-cta p {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--fg);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .resume-layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .resume-nav {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-nav-meta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .resume-grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .role-card {
+      padding: 18px 18px;
+    }
+
+    .resume-footer-cta {
+      padding: 18px;
+    }
+  }
+
+  @media print {
+    :global(.site-header),
+    :global(.section-nav),
+    :global(.site-footer),
+    :global(.reading-progress-ribbon),
+    .resume-actions,
+    .resume-nav,
+    .resume-footer-cta,
+    .showcase-links {
+      display: none !important;
+    }
+
+    .resume-shell {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    .resume-layout {
+      grid-template-columns: 1fr !important;
+      margin-top: 20px !important;
+    }
+
+    .role-card,
+    .showcase-card,
+    .skill-panel {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+  }
+</style>

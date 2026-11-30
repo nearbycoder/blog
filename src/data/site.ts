@@ -34,6 +34,7 @@ export const site = {
     { label: "Reading list", href: "/reading-list" },
     { label: "Lab", href: "/lab" },
     { label: "Now", href: "/now" },
+    { label: "Resume", href: "/resume" },
     { label: "Postmortems", href: "/postmortems" },
   ],
   /**
@@ -89,6 +90,7 @@ export const site = {
       home: "/about",
       links: [
         { href: "/about", note: "Background and work history" },
+        { href: "/resume", note: "Interactive résumé and PDF download" },
         { href: "/now", note: "What I’m focused on lately" },
         { href: "/uses", note: "Hardware, software, and AI tools" },
         { href: "/subscribe", note: "New posts by email" },

@@ -245,7 +245,7 @@ function sectionFor(path) {
   if (path === "/") return "Nearby Atelier · Tulsa, Oklahoma";
   const read = ["/articles", "/start-here", "/topics", "/archive", "/discover", "/search", "/reading-list", "/glossary"];
   const workshop = ["/projects", "/games", "/layoff", "/lab", "/postmortems", "/technologies"];
-  const about = ["/about", "/now", "/uses", "/subscribe", "/feeds"];
+  const about = ["/about", "/resume", "/now", "/uses", "/subscribe", "/feeds"];
   const label = path.startsWith("/articles/")
     ? "Essays"
     : path.startsWith("/projects/")
@@ -288,7 +288,7 @@ export function cardArt(pathname) {
   if (shots[0] || articleArt)
     return { kind: "cover", srcs: [shots[0] ?? articleArt.src] };
   if (projectShot) return { kind: "vitrine", srcs: [projectShot] };
-  if (path === "/" || path.startsWith("/about"))
+  if (path === "/" || path.startsWith("/about") || path.startsWith("/resume"))
     return { kind: "portrait", srcs: [PORTRAIT] };
   return { kind: "silk", srcs: [] };
 }

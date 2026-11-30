@@ -51,6 +51,7 @@ test("every page has one heading, a social card, and local links that resolve", 
 const samples = [
   "/",
   "/about/",
+  "/resume/",
   "/articles/",
   "/articles/building-agfs-dev-on-my-wifes-green-macbook-neo-with-ai/",
   "/projects/",
