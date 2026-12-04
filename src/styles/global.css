@@ -2233,6 +2233,12 @@ a.chip:hover {
   font-size: inherit;
   letter-spacing: inherit;
 }
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 20px;
+}
 .footer-intro .text-link > .icon {
   margin-right: 4px;
 }
@@ -2250,7 +2256,7 @@ a.chip:hover {
     justify-content: space-between;
     gap: 24px;
   }
-  .footer-intro .text-link {
+  .footer-actions {
     margin-top: 0;
   }
 }
@@ -3994,7 +4000,7 @@ a.chip:hover {
   .footer-intro {
     display: block;
   }
-  .footer-intro .text-link {
+  .footer-actions {
     margin-top: 14px;
   }
   .footer-bottom > p:nth-child(2) {

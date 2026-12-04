@@ -12,6 +12,7 @@ export const site = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/joshuahamilton1/" },
     { label: "Instagram", url: "https://www.instagram.com/nearbycoder/" },
   ],
+  coffee: "https://buymeacoffee.com/nearbycoder",
   nav: [
     { label: "Start here", href: "/start-here" },
     { label: "About", href: "/about" },

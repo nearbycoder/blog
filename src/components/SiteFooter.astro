@@ -22,9 +22,17 @@ const groups = sections.map((section) => ({
           <p class="footer-coords">
             <BrandMark class="footer-mark" /> Nearby Atelier · Tulsa, OK
           </p>
-        </div><a href="/subscribe" class="text-link mt-5"
-          ><Icon name="rss" /> Follow along</a
-        >
+        </div>
+        <div class="footer-actions">
+          <a href="/subscribe" class="text-link"
+            ><Icon name="rss" /> Follow along</a
+          ><a
+            href={site.coffee}
+            class="text-link"
+            target="_blank"
+            rel="noreferrer"><Icon name="coffee" /> Buy me a coffee</a
+          >
+        </div>
       </div>
       <nav class="footer-navigation" aria-label="Footer">
         {
