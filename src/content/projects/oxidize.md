@@ -96,7 +96,7 @@ Four more of the framework's features have specific jobs:
 
 ## How it was made
 
-All nine commits are dated December 1, 2026. The first holds a README and an icon, and the second adds the whole app, which started from Laravel's official starter project. The other seven fixed deployment and uploads, polished the phone layout, added message search, the logo and the share cards, and updated the README.
+The first nine commits are dated December 1, 2026. One holds a README and an icon, and the next adds the whole app, which started from Laravel's official starter project. The other seven fixed deployment and uploads, polished the phone layout, added message search, the logo and the share cards, and updated the README.
 
 ## Try it
 
