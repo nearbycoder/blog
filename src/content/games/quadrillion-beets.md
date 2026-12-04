@@ -31,7 +31,7 @@ imageCaption: "A Plucker and a Collector in the Hay Maze."
 demoVideos:
   - src: "https://nearbycoder.github.io/quadrillion-beets/trailer.mp4"
     title: "Trailer"
-    caption: "The game's 82-second trailer, in 1080p with sound. A single beet sprouts at sunrise, then whole fields do. Pitchforks, vacuums, robots and an airstrike clear them, followed by the locked gates, the cave, the glowing well and the Great Gate at night. It ends with the logo and one beet that turns out to be a screaming Mandrake. The footage was recorded in the game, and the video is served from the game's website."
+    caption: "The game's 82-second trailer, in 1080p with sound. A single beet sprouts at sunrise, then whole fields do. Pitchforks, vacuums, robots and an airstrike clear them, followed by a locked gate, the cave, the glowing well and the Great Gate at night. It ends with the logo and one beet that turns out to be a screaming Mandrake. The footage was recorded in the game, and the video is served from the game's website."
     poster: "/images/games/quadrillion-beets-trailer-poster.webp"
 ---
 
@@ -46,7 +46,7 @@ It recreates the mechanics of _Quadrillion Carrots_ with its own map, art, text 
 
 ## The farm
 
-The beets grow in 26 fields across eight areas. Sell every beet in a field and you get a reward: a key, a propeller for a robot, or a permanent bonus such as 3% more income.
+The beets grow in 26 fields across eight areas. Sell every beet in a field and you get a reward: a key, a propeller for a robot, or a permanent bonus such as 3% more income. A bonus only works in its own area until you've cleared every field there.
 
 Five locked gates divide the main island, and each needs its own key. Selling all 200 beets in the Sunken Garden earns you the first one.
 
@@ -135,8 +135,8 @@ A bot plays the game at high speed to check that it can be finished. In a run fo
 
 [Play it in your browser](https://nearbycoder.github.io/quadrillion-beets/play/) with a keyboard and mouse, an Xbox controller or a touchscreen. It downloaded about 44 MB in a test for this page, and it saves your farm in the browser.
 
-On a keyboard, WASD walks and Space jumps. The left mouse button uses your tool, and the right one picks up loose beets. E sells and opens things, and Tab opens the upgrades.
+On a keyboard, WASD walks and Space jumps. The left mouse button uses your tool, and the right one picks up loose beets. With bare hands, the left button does both. E sells and opens things, and Tab opens the upgrades.
 
 There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/quadrillion-beets/releases/latest). The Mac app is signed and notarized. If Windows shows a warning, choose More info, then Run anyway.
 
-[Browse the source on GitHub](https://github.com/nearbycoder/quadrillion-beets). The creation date shown here is the GitHub repository's UTC creation date. The pictures were captured for this page from the Linux release, running without a window on an AMD Radeon 8060S, then cropped or scaled down. The game's own test commands placed the camera, fixed the robots and released the Mandrake. The launcher, upgrade book and standing stones pictures use farms saved by the bot.
+[Browse the source on GitHub](https://github.com/nearbycoder/quadrillion-beets). The creation date shown here is the GitHub repository's UTC creation date. The trailer's still image comes from the game's website. The other pictures of the game were captured for this page from the Linux release, running without a window on an AMD Radeon 8060S, then cropped or scaled down. The six without on-screen text were made with the game's trailer recorder, which draws more detail than normal play and adds motion blur. The game's own test commands placed the camera, fixed the robots and released the Mandrake. The launcher, upgrade book and standing stones pictures use farms saved by the bot.
