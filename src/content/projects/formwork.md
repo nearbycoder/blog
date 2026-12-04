@@ -34,7 +34,7 @@ The templates are made with [Astro](https://astro.build) 7, which builds static 
 
 Each name links to a live demo. The businesses in the demos are made up, and so are their people, prices, reviews and legal text. All of that needs replacing before a site goes live.
 
-| Template                                                             | Made for                             | Business in the demo                     |
+| Template&nbsp;                                                       | Made for                             | Business in the demo                     |
 | -------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------- |
 | [Precedent](https://nearbycoder.github.io/formwork/demos/precedent/) | Law firms                            | Ashcombe & Vale                          |
 | [Pearl](https://nearbycoder.github.io/formwork/demos/pearl/)         | Dental and specialty clinics         | Seaglass Dental Studio                   |
@@ -121,7 +121,7 @@ Datum, for architects, has a small 3D model of each project in its demo, written
 
 ## How it's built
 
-Each template is a separate Astro project in TypeScript and plain CSS, with no UI framework, so you can copy one folder and ignore the rest. The text lives in Markdown, MDX and YAML files. The build checks each file against a schema, so a missing title or a misspelled option stops the build instead of reaching the site. It also makes a picture for each page, with [Satori](https://github.com/vercel/satori) and sharp, to show when someone shares the link. Contact forms run in a demo mode and send nothing until you connect them to a form service.
+Each template is a separate Astro project in TypeScript and plain CSS, with no UI framework, so you can copy one folder and ignore the rest. Most of the text lives in Markdown, MDX and YAML files, and a settings file holds the business's name, contact details and navigation links. The build checks each content file against a schema, so a missing title or an invalid value stops the build instead of reaching the site. It also makes a picture for each page, with [Satori](https://github.com/vercel/satori) and sharp, to show when someone shares the link. Contact forms run in a demo mode and send nothing until you connect them to a form service.
 
 The typefaces, 23 families in all, are open source. They come from [Fontsource](https://fontsource.org) packages and are served from the site itself, not from a font service.
 

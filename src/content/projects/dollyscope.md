@@ -46,14 +46,14 @@ It's MIT-licensed and builds on other open-source projects: [Rune](https://githu
 Dollyscope saves each recording as a folder of separate tracks that share a clock:
 
 - the screen, without the mouse pointer
-- your webcam, your microphone and your computer's sound, if you turned them on
+- your microphone and your computer's sound, unless you turn them off, and your webcam, if you turn it on
 - a log of pointer movement, clicks, key presses and changes on the screen
 
-<figure><picture><source srcset="/images/projects/dollyscope-home-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/dollyscope-home.webp" alt="Dollyscope's home screen. In the New recording panel, Display is selected, next to Window and Area. Under Audio & camera, Microphone and System audio are switched on and Camera is off. On the right, under Recordings, is one saved recording of 10 seconds, called Fernwork, Draft launch email." width="1325" height="660" loading="lazy" /></picture><figcaption>The home screen, with the demo recording saved. Each switch adds a track.</figcaption></figure>
+<figure><picture><source srcset="/images/projects/dollyscope-home-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/dollyscope-home.webp" alt="Dollyscope's home screen. In the New recording panel, Display is selected, next to Window and Area. Under Audio & camera, Microphone and System audio are switched on and Camera is off. On the right, under Recordings, is one saved recording of 10 seconds, called Fernwork, Draft launch email." width="1325" height="660" loading="lazy" /></picture><figcaption>The home screen, with the demo recording saved. Each of these switches adds a track.</figcaption></figure>
 
 The zooms, the pointer, the backdrop and the captions are added each time a frame is shown or exported. Your edits go in a file of their own, so the recording itself never changes.
 
-By default, the log names only special keys, such as Enter, and combinations that use Ctrl, Alt, Cmd or the Windows key. For any other key, it notes that one was pressed but not which. If you want every key named, turn on **Show all typing** before you record.
+Except on Linux with Wayland, the log covers clicks and keys in every app, even if you record only one window. By default, it names only special keys, such as Enter, and combinations that use Ctrl, Alt, Cmd or the Windows key. For any other key, it notes that one was pressed but not which. Characters typed with Option on a Mac or AltGr on Windows, such as @ on some keyboards, count as combinations. If you want every key named, turn on **Show all typing** before you record.
 
 ## Finding the zooms
 
@@ -103,7 +103,7 @@ Each system has its own code for recording the screen:
 
 - **macOS** uses ScreenCaptureKit, which needs the screen recording permission. Logging key presses needs Input Monitoring as well.
 - **Windows** uses Windows.Graphics.Capture, with no permission to grant.
-- **Linux** depends on the desktop. With X11, Dollyscope reads the screen directly. With Wayland, the desktop asks what to share, and apps can't see clicks or keys in other windows. Instead, Dollyscope assumes a click when the pointer rests while the screen near it changes, and it always draws the pointer as an arrow.
+- **Linux** depends on the desktop. With X11, Dollyscope reads the screen directly. With Wayland, the desktop asks what to share, and apps can't see clicks or keys in other windows. Instead, Dollyscope assumes a click when the pointer rests while the screen near it changes, and it draws the pointer as an arrow. If the desktop doesn't report where the pointer is, it can't do either.
 
 The effects, the editor and the export are shared, and one renderer draws both the preview and the exported video. GitHub Actions tests the app and builds its installers on all three systems with each push. The README notes that recording on Linux hasn't been tested on every desktop.
 

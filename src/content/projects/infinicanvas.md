@@ -43,7 +43,7 @@ Excalidraw provides the drawing tools, Mermaid import, and export to PNG, SVG an
 
 - **Private boards you can share.** To invite someone, the owner enters their email address, chooses editor or viewer, and sends them the link.
 - **Live editing.** Everyone on a board sees each other's pointers and changes as they happen.
-- **Comments and versions.** People can discuss a drawing in threads and save named versions of it. A board keeps its 12 newest versions, and restoring one saves the current drawing first.
+- **Comments and versions.** Everyone on a board can discuss the drawing in threads, and the owner and editors can save named versions of it. A board keeps its 12 newest versions, and restoring one saves the current drawing first.
 - **Starting points.** There are flowchart, mind map, kanban and architecture templates, and 12 symbols such as a database, a server rack and a UML class.
 - **A navigator.** It has an overview map, a search for objects, and a way to jump to exact coordinates.
 - **Twenty palettes.** Each comes in light and dark, and everyone picks their own. The colors saved in the drawing stay the same.
@@ -98,7 +98,7 @@ There are tools to list, create, read and rename boards, and one to draw on them
 
 - **All or nothing.** A call can hold up to 100 changes. If one is refused, none are made.
 - **Safe to retry.** If an agent isn't sure a call worked, it can send it again with the same `requestId`. For seven days, the board answers with the first result and doesn't draw anything twice.
-- **Checks for newer edits.** An agent can include the version of a shape it last read. If someone has changed the shape since, the call is refused.
+- **Checks for newer edits.** An agent can include the version of a shape it last read. If someone has changed the shape since, the call is refused. Changing only the text inside it usually doesn't count.
 
 An agent's changes go through the same room as everyone else's, so people with the board open see them right away.
 
@@ -121,7 +121,7 @@ The code went up in eight commits, all dated December 1, 2026. After a short REA
 
 Create an account at [infinicanvas.click](https://infinicanvas.click/) with an email address and a password. Then make a recovery code in **Account settings**, because there's no password reset by email.
 
-To connect an agent, add the MCP address to any client that supports remote servers. In the Codex CLI:
+To connect an agent, add the MCP address to any client that supports Streamable HTTP servers. In the Codex CLI:
 
 ```sh
 codex mcp add infinicanvas --url https://infinicanvas.click/mcp

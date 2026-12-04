@@ -47,7 +47,7 @@ Type a question such as “What did I spend on groceries in October vs September
 
 A rule-based parser reads the question first, looking for dates, amounts and the names of your own categories, merchants and accounts. If it understands too little and you've downloaded a language model, the model reads the question instead. The model can only fill in a form (what to measure, which dates, which of your categories or merchants), and it never writes SQL.
 
-Either way, Copperwick's own code writes the query and runs it on a separate, read-only connection. That connection can read two views, one of your transactions and one of your accounts, and nothing else. A test in the repository tries ten statements that it has to refuse:
+Either way, Copperwick's own code writes the query and runs it on a separate connection that can't change anything. That connection is also set up to read only two views, one of your transactions and one of your accounts. A test in the repository tries ten statements that it has to refuse:
 
 <figure><picture><source srcset="/images/projects/copperwick-read-only-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/copperwick-read-only.webp" alt="Rust code: a test named the_connection_cannot_write_or_read_other_tables. It opens a read-only connection and loops over ten SQL statements, among them DELETE FROM transactions, DROP TABLE transactions, PRAGMA query_only = OFF, ATTACH DATABASE and SELECT * FROM transactions, and asserts that each one fails." width="1080" height="789" loading="lazy" /></picture><figcaption>Most of the test, from <code>crates/cw-ask/src/exec.rs</code>.</figcaption></figure>
 
@@ -61,14 +61,14 @@ A review step comes before anything is saved. Rows that clearly repeat what's al
 
 ## Choosing categories
 
-For each new transaction, Copperwick tries four things in order:
+For each imported transaction, Copperwick tries four things in order:
 
 1. A rule you wrote, such as “payee contains cafe”.
 2. The category you've chosen for that merchant before.
 3. The bank's own category, if the file has one that matches yours.
 4. A small text classifier, if it's at least 60% sure.
 
-The classifier runs on your computer and needs no download. It starts with 254 built-in examples and learns from every category you choose, counting each choice four times as much as an example.
+The classifier runs on your computer and needs no download. It starts with 254 built-in examples and learns from the categories you choose, counting each choice four times as much as an example.
 
 <figure><picture><source srcset="/images/projects/copperwick-categorizer-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/copperwick-categorizer.webp" alt="Two cards. Rules: a bank description containing FARMERS MARKET is set to Groceries and renamed Saturday Farmers Market, with 28 matches, and a payee containing cafe is set to Coffee, with 94. On-device categorizer: Learned from 798 of your choices. Every time you change a category, Copperwick remembers that merchant and gets better at similar ones. Nothing is sent anywhere. A button reads Re-check uncategorized." width="508" height="380" loading="lazy" /></picture><figcaption>Two rules and the classifier's status, with sample data.</figcaption></figure>
 

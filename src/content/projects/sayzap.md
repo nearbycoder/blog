@@ -36,9 +36,9 @@ Sayzap is open source under the MIT license and written in Rust, with [Rune](htt
 
 ## Hold a key and talk
 
-The key is Right Option on a Mac and Right Ctrl on Windows and Linux, and you can change it. To talk hands-free, double-tap the key, and Sayzap listens until you tap it again, for up to 10 minutes. On Linux with Wayland, you hold a combination of keys instead.
+The key is Right Option on a Mac and Right Ctrl on Windows and Linux, and you can change it. To talk hands-free, double-tap the key, and Sayzap listens until you tap it again, for up to 10 minutes. On Linux with Wayland, Right Ctrl doesn't work, so choose a combination of keys to hold, or press Ctrl+Alt+Space to start and stop.
 
-The microphone opens as soon as the key goes down, so your first syllable isn't lost. If it was only a quick tap or a keyboard shortcut, the microphone closes again and nothing is typed.
+The microphone opens as soon as the key goes down, so your first syllable isn't lost. If it was only a quick tap or a quick keyboard shortcut, the microphone closes again and nothing is typed.
 
 While you talk, a small bar floats above your other windows with a waveform, a timer and the words so far. It never takes the keyboard focus, and clicks pass through it.
 
@@ -59,7 +59,7 @@ All but the last are for English only. A correction counts only when both words 
 
 <figure><picture><source srcset="/images/projects/sayzap-corrections-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/sayzap-corrections.webp" alt="Rust code: a test named same_kind_self_corrections_apply. Each line pairs a transcript with the text it should become. “We can ship it Tuesday, no wait, Wednesday.” becomes “We can ship it Wednesday.”, and “Let's meet at 3, sorry, 4pm.” becomes “Let's meet at 4pm.” After the comment “Not the same kind of word, or not clearly a correction: left alone”, four sentences stay as they are, among them “I'm sorry I mean it.”" width="1371" height="609" loading="lazy" /></picture><figcaption>From <code>crates/sayzap-core/src/cleanup.rs</code>. Each line has the transcript first, then the text it should become.</figcaption></figure>
 
-Next comes a style. There are six, and Sayzap picks one by app, such as Chat message in Slack and Email in Outlook. You can choose styles for other apps too.
+Next comes a style. There are six, and Sayzap picks one by app, such as Chat message in Slack and Email in Thunderbird. You can choose styles for other apps too. On Linux with Wayland, Sayzap usually can't tell which app you're using, so you get your default style.
 
 <figure><picture><source srcset="/images/projects/sayzap-styles-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/sayzap-styles.webp" alt="Six cards under Default style. Clean, marked Active: fixes punctuation, drops um and uh, applies your self-corrections, keeps your words. Email: a tidy email body with paragraphs. Chat message: short and natural, no stiff punctuation. Notes: crisp bullet points, one idea each. Code comment: concise technical text with identifiers kept exact. Verbatim, marked Instant: exactly what you said, lightly tidied, no AI rewrite." width="1440" height="538" loading="lazy" /></picture><figcaption>The six styles, with Clean as the default.</figcaption></figure>
 
@@ -82,7 +82,7 @@ It doesn't type while a password field is active on a Mac, or into an app that r
 
 ## What's stored and what goes online
 
-The recording stays in memory and is never written to disk. The text is saved: Sayzap keeps a history of your dictations in a plain text file on your computer, for 90 days unless you change that. You can search it, delete entries or turn it off.
+The recording stays in memory and is never written to disk. The text is saved: Sayzap keeps a history of your dictations in a plain text file on your computer, for 90 days unless you change that. Each entry has both the finished text and the original transcript, even if the text only reached the clipboard. You can search the history, delete entries or turn it off.
 
 <figure><picture><source srcset="/images/projects/sayzap-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/sayzap-history.webp" alt="Four dictations in the History screen, each tagged with an app and a style. Slack, Chat message: a note to Sam about a launch deck. Mail, Email: a short reply to Maria with a greeting and a sign-off. Code, Code comment: one line about retrying a request. Notes, Notes: a list of three tasks. Each has buttons to copy and delete it. Above them are a search box, the count 5 dictations and a Clear all button." width="1440" height="1094" loading="lazy" /></picture><figcaption>The history, with sample dictations in four styles.</figcaption></figure>
 

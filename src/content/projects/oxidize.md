@@ -54,7 +54,7 @@ The home page has two feeds. **Following** is newest first. **For you** takes th
 - Your own posts, and posts by people you follow, count 2.2 times as much.
 - The score drops as a post gets older.
 
-Replies are left out, and so are posts by anyone you've blocked or muted, or who has blocked you.
+Replies are left out, and so are posts by anyone you've blocked or muted, or who has blocked you, unless someone else reposts or quotes them.
 
 <figure>
   <picture><source srcset="/images/projects/oxidize-ranking-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/oxidize-ranking.webp" alt="Lines 67 to 89 of oxidize/src/actions/feeds.rs. For each post, the code adds up likes times 2, reposts times 4, replies times 3, quotes times 3.5 and bookmarks times 2.5, plus 1. It multiplies that by 2.2 if you follow the author or wrote the post, divides it by the age in hours plus 2, raised to the power 1.35, and then sorts the posts by score." width="1440" height="851" loading="lazy" /></picture>
@@ -63,12 +63,12 @@ Replies are left out, and so are posts by anyone you've blocked or muted, or who
 
 ## An MCP server with 28 tools
 
-MCP, the Model Context Protocol, lets AI agents use other software through a list of tools. Oxidize has 28 of them, for things like reading a timeline, writing a thread, voting in a poll or sending a message. Posts, likes, votes, follows and messages go through the same Rust functions as they do in the web app.
+MCP, the Model Context Protocol, lets AI agents use other software through a list of tools. Oxidize has 28 of them, for things like reading a timeline, writing a thread, voting in a poll or sending a message. Posting, liking, voting, following and messaging use the same Rust functions as the web app.
 
 An agent connects over HTTP with a personal token you create in the settings, or on the same computer with `laravel mcp:serve`. The settings page has the setup text for both, and a playground where you can run any tool by hand.
 
 <figure>
-  <img src="/images/projects/oxidize-mcp.webp" alt="Part of the settings page. Two boxes hold setup text to copy: Remote HTTP MCP, with a localhost address and the placeholder token ox_YOUR_TOKEN_HERE, and Local Stdio MCP, which runs laravel mcp:serve --user ferris. Below, Live MCP Tool Playground says Test any of the 28 Oxidize MCP tools live over JSON-RPC 2.0, with buttons from get_me to list_notifications, a Run MCP Tool button and an empty response box." width="1440" height="925" loading="lazy" />
+  <img src="/images/projects/oxidize-mcp.webp" alt="Part of the settings page. Two boxes hold setup text to copy: Remote HTTP MCP, with a localhost address and the placeholder token ox_YOUR_TOKEN_HERE, and Local Stdio MCP, which runs laravel mcp:serve --user ferris. Below, Live MCP Tool Playground says Test any of the 28 Oxidize MCP tools live over JSON-RPC 2.0, with buttons from get_me to list_notifications, a Run MCP Tool button and a box for the response." width="1440" height="925" loading="lazy" />
   <figcaption>Setup text for an agent, and the tool playground below it.</figcaption>
 </figure>
 
@@ -110,6 +110,6 @@ laravel migrate:fresh --seed
 laravel dev
 ```
 
-Then open `http://localhost:8000` and sign in with the demo account from the README. Your data is kept in a SQLite file unless you set up PostgreSQL. The repository also has a Dockerfile and a Compose file for hosting it with Coolify.
+Then open `http://localhost:8000` and sign in with the demo account from the README. Your data is kept in a SQLite file unless you set up PostgreSQL. The repository also has a Dockerfile and a Compose file for hosting it with Coolify. If you put a copy online, set `SEED_DEMO=false` to leave out the demo accounts.
 
 [Browse the source on GitHub](https://github.com/nearbycoder/oxidize). The creation date shown here is the GitHub repository's UTC creation date. The screenshots and the share card come from the repository's README and show the app with its demo accounts. They were converted to WebP for this page, and the screenshots were cropped. The code excerpt follows this site's light or dark theme.

@@ -71,10 +71,10 @@ The random key that opens the library is kept by your system: in the Keychain on
 
 Your recordings, transcripts and notes aren't uploaded. The app makes two kinds of request:
 
-- **Models.** Setup downloads a speech model (60 to 574 MB) and a notes model (1.1 or 2.5 GB) from Hugging Face, picked to suit your computer. Waxseal checks each file's SHA-256 hash before using it.
+- **Models.** Setup downloads a speech model (60 to 574 MB) and a notes model (1.1 or 2.5 GB) from Hugging Face, picked to suit your computer. Waxseal checks each file's SHA-256 hash before using it. Wait for the speech model before you record, because anything said before it's ready is saved as audio but not transcribed.
 - **Updates.** At launch and then once a day, Waxseal reads a signed file on its website to find the latest version. It sends the app's version with the request, and no meeting data. New versions aren't installed for you, and a switch in Settings turns the check off.
 
-<figure><picture><source srcset="/images/projects/waxseal-models-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/waxseal-models.webp" alt="A setup screen titled Two models, chosen for this computer. It says the computer has 16 GB of memory and Apple silicon. Whisper Large v3 Turbo, for speech recognition, is downloaded and verified. Qwen3 4B Instruct, for notes, is 44% downloaded, at 1.1 GB of 2.5 GB. A note says you can record right away, and transcription catches up when the speech model is ready." width="1168" height="884" loading="lazy" /></picture><figcaption>The setup step that downloads the models, shown for a sample computer.</figcaption></figure>
+<figure><picture><source srcset="/images/projects/waxseal-models-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/projects/waxseal-models.webp" alt="A setup screen titled Two models, chosen for this computer. It says the computer has 16 GB of memory and Apple silicon. Whisper Large v3 Turbo, for speech recognition, is downloaded and verified. Qwen3 4B Instruct, for notes, is 44% downloaded, at 1.1 GB of 2.5 GB." width="1168" height="800" loading="lazy" /></picture><figcaption>The setup step that downloads the models, shown for a sample computer.</figcaption></figure>
 
 ## How it's built
 
