@@ -43,7 +43,7 @@ You don't remember your 12-word seed phrase either. You wrote the words down on 
 It recreates the mechanics of [_Lost Bitcoin_](https://store.steampowered.com/app/5427110/Lost_Bitcoin/) with its own landfill, story, art, text, sound and music, and has no connection to that game's makers or to the Ethereum Foundation. There's no real cryptocurrency in it, and nothing to buy. It's free to play in a browser, or on Windows, macOS and Linux.
 
 <figure>
-  <img src="/images/games/lost-ethereum-start.webp" alt="The player's view at the start of a game, facing the Burner: an iron boiler on a red brick base, with a glowing yellow firebox, hazard stripes and a lit sign that says BURN. The Stick Reader's shed is on the right. Cards on the left say Burn some junk: pick up a piece with the left mouse button, walk to the Burner and throw it in. Seed phrase 0 of 12. And: 7,500 ETH, somewhere in there. Back in 2016 you mined ether on a rig in your dorm. The hardware wallet went out with the rubbish. It's in this landfill. Dig. The top right shows $0 and 14,305,823 pieces of junk left." width="1440" height="810" loading="lazy" />
+  <img src="/images/games/lost-ethereum-start.webp" alt="The player's view at the start of a game, facing the Burner: an iron boiler on a red brick base, with flames in a firebox that glows orange and red, a round gauge on each side, hazard stripes and a lit sign that says BURN. The Stick Reader's shed is on the right. Cards on the left say Burn some junk: pick up a piece with the left mouse button, walk to the Burner and throw it in with the left mouse button. Seed phrase 0 of 12. And: 7,500 ETH, somewhere in there. Back in 2016 you mined ether on a rig in your dorm. The hardware wallet went out with the rubbish. It's in this landfill. Dig. The top right shows $0 and 14,305,823 pieces of junk left." width="1440" height="810" loading="lazy" />
   <figcaption>The start of a game. This one has 14,305,823 pieces of junk to dig through.</figcaption>
 </figure>
 
@@ -52,7 +52,7 @@ It recreates the mechanics of [_Lost Bitcoin_](https://store.steampowered.com/ap
 Everything you take off the heap can go into the Burner, an old boiler at the edge of the deck, and every piece pays. Deeper pieces pay more, and about one in 350 is golden and pays 40 times as much. With upgrades, pieces thrown in quickly build a streak bonus, and a gas can or propane tank sets off a fireball that doubles your pay for a few seconds.
 
 <figure>
-  <img src="/images/games/lost-ethereum-burner.webp" alt="The player blows a stream of junk from a yellow vacuum into the Burner, where a gas can has just gone up in a big yellow fireball. Banners say Achievement, Gas spike, and Gas spike times 2, 10 seconds. The HUD shows $294, plus $317, a streak of times 1.32 and Tank 27 of 66. The Scrap Exchange's stall is on the left and the Stick Reader on the right." width="1440" height="810" loading="lazy" />
+  <img src="/images/games/lost-ethereum-burner.webp" alt="The player blows a stream of junk from a yellow vacuum into the Burner, where a gas can has just gone up in a big yellow fireball. Banners say Achievement, Gas spike, and Gas spike times 2, 10 seconds. The HUD shows $296, plus $296, a streak of times 1.28 and Tank 21 of 66. The Scrap Exchange's stall is on the left and the Stick Reader on the right." width="1440" height="810" loading="lazy" />
   <figcaption>A gas can going up in the Burner, which doubles the pay for the next 10 seconds.</figcaption>
 </figure>
 
@@ -79,7 +79,7 @@ There's also a grappling hook, spring heels, an X-ray pulse that shows crates, s
 </figure>
 
 <figure>
-  <img src="/images/games/lost-ethereum-magnet.webp" alt="The player's view on the heap, holding a red and black magnet marked MAG-9. A clump of metal junk hangs in the air in front of it, including a computer case, buckets, a cooking pot, a desk lamp and paint tins. The bar at the bottom says Magnet 26 of 26, 83 kg of 480 kg." width="1440" height="810" loading="lazy" />
+  <img src="/images/games/lost-ethereum-magnet.webp" alt="The player's view on the heap, holding a red and black magnet marked MAG-9. A clump of metal junk hangs in the air in front of it, including a computer case, red gas cans, yellow kettles, a desk lamp, a bucket and paint tins. Cards on the left show the first job and introduce Nonce, a cat. The bar at the bottom says Magnet 26 of 26, 83 kg of 480 kg." width="1440" height="810" loading="lazy" />
   <figcaption>A full magnet: 26 pieces and 83 kilograms of metal.</figcaption>
 </figure>
 
@@ -125,23 +125,23 @@ Neighboring columns can't be more than 42 centimeters apart in height. When you 
   <figcaption>The method in <code>Heap.cs</code> that works out which piece lies on top of a column.</figcaption>
 </figure>
 
-Only the top of the heap is drawn: the piece on each column, with a smaller one half buried beside it to make the pile look packed. Pieces you knock loose become physics objects, and when they come to rest far away from you they melt back into the heap. The pieces are drawn with GPU instancing, in three bands of detail by distance. WebGL 2 has no structured buffers, so in a browser the same data goes up in textures instead. For the view at the top of this page, at the Ultra preset, the game drew about 95,000 pieces, or 59 million triangles.
+Only the top of the heap is drawn: the piece on each column, with a smaller one half buried beside it to make the pile look packed. Pieces you knock loose become physics objects, and when they come to rest far away from you they melt back into the heap. The pieces are drawn with GPU instancing, in three bands of detail by distance. WebGL 2 has no structured buffers, so in a browser the same data goes up in textures instead. For the view at the top of this page, at the Ultra preset, the game drew about 95,000 pieces, or 61 million triangles.
 
 ## How it was made
 
-The repository's first commit adds a README and an icon, and the second adds the whole game, with its models, menus, trailer tools and website. The next four put a case file card with your seed phrase progress on the title menu, tidy up the HUD, make room on the Stick Reader's screen for what the sticks said, and polish the ending. The second commit and the four after it list Claude Opus 5.5 as a co-author.
+The repository's first commit adds a README and an icon, and the second adds the whole game, with its models, menus, trailer tools and website. The next four put a case file card with your seed phrase progress on the title menu, tidy up the HUD, make room on the Stick Reader's screen for what the sticks said, and polish the ending. Six more followed over the next hour, and the release files were rebuilt with them. The screen that announces a new seed word now shows the phrase on the same stamped tags as the pause menu, the Burner's back wall glows hot and its gauges lost the glass that hid their dials, heavy junk that lands near you throws up a ring of dust and shakes the camera, the vacuum shows the air rushing into its nozzle, and seven kinds of junk got new models, from the hardware wallet and a flattened soda can to a manhole cover. The last commit films the website's clips again on the new build. Every commit after the first lists Claude Opus 5.5 as a co-author.
 
 Python scripts build every model in Blender, from each kind of junk to the deck, the Burner, the wreck, Nonce, VAL, the drones and the miners. Others draw the textures, icons and controller buttons. All 89 sounds are synthesized by a Python script with NumPy and SciPy, including three music tracks. The title logo is the one exception: it was made with an image model. The trailer's narration, score and sound effects were made with [ElevenLabs](https://elevenlabs.io/).
 
-The game plays itself for testing. A bot moves, digs, burns and reads sticks through the same controls as a player, but shops without the menus, and it logs when it buys each upgrade, finds each word and reaches each layer. In a run for this page, with graphics switched off, it reached the Bulky layer after 32 minutes of game time, had earned its first million after 38 and reached the Old harbour after 67. Without a window, the game can also run a script of commands and camera moves and save screenshots.
+The game plays itself for testing. A bot moves, digs, burns and reads sticks through the same controls as a player, but shops without the menus, and it logs when it buys each upgrade, finds each word and reaches each layer. In a run for this page, with graphics switched off, it reached the Bulky layer after 29 minutes of game time, had earned its first million after 35 and reached the Old harbour after 67. Without a window, the game can also run a script of commands and camera moves and save screenshots.
 
-Pushing a version tag builds the Windows, Mac, Linux and browser versions on GitHub Actions, and a script signs and notarizes the Mac version. The code, models, sounds and music are under the MIT license.
+A GitHub Actions workflow can build the Windows, Mac, Linux and browser versions when a version tag is pushed, but it needs Unity license secrets that the repository doesn't have, so the release files were built outside it. A script signs and notarizes the Mac version. The code, models, sounds and music are under the MIT license.
 
 ## Play it
 
 [Play it in your browser](https://nearbycoder.github.io/lost-ethereum/play/) with a keyboard and mouse or a controller. It's a 31 MB download, and it saves your landfill in the browser.
 
-There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/lost-ethereum/releases/latest) and on [the website](https://nearbycoder.github.io/lost-ethereum/#download), between 62 and 81 MB each. The Mac version runs on Apple silicon and Intel Macs, and it's signed and notarized. If Windows shows a warning, choose More info, then Run anyway. On Linux, unpack it and run `LostEthereum.x86_64`.
+There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/lost-ethereum/releases/latest) and on [the website](https://nearbycoder.github.io/lost-ethereum/#download), between 62 and 82 MB each. The Mac version runs on Apple silicon and Intel Macs, and it's signed and notarized. If Windows shows a warning, choose More info, then Run anyway. On Linux, unpack it and run `LostEthereum.x86_64`.
 
 On a keyboard, WASD walks, Space jumps and Shift runs. The left mouse button picks things up, throws them and uses your tool, and the right one puts things down or blows the vacuum out. E opens and uses things, F puts what you're holding in your backpack, G fires the grappling hook, Q sends an X-ray pulse, 1 to 5 switch tools and Tab opens the Scrap Exchange. Everything but walking, pausing and the number keys can be rebound, and the buttons shown on screen switch as soon as you touch a controller. There are three save slots, and the game saves every minute.
 
