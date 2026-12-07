@@ -37,7 +37,7 @@ demoVideos:
 
 There are 86,396 beets to harvest in Quadrillion Beets. You pull up the first few by hand, carry them to a chute and sell them for a quarter of a coin each. The coins pay for a stronger grip, a bigger bag and better tools, and later for robots that pull beets on their own.
 
-It recreates the mechanics of _Quadrillion Carrots_ with its own map, art, text and sound, and has no connection to that game's makers. It's free to play in a browser, or on Windows, macOS and Linux.
+It recreates the mechanics of _Quadrillion Carrots_ with its own map, art, text and sound, and has no connection to that game's makers. It's free to play in a browser, or on Windows, macOS and Linux. A sequel, [Quadrillion Beets 2: Electric Beetaloo](/games/quadrillion-beets-2), came out three days later.
 
 <figure>
   <img src="/images/games/quadrillion-beets-garden.webp" alt="The Sunken Garden through the player's eyes: a curved row of beets with pink-veined leaves, gray cliffs all around, a teal chute on the left and a key above a stone block on the right. The HUD says Sunken Garden 1, 0 / 200 sold, Reward: Garden key, Pull up beets with the left mouse button, 0 / 5. The bag and the coin counter are empty." width="1440" height="810" loading="lazy" />
@@ -125,18 +125,24 @@ WebGL doesn't have the data buffers this relies on, so the browser version packs
 
 ## How it was made
 
-The repository has four commits, all from December 4, 2026: the first files, version 1.0, a signed Mac installer, and a fix for publishing the website. The 1.0 commit lists Claude Opus 5.5 as a co-author.
+The repository has ten commits, all from December 4, 2026. The first four add the first files, version 1.0, a signed Mac installer and a fix for publishing the website. The other six add a soundtrack, a strategy guide, version 1.1, pages for player support and privacy, and two smaller changes. Six of the ten list Claude Opus 5.5 as a co-author.
 
-Python scripts build the island and the models in Blender, and others draw the textures and synthesize the music. The sound effects were made with [ElevenLabs](https://elevenlabs.io/).
+Python scripts build the island and the models in Blender, and others draw the textures and synthesize two music tracks. The sound effects were made with [ElevenLabs](https://elevenlabs.io/).
+
+Version 1.1, released the same day, adds a soundtrack recorded with ElevenLabs Music: five tracks, cut into seamless loops, that cross-fade as you move from one part of the farm to another, with one of them for the cave. The recorded tracks aren't in the repository, so a copy built from the source still plays the two synthesized ones. The update also stops the upgrade menu from shrinking and springing back when you choose something, and your farm carries over from 1.0.
 
 A bot plays the game at high speed to check that it can be finished. In a run for this page, it reached the ending after 84 minutes of game time, with 41,191 beets sold.
 
 ## Play it
 
-[Play it in your browser](https://nearbycoder.github.io/quadrillion-beets/play/) with a keyboard and mouse, an Xbox controller or a touchscreen. It downloaded about 44 MB in a test for this page, and it saves your farm in the browser.
+[Play it in your browser](https://nearbycoder.github.io/quadrillion-beets/play/) with a keyboard and mouse, a controller or a touchscreen. It downloaded about 55 MB in a test for this page, and it saves your farm in the browser.
 
 On a keyboard, WASD walks and Space jumps. The left mouse button uses your tool, and the right one picks up loose beets. With bare hands, the left button does both. E sells and opens things, and Tab opens the upgrades.
 
 There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/quadrillion-beets/releases/latest). The Mac app is signed and notarized. If Windows shows a warning, choose More info, then Run anyway.
+
+The game's support page also covers phones and tablets. You move with your left thumb and drag to look with your right. Held upright, the game shows the map below the farm, and held sideways it gives you a wider view. A paired controller works either way. There's no iPhone or iPad app to download.
+
+The website also has a free strategy guide: a 48-page PDF of maps, photos and tips that shows where every figurine, target and chest is hidden. It gives away every secret, including the ending.
 
 [Browse the source on GitHub](https://github.com/nearbycoder/quadrillion-beets). The creation date shown here is the GitHub repository's UTC creation date. The trailer's still image comes from the game's website. The other pictures of the game were captured for this page from the Linux release, running without a window on an AMD Radeon 8060S, then cropped or scaled down. The six without on-screen text were made with the game's trailer recorder, which draws more detail than normal play and adds motion blur. The game's own test commands placed the camera, fixed the robots and released the Mandrake. The launcher, upgrade book and standing stones pictures use farms saved by the bot.
