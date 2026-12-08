@@ -3,7 +3,7 @@ title: "1 Billion Tokens"
 summary: "A first-person incremental game set inside a giant arcade coin pusher. You're the size of a token, there are exactly a billion of them on six shelves, and the machine talks."
 role: "Creator"
 genre: "First-person incremental"
-platforms: ["Windows", "macOS", "Linux", "Web"]
+platforms: ["Windows", "macOS", "Linux", "Android", "Web"]
 engine: "Unity 6 (URP)"
 year: "2026"
 createdAt: "2026-12-06T16:37:32Z"
@@ -42,7 +42,7 @@ For forty years the Coin-Pusher Colossus has stood at the back of an arcade. It'
 
 The game is about digging the tokens out, trading them for credits and buying bigger tools and machines until the Colossus is empty. The machine has a voice, and it talks to you the whole way down.
 
-It's modeled on [_One Million Coins_](https://store.steampowered.com/app/5258340/One_Million_Coins/), with its own machine, story, art, text, sound and music, and has no connection to that game's makers. It's free to play in a browser or on Windows, macOS and Linux, with nothing to buy, and its website says iPhone and iPad versions are on the way.
+It's modeled on [_One Million Coins_](https://store.steampowered.com/app/5258340/One_Million_Coins/), with its own machine, story, art, text, sound and music, and has no connection to that game's makers. It's free to play in a browser or on Windows, macOS, Linux and Android, with nothing to buy, and its website says iPhone and iPad versions are on the way.
 
 <figure>
   <img src="/images/games/one-billion-tokens-start.webp" alt="The start of a new game. From the Service Deck, a floor of grey metal panels marked with yellow crosses, the view runs out through a red frame lined with bulbs and hazard stripes into the machine, toward the bonus wheel on the far wall. Floating text says S2 gate, times 2 value: buy a Shelf Gate Key in Upgrades. The HUD shows the first goal, Step onto the Token Pile and scoop, goal 1 of 16; 0 CR; 1,000,000,000 tokens remaining, with the Service Deck as your location; proficiency level 1 with 0 points; five tool slots; Flow plus 0% speed; a bag of 0 of 90; and the next upgrade, Arcade Grip Gloves, at 0 of 75 CR. A subtitle says: Colossus: Well, well, WELL! A customer! ...A very, very small customer." width="1440" height="810" loading="lazy" />
@@ -126,7 +126,7 @@ What you see is drawn separately. A Python script dropped 44-centimeter tokens a
 
 ## How it was made
 
-The repository has eight commits. The first adds a README and an icon. The second adds the whole game, with its models, art pipeline and docs, and the third the website. The fourth adds the ElevenLabs sound, the talking Colossus, the trailer and the browser version, and the fifth makes the website redeploy when a release is published. The last three add downloads to the website: Linux with DroidDeck, then Windows, then the Mac version with the scripts that sign it. All but the first and the sixth list Claude Opus 5.5 as a co-author.
+The repository has nine commits. The first adds a README and an icon. The second adds the whole game, with its models, art pipeline and docs, and the third the website. The fourth adds the ElevenLabs sound, the talking Colossus, the trailer and the browser version, and the fifth makes the website redeploy when a release is published. The last four add downloads to the website: Linux with DroidDeck, then Windows, then the Mac version with the scripts that sign it, and then an Android APK, with fixes for playing on a touch screen. All but the first and the sixth list Claude Opus 5.5 as a co-author.
 
 Python scripts build every model in Blender, from the tokens and the cabinet to the machines, the tools and the relics. Others draw the tokens' embossing, the Service Deck's black-light mural and the on-screen button icons. An image model painted the arcade hall you see through the glass, the PAYOUT sign, the bonus wheel's face, the posters and some of the textures, and drew the concept sheets the models were built from. The concept art shows how the idea changed: an earlier set imagines a sunken arcade vault, a 64-meter pit with six terraces under a lobby, before the game moved inside a coin pusher.
 
@@ -134,7 +134,7 @@ All the sound comes from ElevenLabs. A Python script sends every sound effect, t
 
 The game plays itself for testing. A bot moves, scoops and banks through the same controls as a player, but buys upgrades with the shop's Buy All and learns skills without opening the menus, and it scores the run out of 100 for pacing, how often there's something to buy, Flow, progress and getting around. In a run for this page, in the browser version with the camera switched off, it bought the shovel just before the 4-minute mark in game time, got to the second shelf after 7 and a half minutes and the Payout Trough after an hour and 42, and took the last token after 2 hours and 1 minute. It scored 100, and its report estimates that a person would take about 2 hours and 47 minutes. There's an achievement for doing it in under three hours.
 
-A GitHub Actions workflow publishes the website to GitHub Pages. The browser version and the trailer are too big to keep in git, so they're attached to a GitHub release, and the workflow adds them to the site when it deploys. The desktop downloads are attached to the same release. The code is under the MIT license.
+A GitHub Actions workflow publishes the website to GitHub Pages. The browser version and the trailer are too big to keep in git, so they're attached to a GitHub release, and the workflow adds them to the site when it deploys. The downloads for Windows, macOS, Linux and Android are attached to the same release. The code is under the MIT license.
 
 ## Play it
 
@@ -142,7 +142,7 @@ A GitHub Actions workflow publishes the website to GitHub Pages. The browser ver
 
 On a keyboard, WASD walks, Space jumps and Shift sprints. The left mouse button scoops, pulls tokens or places a hopper, and the right one does the tool's special move. E banks tokens and uses things, 1 to 5 or the mouse wheel switch tools, Tab opens the upgrades, Q the proficiency tree and I your stats, achievements and relics. The buttons shown on screen switch as soon as you touch a controller.
 
-There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/one-billion-tokens/releases/latest). The Mac app is signed and notarized. The Windows version isn't signed, so Windows may warn you the first time you open it. The Linux AppImage also runs on Android phones and handhelds through [DroidDeck](https://github.com/Droid-Deck/DroidDeck).
+There are also downloads for Windows, macOS, Linux and Android in the [latest release](https://github.com/nearbycoder/one-billion-tokens/releases/latest). The Mac app is signed and notarized. The Windows version isn't signed, so Windows may warn you the first time you open it. The Android version is an APK you install yourself, for 64-bit phones, tablets and handhelds running Android 7.1 or later, and it plays with touch controls or a controller. So far it has only been tested on an Android 16 emulator. The Linux AppImage also runs on Android through [DroidDeck](https://github.com/Droid-Deck/DroidDeck).
 
 <figure>
   <img src="/images/games/one-billion-tokens-title.webp" alt="The title menu. A panel on the left shows the logo, a gold coin behind the words 1 Billion in gold and Tokens in chrome with a cyan glow, and the line: Six shelves of coin pushers. One billion tokens. Scoop, bank and automate your way to the bottom. Below are buttons for Start Game, Settings, Controls and Credits, and at the bottom: v1.0, Free and Open Source. Behind the panel the machine runs, with tokens falling from the chute past the bonus wheel and bands of gold, copper, silver, blue and pink tokens stepping down to the PAYOUT sign." width="1440" height="810" loading="lazy" />
