@@ -116,7 +116,7 @@ The repository's root is the game's website, served by GitHub Pages. Its first s
 
 ## How it was made
 
-The repository's three commits are all from November 17, 2026: an initial commit, then the game and the website together, then controller support about fifteen minutes later. Both of the later commits are co-authored by Claude. The game exposes a `window.DS` object for automated tests, with hooks to step the simulation frame by frame, press actions, teleport the surveyor to any room and read back its state. The README says tests use them for a scripted playthrough from a fresh save to the ending, randomized stress runs, save and reload checks and multi-touch tests in a headless browser, and the website says that's how several unfair jumps were found and fixed. The tests themselves aren't in the repository.
+The repository has four commits. The first three are all from November 17, 2026: an initial commit, then the game and the website together, then controller support about fifteen minutes later. The fourth, from December 4, adds a Buy me a coffee link to the website. All three of the later commits are co-authored by Claude. The game exposes a `window.DS` object for automated tests, with hooks to step the simulation frame by frame, press actions, teleport the surveyor to any room and read back its state. The README says tests use them for a scripted playthrough from a fresh save to the ending, randomized stress runs, save and reload checks and multi-touch tests in a headless browser, and the website says that's how several unfair jumps were found and fixed. The tests themselves aren't in the repository.
 
 ## Play it
 

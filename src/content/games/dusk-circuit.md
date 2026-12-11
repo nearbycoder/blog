@@ -105,7 +105,7 @@ The game is about 3,700 lines of HTML, CSS, JavaScript and GLSL in [`play/index.
 
 The game also exposes a small `window.__dusk` hook, with the race state, a fast-forward, forced deslots and similar, for poking at the simulation from the browser console.
 
-The repository has three commits, all on November 17, 2026: an initial commit, then the game and its website together, then controller support with rumble about eleven minutes later. Every commit after the first is co-authored by Claude.
+The repository has four commits. The first three are all from November 17, 2026: an initial commit, then the game and its website together, then controller support with rumble about eleven minutes later. The fourth, from December 4, adds a Buy me a coffee link to the website. Every commit after the first is co-authored by Claude.
 
 ## The website
 

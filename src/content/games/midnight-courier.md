@@ -110,7 +110,7 @@ The README says the safe-route autopilot delivers in about 96 seconds with about
 
 ## How it was made
 
-The repository has five commits. The first, a README stub and an icon, came about three and a half hours before the rest. The other four came within about half an hour: the Unreal game with its art and audio pipeline, the Mac packaging and the website with the trailer; a commit whose message lists title-screen fixes but whose only change is the Mac package's version counter; the browser version, with a fix to the direction the bikes lean in both versions; and a re-rendered trailer, hero loop and hairpin still with the corrected lean. All four are co-authored by Claude.
+The repository has six commits. The first, a README stub and an icon, came about three and a half hours before the next four. Those four came within about half an hour: the Unreal game with its art and audio pipeline, the Mac packaging and the website with the trailer; a commit whose message lists title-screen fixes but whose only change is the Mac package's version counter; the browser version, with a fix to the direction the bikes lean in both versions; and a re-rendered trailer, hero loop and hairpin still with the corrected lean. The sixth, from December 4, adds a Buy me a coffee link to the website. All five after the first are co-authored by Claude.
 
 ## Play it
 

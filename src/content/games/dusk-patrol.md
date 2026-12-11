@@ -113,7 +113,7 @@ A short shell script assembles the site with the game at `/play/`, and a GitHub 
 
 ## How it was made
 
-The repository has three commits, all on November 17, 2026: an initial commit with a stub README and an icon, the game and its website together about three hours later, and controller support 17 minutes after that. Both commits after the first are co-authored by Claude. The game exposes hooks on `window.DUSK` for headless checks, such as `advance(seconds)`, `teleport()`, `checkFinite()` and one that simulates a slow GPU, but the checks themselves aren't in the repository.
+The repository has four commits. The first three are all from November 17, 2026: an initial commit with a stub README and an icon, the game and its website together about three hours later, and controller support 17 minutes after that. The fourth, from December 4, adds a Buy me a coffee link to the website. All three commits after the first are co-authored by Claude. The game exposes hooks on `window.DUSK` for headless checks, such as `advance(seconds)`, `teleport()`, `checkFinite()` and one that simulates a slow GPU, but the checks themselves aren't in the repository.
 
 ## Play it
 
