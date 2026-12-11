@@ -3,7 +3,7 @@ title: "Quadrillion Beets 2: Electric Beetaloo"
 summary: "The sequel to Quadrillion Beets. A lightning storm has knocked out a town's beet-shaped power station and sent its electricity into the soil, which has grown 256,088 beets. You pull them up and sell them across 12 areas, with 20 tools, four kinds of robot and ten characters with voices."
 role: "Creator"
 genre: "First-person farming"
-platforms: ["Windows", "macOS", "Linux", "Web"]
+platforms: ["Windows", "macOS", "Linux", "Android", "Web"]
 engine: "Unity 6 (URP)"
 year: "2026"
 createdAt: "2026-12-07T04:55:57Z"
@@ -41,7 +41,7 @@ demoVideos:
 
 Quadrillion Beets 2: Electric Beetaloo is the sequel to [Quadrillion Beets](/games/quadrillion-beets). It's set in Beetsburg, a town that gets its power from the Beetaloo, a power station shaped like a beet. A lightning storm called the Big Zap has knocked the Beetaloo out and sent every volt in the grid into the soil, and the soil has grown 256,088 supercharged beets.
 
-As in the first game, you pull them up, sell them and spend the coins on tools, upgrades and robots. It's free to play in a browser, or on Windows, macOS and Linux.
+As in the first game, you pull them up, sell them and spend the coins on tools, upgrades and robots. It's free to play in a browser, or on Windows, macOS, Linux and Android.
 
 <figure>
   <img src="/images/games/quadrillion-beets-2-start.webp" alt="The Allotments through the player's eyes: rows of beets with red-veined leaves in dark soil, a scarecrow in a straw hat and a brick wall all around. A balloon shaped like a beet floats above the wall with a round target hanging from it. The player's yellow glove is at the bottom. The HUD says The Allotments 1, 0 / 300 sold, Reward: Allotments key, and Pull up beets with the left mouse button, 0 / 5. The coin counter shows 0, with a Tab Upgrades button under it." width="1440" height="810" loading="lazy" />
@@ -132,16 +132,16 @@ The first storm comes after 10 to 15 minutes, and then one rolls in every so oft
 
 The beets are drawn the same way as in the first game: they're kept in plain arrays instead of being separate Unity objects, and the graphics card draws them in batches. What's new is how they're saved.
 
-Each beet is in one of three states: still in the ground, lying loose, or gone. That fits in two bits, so all 256,088 beets take about 64 KB. The game compresses that and stores it as text in the save file. It autosaves every minute, or every 15 seconds in a browser, because a browser tab can close without warning. If no beet has changed since the last save, it reuses the text from that one.
+Each beet is in one of three states: still in the ground, lying loose, or gone. That fits in two bits, so all 256,088 beets take about 64 KB. The game compresses that and stores it as text in the save file. It autosaves every minute, or every 15 seconds in a browser, because a browser tab can close without warning. If no beet has changed since the last save, it reuses the text from that one, and outside a browser it writes the file in the background.
 
 <figure>
-  <picture><source srcset="/images/games/quadrillion-beets-2-code-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/games/quadrillion-beets-2-code.webp" alt="C# source, lines 915 to 944 of BeetWorld.cs. A comment says the packed bytes and the stream are kept between saves, and that a save which finds no beet changed since the last one reuses its string. The Pack method makes an array with one byte for every four beets and stores two bits for each beet: 0 if it's planted, 2 if it's gone or flying home, and 1 otherwise. If the bytes match the last save's, it returns the old string. Otherwise it compresses them with a DeflateStream and returns the result as Base64 text." width="1710" height="1148" loading="lazy" /></picture>
+  <picture><source srcset="/images/games/quadrillion-beets-2-code-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark /><img src="/images/games/quadrillion-beets-2-code.webp" alt="C# source, lines 920 to 954 of BeetWorld.cs. A comment says the packed bytes and the stream are kept between saves, and that a save which finds no beet changed since the last one reuses its string. The Pack method returns that string at once if no beet has changed. Otherwise it stores two bits for each beet, four beets to a byte: 0 if it's planted, 2 if it's gone or flying home, and 1 otherwise. If the bytes match the last save's, it returns the old string. If not, it compresses them with a DeflateStream and returns Base64 text." width="1710" height="1316" loading="lazy" /></picture>
   <figcaption>The method in <code>BeetWorld.cs</code> that packs every beet into the save file.</figcaption>
 </figure>
 
 ## How it was made
 
-The repository has five commits. The first, from December 5, 2026, adds a README and an icon. The other four are from December 7: the whole game with its models, audio, strategy guide and website, then version 1.0, a fix to how the website gets the game from the release, and a new trailer and look for the website. The last four list Claude Opus 5.5 as a co-author.
+The repository has nine commits. The first, from December 5, 2026, adds a README and an icon. The next six are from December 7: the whole game with its models, audio, strategy guide and website, then version 1.0, a fix to how the website gets the game from the release, a new trailer and look for the website, in a commit that also sets the train properly on its rails, version 1.0.1, which releases that fix, and instructions on the website for playing on Android through DroidDeck. The last two, from December 8, add version 1.0.2, with smoother menus and saves and lighter settings when the Windows or Linux version runs on a phone's graphics chip, and a native Android version. Six of the nine list Claude Opus 5.5 as a co-author.
 
 The project started as a copy of the first game. Nothing in the world is placed by hand. Python scripts build the land, the models and the textures in Blender, and one of them writes a list of 4,887 objects that an editor script turns into the game's scene.
 
@@ -151,11 +151,13 @@ The game has a test bot that plays through the normal controls at high speed. In
 
 ## Play it
 
-[Play it in your browser](https://nearbycoder.github.io/quadrillion-beets-2/play/) with a keyboard and mouse or a controller. It downloaded about 94 MB in a test for this page, and it saves your farm in the browser.
+[Play it in your browser](https://nearbycoder.github.io/quadrillion-beets-2/play/) with a keyboard and mouse or a controller. It downloaded about 83 MB in a test for this page, and it saves your farm in the browser.
 
 On a keyboard, WASD or the arrow keys walk, Space jumps and Shift runs. The left mouse button uses your tool, and the right one picks up loose beets. E talks, sells and opens things, the number keys or the mouse wheel switch tools, Tab opens the upgrades and M the map.
 
-There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/quadrillion-beets-2/releases/latest). The Mac app is signed and notarized. The game's website says iPhone and iPad versions are coming soon.
+There are also downloads for Windows, macOS, Linux and Android in the [latest release](https://github.com/nearbycoder/quadrillion-beets-2/releases/latest), between 119 and 138 MB each. The Mac app is signed and notarized.
+
+The Android version is an APK you install yourself, for 64-bit phones, tablets and handhelds running Android 7.1 or later, and it plays with touch controls or a controller. It isn't on the Play Store. The Linux AppImage also runs on Android through [DroidDeck](https://github.com/Droid-Deck/DroidDeck). The game's website says iPhone and iPad versions are coming soon.
 
 <figure>
   <img src="/images/games/quadrillion-beets-2-title.webp" alt="The title screen. The logo, QUADRILLION BEETS 2 with ELECTRIC BEETALOO underneath, is on the left above a menu: New game, Settings, Buy me a coffee and Quit. On the right, the Beetaloo, a dark red building shaped like a beet with a crown of leaves and two striped chimneys, stands on a green island in the sea with steel pylons around it. The corner says v1.0." width="1440" height="810" loading="lazy" />
@@ -164,4 +166,4 @@ There are also downloads for Windows, macOS and Linux in the [latest release](ht
 
 There are three save slots. The settings include the field of view, head bob, text size and separate volumes for music and voices, and the pause menu has an "I'm stuck" option that puts you back on safe ground.
 
-[Browse the source on GitHub](https://github.com/nearbycoder/quadrillion-beets-2). The creation date shown here is the GitHub repository's UTC creation date. The trailer's still image comes from the game's website. The other pictures of the game were captured for this page from the Linux release, running without a window on an AMD Radeon 8060S, then cropped or scaled down. The game's own test commands placed the camera and set the time of day and the weather. They also fixed the robots and lined one of each kind up in front of the camera, and for the tool pictures they handed over the tools with every upgrade. The three tool pictures are frames from clips made with the game's trailer recorder, which adds motion blur. They, the storm and the square at night start from saved farms that the repository keeps for testing.
+[Browse the source on GitHub](https://github.com/nearbycoder/quadrillion-beets-2). The creation date shown here is the GitHub repository's UTC creation date. The trailer's still image comes from the game's website. The other pictures of the game were captured for this page from the 1.0 Linux release, running without a window on an AMD Radeon 8060S, then cropped or scaled down. The game's own test commands placed the camera and set the time of day and the weather. They also fixed the robots and lined one of each kind up in front of the camera, and for the tool pictures they handed over the tools with every upgrade. The three tool pictures are frames from clips made with the game's trailer recorder, which adds motion blur. They, the storm and the square at night start from saved farms that the repository keeps for testing.

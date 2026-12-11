@@ -3,7 +3,7 @@ title: "Sort Them Highlands"
 summary: "A cosy first-person sorting game. A lorry has tipped 3,251 wee Highland coos onto the floor of Hamish's shop, and every one has its own shelf."
 role: "Creator"
 genre: "First-person sorting"
-platforms: ["Windows", "macOS", "Linux", "Web"]
+platforms: ["Windows", "macOS", "Linux", "Android", "Web"]
 engine: "Unity 6 (URP)"
 year: "2026"
 createdAt: "2026-12-05T20:34:03Z"
@@ -40,7 +40,7 @@ demoVideos:
 
 A lorry has tipped 3,251 wee Highland coos all over the floor of Hamish's shop, and every one has its own shelf. You pick them up, find where each one lives and earn enough on the way to buy bigger arms, a longer reach and a sheepdog whistle.
 
-It recreates the mechanics of [_Sort Them Ducks_](https://store.steampowered.com/app/4992070/Sort_Them_Ducks/) with its own shop, coos, art, writing and sound, and has no connection to that game's makers. It's free to play in a browser, or on Windows, macOS and Linux.
+It recreates the mechanics of [_Sort Them Ducks_](https://store.steampowered.com/app/4992070/Sort_Them_Ducks/) with its own shop, coos, art, writing and sound, and has no connection to that game's makers. It's free to play in a browser, or on Windows, macOS, Linux and Android.
 
 <figure>
   <img src="/images/games/sort-them-highlands-start.webp" alt="The player's view: the player holds a wee coo with blond fur, a navy jumper and a red lighthouse on its head. A golden beam of light shines down on one of the empty shelves under the Seaside sign, and further along are signs for Pirates and Space. The HUD says Tutorial, Find its shelf, Follow the golden light, with 0 of 3,251 coos sorted and $0." width="1440" height="810" loading="lazy" />
@@ -113,7 +113,7 @@ The game picks one of four graphics presets, from Low to Ultra, by looking at th
 
 ## How it was made
 
-The repository has eight commits. The first adds a README and an icon. The next three add the game with its sound and website, then the trailer, the website's clips and the release scripts, then the Linux download. Version 1.1 followed the same afternoon with the browser version, and the website now publishes itself after each release. The last two add an iPhone and iPad version, with touch controls, an interface sized for phones and a script that uploads builds to App Store Connect for Apple's TestFlight. The first of them also folds the parts of each coo into a single mesh with one material, so a coo is drawn with one call instead of about seven. Neither change is in a release yet. Every commit after the first lists Claude Opus 5.5 as a co-author.
+The repository has 13 commits. The first, from December 4, 2026, adds a README and an icon. The next three, from December 5, add the game with its sound and website, then the trailer, the website's clips and the release scripts, then the Linux download. Version 1.1 followed the same afternoon with the browser version, and the website now publishes itself after each release. The next three add an iPhone and iPad version, with touch controls, an interface sized for phones, a script that uploads builds to App Store Connect for Apple's TestFlight and a link to the privacy policy in the settings. The first of them also folds the parts of each coo into a single mesh with one material, so a coo is drawn with one call instead of about seven. On December 7 the website got instructions for DroidDeck, and on December 8 the 1.1 release got an Android APK built from this newer code, followed by a small fix for its upgrade screen. The last commit, for Apple's review of the iPhone version, replaces the Haggis Pot with a treat counter, where $100 buys a Highland Oatcake that lets you carry two more coos. No release has it yet, so the downloads and the browser version still have the Haggis Pot. Seven of the 13 list Claude Opus 5.5 as a co-author.
 
 The sound effects, Hamish's voice and the recorded soundtrack were made with [ElevenLabs](https://elevenlabs.io/), by a script in the repository. For some sounds, like the moos, footsteps and whistle, it records extra takes and uses LAION's CLAP model, which matches sounds to descriptions, to keep the ones that sound most like what they should. For the moo, it records 24 takes and keeps the 8 that sound most like a cow mooing rather than, say, a goat or a sheep.
 
@@ -126,6 +126,8 @@ The code is under the MIT license, and the models, textures and pictures are und
 You can [play it in your browser](https://nearbycoder.github.io/sort-them-highlands/play/). It's a 102 MB download, and it saves your shop in the browser every 15 seconds and whenever you pause or switch away.
 
 There are also downloads in the [latest release](https://github.com/nearbycoder/sort-them-highlands/releases/latest) and on [the website](https://nearbycoder.github.io/sort-them-highlands/#download), which also has the trailer. The Windows, macOS and Linux downloads are each between 134 and 156 MB. The Mac version runs on Apple silicon and Intel Macs, and it's signed and notarized. If Windows shows a warning, choose More info, then Run anyway. On Linux, unpack it and run `SortThemHighlands.x86_64`.
+
+The Android version is a 204 MB APK you install yourself, for phones and tablets running Android 7.1 or later, and it plays with touch controls. It isn't on the Play Store. The Linux AppImage also runs on Android through [DroidDeck](https://github.com/Droid-Deck/DroidDeck).
 
 It plays with a keyboard and mouse or a controller, and the buttons shown on screen switch as soon as you touch the other one. On a keyboard, WASD walks and Space jumps. The left mouse button picks up a coo or shelves one, the right one throws, Q puts one down and the mouse wheel switches which coo you're holding. E talks and uses things, 1 to 3 are the abilities and Tab opens the upgrades. If a coo gets stuck somewhere silly, Respawn Coos in the pause menu puts it back on the heap.
 
