@@ -113,7 +113,7 @@ There are no audio files. The music is scored in code and played live with oscil
 
 ## The website
 
-The repository root is the game's website, published by GitHub Pages. It opens on the moonlit bell scene, rendered by the game, with two choices, Play The First Crossing and Watch trailer; Enter starts the chapter. Merin speaks from a dialogue box below. Further down come the chapter with a view of its bell passage, a slider that blends Bellwick into Hushwick beside a button that rings a synthesized west bell, four screenshots from the dungeons and the orchard, and Rowan's field journal: an atlas of all 24 regions with a switch to cross between the kingdoms, the eleven instruments in the satchel, and the controls. The trailer plays in a dialog with English captions, and the footer links the full game, the offline download and the repository.
+The repository root is the game's website, published by GitHub Pages. It opens on the moonlit bell scene, rendered by the game, with two choices, Play The First Crossing and Watch trailer; Enter starts the chapter. Merin speaks from a dialogue box below. Further down come the chapter with a view of its bell passage, a slider that blends Bellwick into Hushwick beside a button that rings a synthesized west bell, four screenshots from the dungeons and the orchard, and Rowan's field journal: an atlas of all 24 regions with a switch to cross between the kingdoms, the eleven instruments in the satchel, and the controls. The trailer plays in a dialog with English captions, and the footer links the full game, the offline download, the repository and a Buy me a coffee page.
 
 ## How it was made
 
