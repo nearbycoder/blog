@@ -51,6 +51,10 @@ Videos are not deployed with the site. They live in `media/` (for example `media
 
 To add or replace a video, put it under `media/`, run `npx wrangler login` once, then `npm run media:upload` (or pass specific files: `npm run media:upload -- media/videos/games/jeste-trailer.mp4`). Upload before deploying the content that uses it. The generated social cards are also palette-compressed at the end of each build.
 
+Game and project screenshots keep their usual URLs under `/images/games/` and `/images/projects/`. Keep their source files in `public/` for local development and social cards. After Astro builds, Vercel omits screenshots whose bytes match the verified R2 copies in `scripts/r2-screenshots.jsonl`. Requests for those files go to `media.nerb.dev`. New or edited files are served from the deployment until published to R2.
+
+To offload a new screenshot, run `npm run screenshots:upload -- public/images/games/example.webp` after signing in to Wrangler and commit the updated checksum file. Use a new filename when publishing a replacement to R2 so older previews can still load their original image.
+
 ## Publishing behavior
 
 - `draft: true` hides articles, projects, and layoff entries from the built site.

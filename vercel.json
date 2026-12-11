@@ -1,4 +1,11 @@
 {
+  "buildCommand": "npm run build && node scripts/r2-screenshots.mjs prune",
+  "rewrites": [
+    {
+      "source": "/images/:collection(games|projects)/:path*",
+      "destination": "https://media.nerb.dev/images/:collection/:path*"
+    }
+  ],
   "functions": {
     "api/newsletter.ts": {
       "maxDuration": 30
