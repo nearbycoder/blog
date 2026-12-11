@@ -104,7 +104,7 @@ Away from the story:
 
 ## How it was made
 
-The repository has four commits, all from November 24, 2026: a README, the complete game with its artwork and build tools, the website with the playable version, and an update to the publishing workflow. Python scripts in `tools/` build the map, most of the sprite stacks and the voices. There's also a bot that plays the story missions to test them, and the code's own comments call it "a clumsy driver and a poor shot."
+The repository has five commits. The first four are all from November 24, 2026: a README, the complete game with its artwork and build tools, the website with the playable version, and an update to the publishing workflow. The fifth, from December 4, adds a Buy me a coffee link to the website, with Claude Opus 5.5 as a co-author. Python scripts in `tools/` build the map, most of the sprite stacks and the voices. There's also a bot that plays the story missions to test them, and the code's own comments call it "a clumsy driver and a poor shot."
 
 ## Credits
 

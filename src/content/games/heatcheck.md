@@ -119,7 +119,7 @@ The browser version in `web/play` ports the C++ module by module: the match flow
 
 ## How it was made
 
-The repository has four commits. The first, on November 17, 2026, holds a README stub and the icon. The other three, all on November 20, add the Unreal game, the art pipeline, the web port and the website, then mention the touch controls on the website, then split the Pages workflow into build and deploy jobs, and all three are co-authored by Claude. The README and the website say every model, texture, animation and sound was generated from code, and that the names, teams, logos, announcer lines and art are all original.
+The repository has five commits. The first, on November 17, 2026, holds a README stub and the icon. The next three, all on November 20, add the Unreal game, the art pipeline, the web port and the website, then mention the touch controls on the website, then split the Pages workflow into build and deploy jobs, and the fifth, on December 4, adds a Buy me a coffee link to the website. All four after the first are co-authored by Claude. The README and the website say every model, texture, animation and sound was generated from code, and that the names, teams, logos, announcer lines and art are all original.
 
 ## Play it
 

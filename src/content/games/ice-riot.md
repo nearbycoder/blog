@@ -122,7 +122,7 @@ The Play button opens the same C++ game, built by `Tools/package.sh web` for Unr
 
 ## How it was made
 
-The repository has 18 commits, made in under three hours. The first holds a README stub and the icon, and the other 17, which add the game, the rules, the art pipeline, the website, the trailer and the packaging and release scripts, are all co-authored by Claude. The README and the website say every model, texture, animation and sound comes from scripts. The README calls the teams, players, logos, sponsors and announcer lines fictional, and the website calls them original works made for the project.
+The repository has 19 commits, and the first 18 were made in under three hours. The first holds a README stub and the icon, and the next 17, which add the game, the rules, the art pipeline, the website, the trailer and the packaging and release scripts, are all co-authored by Claude. So is the 19th, from December 4, which adds a Buy me a coffee link to the website. The README and the website say every model, texture, animation and sound comes from scripts. The README calls the teams, players, logos, sponsors and announcer lines fictional, and the website calls them original works made for the project.
 
 ## Play it
 

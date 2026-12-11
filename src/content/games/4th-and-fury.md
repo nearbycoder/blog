@@ -145,7 +145,7 @@ The assets come from the same sources. `web/tools` exports the Blender models as
 
 The production disclosure in `Contest/Entry.md`, a draft festival entry, says the rosters, emblems, uniforms, stadium, animation and playbook are original to the project, and that the Blender and Python source generates the meshes, rigs, textures, music and effects. It also says the announcer and field calls include synthesized performances generated with Qwen3-TTS's Ryan preset, and that AI-assisted development was used. The typefaces are Barlow Condensed, Anton and Graduate, under the SIL Open Font License, plus display faces in `Art/fonts` that draw the team emblems.
 
-The repository has two commits. The first, on November 17, 2026, holds a README stub and the icon. The second, on November 20, adds the Unreal project with its source art and sound, the browser port and the website, and it's co-authored by Claude. Outside `web/` and `site/`, the Unreal assets, the art exports, the sounds, the images and the videos are stored with Git LFS, which the GitHub Pages build skips. The README and the website's footer say the game was created in T3 Code.
+The repository has three commits. The first, on November 17, 2026, holds a README stub and the icon. The second, on November 20, adds the Unreal project with its source art and sound, the browser port and the website, and the third, on December 4, adds a Buy me a coffee link to the website. The last two are co-authored by Claude. Outside `web/` and `site/`, the Unreal assets, the art exports, the sounds, the images and the videos are stored with Git LFS, which the GitHub Pages build skips. The README and the website's footer say the game was created in T3 Code.
 
 ## Play it
 
