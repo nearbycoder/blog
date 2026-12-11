@@ -100,7 +100,7 @@ Each group appears in the outer part of the arena, at least 12 meters from Brist
 
 ## How it was made
 
-The repository has seven commits, all from December 10, 2026. The first adds a README and an icon, and the second adds the whole game, its ElevenLabs audio and its website at once. The rest rebuild the website around footage and art from the game, add graphics quality tiers and a leaner render pipeline, make the third-person camera calmer and pull it in when a prop is in the way, and re-record the website's footage with the new renderer and camera. The last six list Claude Opus 5.5 as a co-author.
+The repository has eight commits, from December 10 to December 11, 2026. The first adds a README and an icon, and the second adds the whole game, its ElevenLabs audio and its website at once. The next five rebuild the website around footage and art from the game, add graphics quality tiers and a leaner render pipeline, make the third-person camera calmer and pull it in when a prop is in the way, and re-record the website's footage with the new renderer and camera. The eighth, from December 11, adds a Buy me a coffee link to the website. The last seven list Claude Opus 5.5 as a co-author.
 
 The 34 sound effects and seven music tracks were generated with [ElevenLabs](https://elevenlabs.io/), each from a text prompt kept in the code, such as "single shot from a cartoon toy blaster, loud punchy springy pop, like a cork gun firing a pea". Most sounds have several takes, 70 files in all, and the game picks one at random each time. A script in the repository generates any that are missing.
 
