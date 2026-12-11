@@ -24,6 +24,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/one-billion-tokens/play/"
 download: "https://github.com/nearbycoder/one-billion-tokens/releases/latest"
+website: "https://nearbycoder.github.io/one-billion-tokens/"
 githubLink: "https://github.com/nearbycoder/one-billion-tokens"
 featured: false
 accent: "yellow"

@@ -22,6 +22,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/bodycam/play/"
+website: "https://nearbycoder.github.io/bodycam/"
 githubLink: "https://github.com/nearbycoder/bodycam"
 featured: false
 accent: "lime"

@@ -21,6 +21,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/legal-tenderizer/play/"
 download: "https://github.com/nearbycoder/legal-tenderizer/releases/latest"
+website: "https://nearbycoder.github.io/legal-tenderizer/"
 githubLink: "https://github.com/nearbycoder/legal-tenderizer"
 featured: false
 accent: "lime"

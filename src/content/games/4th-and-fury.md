@@ -29,6 +29,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/4th-and-fury/play/"
+website: "https://nearbycoder.github.io/4th-and-fury/"
 githubLink: "https://github.com/nearbycoder/4th-and-fury"
 featured: false
 accent: "orange"

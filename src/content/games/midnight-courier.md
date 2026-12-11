@@ -31,6 +31,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/midnight-courier/play/"
 download: "https://github.com/nearbycoder/midnight-courier/releases/latest"
+website: "https://nearbycoder.github.io/midnight-courier/"
 githubLink: "https://github.com/nearbycoder/midnight-courier"
 featured: false
 accent: "pink"

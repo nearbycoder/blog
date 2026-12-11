@@ -21,6 +21,7 @@ stack:
     "WebGL",
   ]
 link: "https://nearbycoder.github.io/elderglen/play/"
+website: "https://nearbycoder.github.io/elderglen/"
 githubLink: "https://github.com/nearbycoder/elderglen"
 download: "https://github.com/nearbycoder/elderglen/releases/latest"
 featured: false

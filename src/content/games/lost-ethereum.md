@@ -22,6 +22,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/lost-ethereum/play/"
 download: "https://github.com/nearbycoder/lost-ethereum/releases/latest"
+website: "https://nearbycoder.github.io/lost-ethereum/"
 githubLink: "https://github.com/nearbycoder/lost-ethereum"
 featured: false
 accent: "violet"

@@ -62,6 +62,20 @@ const linkLabel = game ? "Play in your browser" : "Visit project";
             </a>
           )
         }{
+          game?.website && (
+            <a
+              href={game.website}
+              class:list={[
+                "btn",
+                !entry.data.link && !game.download && "btn-accent",
+              ]}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit the website <Icon name="external" />
+            </a>
+          )
+        }{
           game && entry.data.demoVideos.length > 0 && (
             <a href="#project-demos-heading" class="btn">
               Watch the trailer

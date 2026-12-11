@@ -18,6 +18,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/dusk-circuit/play/"
+website: "https://nearbycoder.github.io/dusk-circuit/"
 githubLink: "https://github.com/nearbycoder/dusk-circuit"
 featured: false
 accent: "amber"

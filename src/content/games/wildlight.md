@@ -17,6 +17,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/wildlight/play/"
+website: "https://nearbycoder.github.io/wildlight/"
 githubLink: "https://github.com/nearbycoder/wildlight"
 featured: false
 accent: "emerald"

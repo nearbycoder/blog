@@ -19,6 +19,7 @@ stack:
     "GitHub Pages",
   ]
 download: "https://github.com/nearbycoder/cloudroot/releases/latest"
+website: "https://nearbycoder.github.io/cloudroot/"
 githubLink: "https://github.com/nearbycoder/cloudroot"
 featured: false
 accent: "sky"

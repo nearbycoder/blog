@@ -18,6 +18,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/veilbound/play/index.html?chapter=crossing"
+website: "https://nearbycoder.github.io/veilbound/"
 githubLink: "https://github.com/nearbycoder/veilbound"
 featured: false
 accent: "indigo"

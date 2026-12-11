@@ -20,6 +20,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/dusk-patrol/play/"
+website: "https://nearbycoder.github.io/dusk-patrol/"
 githubLink: "https://github.com/nearbycoder/dusk-patrol"
 featured: false
 accent: "orange"

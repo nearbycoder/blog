@@ -21,6 +21,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/finders-keepers/play/"
 download: "https://github.com/nearbycoder/finders-keepers/releases/latest"
+website: "https://nearbycoder.github.io/finders-keepers/"
 githubLink: "https://github.com/nearbycoder/finders-keepers"
 featured: false
 accent: "stone"
