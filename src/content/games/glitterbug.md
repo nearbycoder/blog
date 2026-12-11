@@ -23,6 +23,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/glitterbug/play/"
 download: "https://github.com/nearbycoder/glitterbug/releases/latest"
+website: "https://nearbycoder.github.io/glitterbug/"
 githubLink: "https://github.com/nearbycoder/glitterbug"
 featured: false
 accent: "pink"

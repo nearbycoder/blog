@@ -26,6 +26,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/heatcheck/play/"
+website: "https://nearbycoder.github.io/heatcheck/"
 githubLink: "https://github.com/nearbycoder/heatcheck"
 featured: false
 accent: "red"

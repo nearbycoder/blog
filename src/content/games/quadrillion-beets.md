@@ -21,6 +21,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/quadrillion-beets/play/"
 download: "https://github.com/nearbycoder/quadrillion-beets/releases/latest"
+website: "https://nearbycoder.github.io/quadrillion-beets/"
 githubLink: "https://github.com/nearbycoder/quadrillion-beets"
 featured: false
 accent: "fuchsia"

@@ -23,6 +23,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/sort-them-highlands/play/"
 download: "https://github.com/nearbycoder/sort-them-highlands/releases/latest"
+website: "https://nearbycoder.github.io/sort-them-highlands/"
 githubLink: "https://github.com/nearbycoder/sort-them-highlands"
 featured: false
 accent: "amber"

@@ -17,6 +17,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/starlight-carnival/play/index.html?mode=adventure"
+website: "https://nearbycoder.github.io/starlight-carnival/"
 githubLink: "https://github.com/nearbycoder/starlight-carnival"
 featured: false
 accent: "yellow"

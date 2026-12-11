@@ -24,6 +24,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/burrowbay/play/"
 download: "https://github.com/nearbycoder/burrowbay/releases/latest"
+website: "https://nearbycoder.github.io/burrowbay/"
 githubLink: "https://github.com/nearbycoder/burrowbay"
 featured: false
 accent: "blue"

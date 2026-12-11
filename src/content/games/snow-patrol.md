@@ -22,6 +22,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/snow-patrol/play.html"
+website: "https://nearbycoder.github.io/snow-patrol/"
 githubLink: "https://github.com/nearbycoder/snow-patrol"
 featured: false
 accent: "sky"

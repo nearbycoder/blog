@@ -105,6 +105,8 @@ const games = defineCollection({
     platforms: z.array(z.string()).min(1),
     engine: z.string(),
     download: z.string().url().optional(),
+    // The game's own marketing site, when it has one apart from `link`.
+    website: z.string().url().optional(),
   }),
 });
 

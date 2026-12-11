@@ -21,6 +21,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/hedgehog-heavy/play/"
+website: "https://nearbycoder.github.io/hedgehog-heavy/"
 githubLink: "https://github.com/nearbycoder/hedgehog-heavy"
 featured: false
 accent: "green"

@@ -20,6 +20,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/super-beet-boy/play/"
+website: "https://nearbycoder.github.io/super-beet-boy/"
 githubLink: "https://github.com/nearbycoder/super-beet-boy"
 featured: false
 accent: "rose"

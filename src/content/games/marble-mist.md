@@ -18,6 +18,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/marble-mist/play/"
+website: "https://nearbycoder.github.io/marble-mist/"
 githubLink: "https://github.com/nearbycoder/marble-mist"
 featured: false
 accent: "violet"

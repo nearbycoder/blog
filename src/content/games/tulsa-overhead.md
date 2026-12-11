@@ -23,6 +23,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/tulsa-overhead/play/"
 download: "https://github.com/nearbycoder/tulsa-overhead/releases/latest"
+website: "https://nearbycoder.github.io/tulsa-overhead/"
 githubLink: "https://github.com/nearbycoder/tulsa-overhead"
 featured: false
 accent: "orange"

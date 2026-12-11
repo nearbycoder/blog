@@ -15,7 +15,8 @@ stack:
     "Gamepad API",
     "GitHub Pages",
   ]
-link: "https://nearbycoder.github.io/dusk-station/"
+link: "https://nearbycoder.github.io/dusk-station/play/"
+website: "https://nearbycoder.github.io/dusk-station/"
 githubLink: "https://github.com/nearbycoder/dusk-station"
 featured: false
 accent: "violet"

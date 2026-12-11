@@ -22,6 +22,7 @@ stack:
   ]
 link: "https://nearbycoder.github.io/ice-riot/play/"
 download: "https://github.com/nearbycoder/ice-riot/releases/latest"
+website: "https://nearbycoder.github.io/ice-riot/"
 githubLink: "https://github.com/nearbycoder/ice-riot"
 featured: false
 accent: "sky"

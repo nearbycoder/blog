@@ -22,6 +22,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/backrooms/play/"
+website: "https://nearbycoder.github.io/backrooms/"
 githubLink: "https://github.com/nearbycoder/backrooms"
 featured: false
 accent: "yellow"

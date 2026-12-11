@@ -20,6 +20,7 @@ stack:
     "GitHub Pages",
   ]
 download: "https://github.com/nearbycoder/shatterday/releases/latest"
+website: "https://nearbycoder.github.io/shatterday/"
 githubLink: "https://github.com/nearbycoder/shatterday"
 featured: false
 accent: "violet"

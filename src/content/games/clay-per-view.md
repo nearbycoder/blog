@@ -29,6 +29,7 @@ stack:
     "GitHub Pages",
   ]
 link: "https://nearbycoder.github.io/clay-per-view/play/"
+website: "https://nearbycoder.github.io/clay-per-view/"
 githubLink: "https://github.com/nearbycoder/clay-per-view"
 download: "https://github.com/nearbycoder/clay-per-view/releases/latest"
 featured: false
