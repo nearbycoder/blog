@@ -23,6 +23,7 @@ stack:
     "GitHub Pages",
   ]
 download: "https://github.com/nearbycoder/moonwick/releases/latest"
+website: "https://nearbycoder.github.io/moonwick/"
 githubLink: "https://github.com/nearbycoder/moonwick"
 featured: false
 accent: "indigo"
