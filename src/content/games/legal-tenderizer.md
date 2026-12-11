@@ -3,7 +3,7 @@ title: "Legal Tenderizer"
 summary: "A first-person incremental game about two raccoons with a billion bundles of stolen cash they can't spend. You feed it all to Gus, a shredder with eyes, starting with your bare paws."
 role: "Creator"
 genre: "First-person incremental"
-platforms: ["Windows", "macOS", "Linux", "Web"]
+platforms: ["Windows", "macOS", "Linux", "Android", "Web"]
 engine: "Unity 6 (URP)"
 year: "2026"
 createdAt: "2026-12-05T00:07:59Z"
@@ -39,7 +39,7 @@ Two raccoons have broken into the vault of the Gilded Trust, which holds exactly
 
 You play one of the raccoons, and Nickel is the other. The game is about getting through all of the cash, a handful at a time at first.
 
-It recreates the mechanics of [_Shred a Billion_](https://store.steampowered.com/app/5472080/SHRED_A_BILLION/) with its own vault, art, text, voices and sound, and has no connection to that game's makers. It's free to play in a browser, or on Windows, macOS and Linux.
+It recreates the mechanics of [_Shred a Billion_](https://store.steampowered.com/app/5472080/SHRED_A_BILLION/) with its own vault, art, text, voices and sound, and has no connection to that game's makers. It's free to play in a browser, or on Windows, macOS, Linux and Android. A sequel, [Legal Tenderizer 2: Mint Condition](/games/legal-tenderizer-2), came out five days later.
 
 <figure>
   <img src="/images/games/legal-tenderizer-start.webp" alt="The player's view at the start of a game: a gloved hand reaches toward an enormous pile of green bundles of cash, with a patch of gold bundles on the left. The HUD says Job 4 of 16, Grab cash off the pile, 1,000,000,000 bundles left, 0:04 and $0. Nickel says: Walk around a bit first. Get a feel for crime." width="1440" height="810" loading="lazy" />
@@ -105,7 +105,7 @@ It doesn't use compute shaders, so the same code runs on a desktop, a phone and 
 
 ## How it was made
 
-The repository has six commits. The first adds a README and an icon, and the second is all of version 1.0. The other four fade confetti that flew right past the camera, make the game run smoothly on phones, note that the Mac download is now notarized and prepare an iPhone and iPad version for the App Store. The 1.0 commit lists Claude Opus 5.5 as a co-author.
+The repository has 11 commits, from December 4 to December 8, 2026. The first adds a README and an icon, and the second is all of version 1.0. Four more that evening fade confetti that flew right past the camera, make the game run smoothly on phones, note that the Mac download is now notarized and prepare an iPhone and iPad version for the App Store. On December 5, three keep the wallet steady during shredder payouts, make every menu reachable with a controller and fit the Upgrades and Knacks books on narrow and upright screens. The last two add a Linux AppImage, with steps on the website for playing it on Android through DroidDeck, and then an Android download. Six of the commits, the 1.0 commit among them, list Claude Opus 5.5 as a co-author.
 
 Python scripts build every model in Blender, and others make the textures, icons, voices and sound. The voices, sound effects and recorded soundtrack were made with [ElevenLabs](https://elevenlabs.io/). An image generator drew the logo, icon and poster from pictures of the game.
 
@@ -117,10 +117,10 @@ The code is under the MIT license, and the models, textures, pictures and synthe
 
 ## Play it
 
-[Play it in your browser](https://nearbycoder.github.io/legal-tenderizer/play/) with a keyboard and mouse, an Xbox controller or a touch screen. It downloaded 51 MB in a test for this page, and it saves your game in the browser.
+[Play it in your browser](https://nearbycoder.github.io/legal-tenderizer/play/) with a keyboard and mouse, a controller or a touch screen. It downloaded 51 MB in a test for this page, and it saves your game in the browser.
 
 On a keyboard, WASD walks, Space jumps and Shift runs. The left mouse button grabs cash, uses your tool and feeds Gus, and the right one does the tool's signature move. E talks and opens things, 1 to 5 switch tools, and Tab opens the upgrades.
 
-There are also downloads for Windows, macOS and Linux in the [latest release](https://github.com/nearbycoder/legal-tenderizer/releases/latest). The Mac version is signed and notarized. If Windows shows a warning, choose More info, then Run anyway.
+There are also downloads for Windows, macOS, Linux and Android 7.1 or newer in the [latest release](https://github.com/nearbycoder/legal-tenderizer/releases/latest). The Mac version is signed and notarized. If Windows shows a warning, choose More info, then Run anyway.
 
 [Browse the source on GitHub](https://github.com/nearbycoder/legal-tenderizer). The creation date shown here is the GitHub repository's UTC creation date. The screenshots were captured for this page from the Linux release, running without a window on an AMD Radeon 8060S, then scaled down. The game's own commands for testing and for filming its trailer placed the camera, set up the start of a game and staged the shots of the vacuum, the magpie, the chest and the hat. The trailer's poster is a frame from the trailer.
