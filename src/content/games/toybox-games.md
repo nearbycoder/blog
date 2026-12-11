@@ -180,7 +180,7 @@ For each row and column, the game runs its line solver over only the cells the p
 
 ## How it was made
 
-The repository has nine commits, all from December 10, 2026. The first, "Toybox Games: four open-source browser puzzle games", adds the picker, the shared code and Stud Logic, Daily Brick, Gear Garden and Fishbowl Express. The second makes each game a drop-in folder that carries its own card and cover. The next seven add Overhang, Assembly Arm, Unbuild, Snap Harbor, Tumbler & Pin, Slot & Slide and Brick Box, in that order, within about 40 minutes. All nine list Claude Opus 5.5 as a co-author.
+The repository has ten commits, from December 10 to December 11, 2026. The first, "Toybox Games: four open-source browser puzzle games", adds the picker, the shared code and Stud Logic, Daily Brick, Gear Garden and Fishbowl Express. The second makes each game a drop-in folder that carries its own card and cover. The next seven add Overhang, Assembly Arm, Unbuild, Snap Harbor, Tumbler & Pin, Slot & Slide and Brick Box, in that order, within about 40 minutes. The tenth, from December 11, adds a Buy me a coffee link to the site's footer. All ten list Claude Opus 5.5 as a co-author.
 
 The README says the games were built with AI tools: the code by Claude, from Anthropic; the sound effects and music with [ElevenLabs](https://elevenlabs.io/), plus some sounds synthesized in code; the cover and background art with Gemini (Nano Banana); and the 3D models made procedurally with Sculta and cleaned up with Hullyeah. The repository holds 83 model files, in six of the games.
 
