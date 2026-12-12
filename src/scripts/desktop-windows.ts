@@ -203,7 +203,7 @@ export function openWindowSwitcher() {
   dialog.addEventListener(
     "keydown",
     (event) => {
-      if (composing || event.isComposing || event.keyCode === 229) return;
+      if (composing || event.isComposing || event.key === "Process") return;
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();

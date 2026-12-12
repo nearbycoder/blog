@@ -1,5 +1,6 @@
 import { CUSTOMIZATION_EVENT, getCustomization } from "./desktop-customization";
 import { desktopApps, type DesktopAppId } from "../lib/desktop-apps";
+import { loadDesktopSearchCorpus } from "./desktop-search-corpus";
 
 type ShellActions = {
   app: (id: DesktopAppId) => void;
@@ -117,6 +118,25 @@ export function mountDesktopShell(desktop: HTMLElement, actions: ShellActions) {
     list.replaceChildren();
     results.scrollTop = 0;
     if (!query) return;
+    loadDesktopSearchCorpus().then((corpus) => {
+      if (
+        !corpus ||
+        launcher.hidden ||
+        launchSearch.value.trim().toLowerCase() !== query
+      )
+        return;
+      let changed = false;
+      for (const link of sources) {
+        const row = link.closest<HTMLElement>("[data-file]");
+        const extra = corpus[link.pathname];
+        if (row && extra && !row.dataset.corpusEnriched) {
+          row.dataset.fileSearch = `${row.dataset.fileSearch ?? ""} ${extra}`;
+          row.dataset.corpusEnriched = "1";
+          changed = true;
+        }
+      }
+      if (changed) searchApplications();
+    });
     const matches = [
       ...applications
         .filter((app) =>
@@ -144,6 +164,7 @@ export function mountDesktopShell(desktop: HTMLElement, actions: ShellActions) {
     find("[data-launcher-count]").textContent = matches.length
       ? `${matches.length} results${matches.length > 12 ? " · showing the first 12" : ""}`
       : "No results. Try a different search.";
+    const frag = document.createDocumentFragment();
     matches.slice(0, 12).forEach((match) => {
       const li = document.createElement("li");
       const button = document.createElement("button");
@@ -158,8 +179,9 @@ export function mountDesktopShell(desktop: HTMLElement, actions: ShellActions) {
         match.action();
       });
       li.append(button);
-      list.append(li);
+      frag.append(li);
     });
+    list.append(frag);
   }
   function toggleLauncher() {
     if (!launcher.hidden) {

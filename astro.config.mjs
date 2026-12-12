@@ -80,6 +80,8 @@ export default defineConfig({
     build: {
       // Cache font subsets separately; avoid base64 in render-blocking CSS.
       assetsInlineLimit: (path) => (/\.woff2?$/.test(path) ? false : undefined),
+      // ghostty-web bundles its terminal WASM emulator in an isolated lazy chunk.
+      chunkSizeWarningLimit: 650,
       rollupOptions: {
         output: {
           // A lazy app must not import the executing desktop entry just to
@@ -93,10 +95,14 @@ export default defineConfig({
                 name(id) {
                   if (id.includes("vite/preload-helper"))
                     return "module-preload";
+                  if (id.includes("/node_modules/ghostty-web/"))
+                    return "vendor-ghostty-web";
+                  if (id.includes("/node_modules/@danfessler/trellis/"))
+                    return "vendor-trellis";
                   if (id.endsWith("/src/lib/desktop-apps.ts"))
                     return "desktop-app-registry";
                   const shared = id.match(
-                    /\/src\/scripts\/(desktop-(?:host|local-state|window-layout|library-history|preferences|customization|wallpapers|spaces|activity-service))\.ts$/,
+                    /\/src\/scripts\/(desktop-(?:host|local-state|window-layout|library-history|preferences|customization|wallpapers|spaces|activity-service|search-corpus))\.ts$/,
                   );
                   return shared?.[1] ?? null;
                 },

@@ -22,17 +22,20 @@ function initReveals() {
   ];
   if (!targets.length || !("IntersectionObserver" in window)) return;
 
-  const viewportH = window.innerHeight || 900;
+  const thresholdY = (window.innerHeight || 900) * 0.92;
+  // Batch all geometry reads before mutating attributes to avoid forced reflows.
   const pending: HTMLElement[] = [];
-
-  for (const el of targets) {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < viewportH * 0.92) continue;
-    el.dataset.atelierReveal = "pending";
-    pending.push(el);
+  for (let i = 0; i < targets.length; i++) {
+    const el = targets[i];
+    if (el.getBoundingClientRect().top >= thresholdY) {
+      pending.push(el);
+    }
   }
-
   if (!pending.length) return;
+
+  for (let i = 0; i < pending.length; i++) {
+    pending[i].dataset.atelierReveal = "pending";
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -49,24 +52,27 @@ function initReveals() {
     { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
   );
 
-  for (const el of pending) observer.observe(el);
+  for (let i = 0; i < pending.length; i++) observer.observe(pending[i]);
 
   document.addEventListener("atelier:grid-updated", (event) => {
     const scope =
       event.target instanceof Element ? event.target : document;
-    const h = window.innerHeight || 900;
-    let batch = 0;
-    for (const el of scope.querySelectorAll<HTMLElement>(
+    const limitY = (window.innerHeight || 900) * 1.1;
+    const candidates = scope.querySelectorAll<HTMLElement>(
       '[data-atelier-reveal="pending"]',
-    )) {
+    );
+    const toReveal: HTMLElement[] = [];
+    for (const el of candidates) {
       const rect = el.getBoundingClientRect();
-      if (rect.height === 0 && rect.width === 0) continue;
-      if (rect.top < h * 1.1) {
-        el.style.setProperty("--reveal-delay", `${Math.min(batch * 28, 160)}ms`);
-        el.dataset.atelierReveal = "visible";
-        observer.unobserve(el);
-        batch++;
+      if ((rect.height > 0 || rect.width > 0) && rect.top < limitY) {
+        toReveal.push(el);
       }
+    }
+    for (let i = 0; i < toReveal.length; i++) {
+      const el = toReveal[i];
+      el.style.setProperty("--reveal-delay", `${Math.min(i * 28, 160)}ms`);
+      el.dataset.atelierReveal = "visible";
+      observer.unobserve(el);
     }
   });
 }
@@ -88,14 +94,21 @@ function initSpecularGlass() {
   ].join(",");
 
   let activeCard: HTMLElement | null = null;
+  let activeRect: DOMRect | null = null;
   let rafId = 0;
   let px = 0;
   let py = 0;
 
+  const invalidateRect = () => {
+    activeRect = null;
+  };
+  window.addEventListener("scroll", invalidateRect, { passive: true });
+  window.addEventListener("resize", invalidateRect, { passive: true });
+
   const flush = () => {
     rafId = 0;
     if (!activeCard) return;
-    const rect = activeCard.getBoundingClientRect();
+    const rect = activeRect ?? (activeRect = activeCard.getBoundingClientRect());
     activeCard.style.setProperty("--mx", `${(px - rect.left).toFixed(1)}px`);
     activeCard.style.setProperty("--my", `${(py - rect.top).toFixed(1)}px`);
   };
@@ -109,6 +122,7 @@ function initSpecularGlass() {
       if (target !== activeCard) {
         if (activeCard) activeCard.removeAttribute("data-specular-active");
         activeCard = target ?? null;
+        activeRect = null;
         if (activeCard) activeCard.dataset.specularActive = "true";
       }
       if (!activeCard) return;
@@ -125,6 +139,7 @@ function initSpecularGlass() {
       if (activeCard) {
         activeCard.removeAttribute("data-specular-active");
         activeCard = null;
+        activeRect = null;
       }
     },
     { passive: true },
@@ -134,18 +149,53 @@ function initSpecularGlass() {
 function initMagneticButtons() {
   if (!matchMedia("(pointer: fine)").matches) return;
   const buttons = document.querySelectorAll<HTMLElement>(".btn-accent");
+  if (!buttons.length) return;
+
   for (const btn of buttons) {
-    btn.addEventListener("pointermove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
-      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+    let rect: DOMRect | null = null;
+    let rafId = 0;
+    let cx = 0;
+    let cy = 0;
+
+    const flush = () => {
+      rafId = 0;
+      if (!rect || !rect.width || !rect.height) return;
+      const dx = ((cx - rect.left) / rect.width - 0.5) * 7;
+      const dy = ((cy - rect.top) / rect.height - 0.5) * 5;
       btn.style.setProperty("--mag-x", `${dx.toFixed(1)}px`);
       btn.style.setProperty("--mag-y", `${dy.toFixed(1)}px`);
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.setProperty("--mag-x", "0px");
-      btn.style.setProperty("--mag-y", "0px");
-    });
+    };
+
+    btn.addEventListener(
+      "pointerenter",
+      () => {
+        rect = btn.getBoundingClientRect();
+      },
+      { passive: true },
+    );
+    btn.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!rect) rect = btn.getBoundingClientRect();
+        cx = e.clientX;
+        cy = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(flush);
+      },
+      { passive: true },
+    );
+    btn.addEventListener(
+      "pointerleave",
+      () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        rect = null;
+        btn.style.setProperty("--mag-x", "0px");
+        btn.style.setProperty("--mag-y", "0px");
+      },
+      { passive: true },
+    );
   }
 }
 
@@ -159,11 +209,32 @@ function initReadingProgress() {
   document.body.append(bar);
 
   let rafId = 0;
+  let articleHeight = article.offsetHeight;
+  let viewportHeight = window.innerHeight;
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      articleHeight = article.offsetHeight;
+      viewportHeight = window.innerHeight;
+    }).observe(article);
+  }
+  window.addEventListener(
+    "resize",
+    () => {
+      viewportHeight = window.innerHeight;
+      articleHeight = article.offsetHeight;
+    },
+    { passive: true },
+  );
+
   const update = () => {
     rafId = 0;
     const rect = article.getBoundingClientRect();
-    const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.6);
-    const traveled = Math.min(Math.max(-rect.top + window.innerHeight * 0.2, 0), total);
+    const total = Math.max(1, articleHeight - viewportHeight * 0.6);
+    const traveled = Math.min(
+      Math.max(-rect.top + viewportHeight * 0.2, 0),
+      total,
+    );
     const pct = traveled / total;
     bar.style.transform = `scaleX(${pct.toFixed(4)})`;
     bar.style.opacity = pct > 0.01 && pct < 0.995 ? "1" : "0";

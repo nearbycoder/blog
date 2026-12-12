@@ -22,6 +22,18 @@ export const desktopFolders = [
   { id: "pages", label: "Around the site", icon: "globe" },
 ] as const;
 
+export function stripMarkdownText(raw?: string): string {
+  if (!raw) return "";
+  return raw
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/[#*_`>~|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export async function getDesktopFiles() {
   const [
     articles,
@@ -55,7 +67,7 @@ export async function getDesktopFiles() {
         folder: "articles",
         kind: "Article",
         detail: entry.data.date,
-        keywords: [entry.body, ...entry.data.tags].join(" "),
+        keywords: entry.data.tags.join(" "),
       })),
     ...projects
       .filter((entry) => !entry.data.draft)
@@ -66,7 +78,7 @@ export async function getDesktopFiles() {
         folder: "projects",
         kind: "Project",
         detail: entry.data.year,
-        keywords: [entry.body, ...entry.data.stack].join(" "),
+        keywords: [entry.data.role, ...entry.data.stack].join(" "),
       })),
     ...games
       .filter((entry) => !entry.data.draft)
@@ -78,7 +90,6 @@ export async function getDesktopFiles() {
         kind: "Game",
         detail: entry.data.year,
         keywords: [
-          entry.body,
           entry.data.genre,
           entry.data.engine,
           ...entry.data.platforms,
@@ -95,7 +106,7 @@ export async function getDesktopFiles() {
         folder: "layoff",
         kind: "Build log",
         detail: entry.data.date,
-        keywords: [entry.body, ...entry.data.stack].join(" "),
+        keywords: entry.data.stack.join(" "),
       })),
     ...postmortems
       .filter((entry) => !entry.data.draft)
@@ -106,7 +117,7 @@ export async function getDesktopFiles() {
         folder: "postmortems",
         kind: "Postmortem",
         detail: entry.data.date,
-        keywords: entry.body ?? "",
+        keywords: entry.data.project,
       })),
     ...labs.map((lab) => ({
       title: lab.title,
@@ -156,4 +167,54 @@ export async function getDesktopFiles() {
         keywords: "",
       })),
   ];
+}
+
+export async function getDesktopSearchCorpus(): Promise<
+  Record<string, string>
+> {
+  const [articles, projects, games, layoff, postmortems] = await Promise.all([
+    getCollection("articles"),
+    getCollection("projects"),
+    getCollection("games"),
+    getCollection("layoff"),
+    getCollection("postmortems"),
+  ]);
+  const corpus: Record<string, string> = {};
+  const includeScheduled = !import.meta.env.PROD;
+  for (const entry of articles) {
+    if (isArticlePublished(entry, { includeScheduled })) {
+      corpus[`/articles/${entry.id}/`] = stripMarkdownText(
+        entry.body,
+      ).toLowerCase();
+    }
+  }
+  for (const entry of projects) {
+    if (!entry.data.draft) {
+      corpus[`/projects/${entry.id}/`] = stripMarkdownText(
+        entry.body,
+      ).toLowerCase();
+    }
+  }
+  for (const entry of games) {
+    if (!entry.data.draft) {
+      corpus[`/games/${entry.id}/`] = stripMarkdownText(
+        entry.body,
+      ).toLowerCase();
+    }
+  }
+  for (const entry of layoff) {
+    if (!entry.data.draft) {
+      corpus[`/layoff/${entry.id}/`] = stripMarkdownText(
+        entry.body,
+      ).toLowerCase();
+    }
+  }
+  for (const entry of postmortems) {
+    if (!entry.data.draft) {
+      corpus[`/postmortems/${entry.id}/`] = stripMarkdownText(
+        entry.body,
+      ).toLowerCase();
+    }
+  }
+  return corpus;
 }

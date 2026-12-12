@@ -19,6 +19,7 @@
   </dl><label class="reading-remember"
     ><input type="checkbox" id="enable-shortcuts" />Enable ? and Alt shortcuts</label
   ><p id="shortcut-status" class="lab-hint" role="status"></p><button
+    type="button"
     class="btn"
     id="keyboard-help-close">Close shortcuts</button
   >
@@ -43,6 +44,9 @@
   document
     .querySelector("#keyboard-help-close")!
     .addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
   dialog.addEventListener("close", () => {
     // Do not steal focus if the reader has already moved to another control.
     if (
@@ -63,16 +67,15 @@
     }
   });
   document.addEventListener("keydown", (event) => {
-    const target = event.target as HTMLElement;
+    if (!checkbox.checked || event.repeat) return;
+    const target = event.target as HTMLElement | null;
     if (
-      target.closest(
+      target?.closest(
         'input,textarea,select,[role="combobox"],[contenteditable="true"]',
-      ) ||
-      event.repeat
+      )
     )
       return;
     if (
-      checkbox.checked &&
       event.key === "?" &&
       !event.ctrlKey &&
       !event.metaKey &&
@@ -83,7 +86,6 @@
       return;
     }
     if (
-      !checkbox.checked ||
       !event.altKey ||
       event.ctrlKey ||
       event.metaKey ||

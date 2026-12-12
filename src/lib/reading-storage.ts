@@ -38,9 +38,16 @@ export function parseReadingState(raw: string | null): ReadingState {
   }
   return clean;
 }
+let cachedRaw: string | null | undefined;
+let cachedState: ReadingState | undefined;
+
 export function readReadingState(): ReadingState {
   try {
-    return parseReadingState(localStorage.getItem(READING_KEY));
+    const raw = localStorage.getItem(READING_KEY);
+    if (raw === cachedRaw && cachedState) return { ...cachedState };
+    cachedRaw = raw;
+    cachedState = parseReadingState(raw);
+    return { ...cachedState };
   } catch {
     return Object.create(null);
   }

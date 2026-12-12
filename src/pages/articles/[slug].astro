@@ -19,27 +19,55 @@ import {
 } from "../../lib/articles";
 import { articleImage, articleImageAlt, formatDate } from "../../lib/media";
 export async function getStaticPaths() {
-  return (await getCollection("articles"))
+  const published = (await getCollection("articles"))
     .filter((entry) =>
       isArticlePublished(entry, { includeScheduled: !import.meta.env.PROD }),
     )
-    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+    .sort(compareArticlesByPublishDateDesc);
+
+  return published.map((entry) => {
+    const tagSet = new Set(entry.data.tags);
+    const related = published
+      .filter((item) => item.id !== entry.id)
+      .map((item) => {
+        let overlap = 0;
+        for (const tag of item.data.tags) {
+          if (tagSet.has(tag)) overlap++;
+        }
+        return { item, overlap };
+      })
+      .sort((a, b) => b.overlap - a.overlap)
+      .slice(0, 3)
+      .map((entry) => entry.item);
+
+    return {
+      params: { slug: entry.id },
+      props: { entry, related },
+    };
+  });
 }
-const { entry } = Astro.props;
+const { entry, related } = Astro.props;
 const { Content, headings } = await render(entry);
-const related = (await getCollection("articles"))
-  .filter(
-    (item) =>
-      item.id !== entry.id &&
-      isArticlePublished(item, { includeScheduled: !import.meta.env.PROD }),
-  )
-  .sort((a, b) => {
-    const score = (item: typeof a) =>
-      item.data.tags.filter((tag) => entry.data.tags.includes(tag)).length;
-    return score(b) - score(a) || compareArticlesByPublishDateDesc(a, b);
-  })
-  .slice(0, 3);
 const toc = headings.filter((heading) => heading.depth === 2);
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishedAt ?? entry.data.date,
+  author: {
+    "@type": "Person",
+    name: "Josh Hamilton",
+    url: "https://nearbycoder.com/about/",
+  },
+  publisher: {
+    "@type": "Person",
+    name: "Josh Hamilton",
+    url: "https://nearbycoder.com/",
+  },
+  url: `https://nearbycoder.com/articles/${entry.id}/`,
+  keywords: entry.data.tags.join(", "),
+};
 ---
 
 <BlogLayout
@@ -47,6 +75,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
   description={entry.data.description}
   type="article"
   imageAlt={entry.data.title}
+  jsonLd={articleJsonLd}
 >
   <article>
     <header class="reading-header">
@@ -57,7 +86,13 @@ const toc = headings.filter((heading) => heading.depth === 2);
       </h1><p class="deck">{entry.data.description}</p><div
         class="reading-author"
       >
-        <img src="/images/portrait.webp" alt="" width="36" height="36" /><a
+        <img
+          src="/images/portrait.webp"
+          alt=""
+          width="36"
+          height="36"
+          decoding="async"
+        /><a
           href="/about">Josh Hamilton</a
         ><span aria-hidden="true">·</span><time datetime={entry.data.date}
           >{formatDate(entry.data.date)}</time
@@ -71,6 +106,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
         width="1200"
         height="600"
         fetchpriority="high"
+        decoding="async"
       />
     </div>
     <div class="reading-layout">
@@ -102,7 +138,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
         </div><div class="article-content">
           <Content />
         </div><div class="reading-finish">
-          <button id="mark-reading-complete" class="btn" disabled
+          <button type="button" id="mark-reading-complete" class="btn" disabled
             >Mark as read</button
           >
         </div><ArticleNotes id={entry.id} /><AdjacentArticles
@@ -143,24 +179,29 @@ const toc = headings.filter((heading) => heading.depth === 2);
   <ArticleImages /><NewsletterInvite /><CopyCode /></BlogLayout
 >
 <script>
-  const links = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>(".toc a"),
-  );
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          links.forEach((link) => {
-            if (link.hash === `#${entry.target.id}`)
-              link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          });
-        }
-      }
-    },
-    { rootMargin: "-15% 0px -65% 0px" },
-  );
+  const linkById = new Map<string, HTMLAnchorElement>();
   document
-    .querySelectorAll(".article-content h2")
-    .forEach((heading) => observer.observe(heading));
+    .querySelectorAll<HTMLAnchorElement>(".toc a")
+    .forEach((link) => {
+      if (link.hash.length > 1) linkById.set(link.hash.slice(1), link);
+    });
+  if (linkById.size > 0) {
+    let activeLink: HTMLAnchorElement | null = null;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const next = linkById.get(entry.target.id) ?? null;
+          if (next === activeLink) continue;
+          activeLink?.removeAttribute("aria-current");
+          next?.setAttribute("aria-current", "location");
+          activeLink = next;
+        }
+      },
+      { rootMargin: "-15% 0px -65% 0px" },
+    );
+    document
+      .querySelectorAll(".article-content h2[id]")
+      .forEach((heading) => observer.observe(heading));
+  }
 </script>

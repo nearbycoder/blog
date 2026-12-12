@@ -74,13 +74,13 @@ const work = z.object({
     .array(
       z.object({
         src: z.union([
-          z.string().url(),
+          z.url(),
           z.string().regex(/^\/videos\/(?:[\w-]+\/)*[\w.-]+\.(?:mp4|webm)$/),
         ]),
         title: z.string(),
         caption: z.string(),
         poster: z.string().optional(),
-        original: z.string().url().optional(),
+        original: z.url().optional(),
       }),
     )
     .default([]),
@@ -104,9 +104,9 @@ const games = defineCollection({
     genre: z.string(),
     platforms: z.array(z.string()).min(1),
     engine: z.string(),
-    download: z.string().url().optional(),
+    download: z.url().optional(),
     // The game's own marketing site, when it has one apart from `link`.
-    website: z.string().url().optional(),
+    website: z.url().optional(),
   }),
 });
 
@@ -121,8 +121,8 @@ const layoff = defineCollection({
     status: z.enum(["planned", "building", "shipped"]).default("planned"),
     stack: z.array(z.string()).default([]),
     image: z.string().optional(),
-    repoUrl: z.string().url(),
-    siteUrl: z.string().url(),
+    repoUrl: z.url(),
+    siteUrl: z.url(),
     accent: accent.default("cyan"),
     draft: z.boolean().default(false),
   }),

@@ -100,17 +100,17 @@ const engines = [
     </div>
     <div id="games-grid" class="project-grid">
       {
-        games.map((game, index) => (
+        games.map((game) => (
           <div
             data-game
             data-title={game.data.title}
-            data-engine={game.data.engine}
+            data-engine={game.data.engine.toLowerCase()}
             data-platforms={game.data.platforms.join("|").toLowerCase()}
             data-download={String(Boolean(game.data.download))}
             data-featured={String(Boolean(game.data.featured))}
-            data-search={`${game.data.title} ${game.data.summary} ${game.data.genre} ${game.data.engine} ${game.data.platforms.join(" ")} ${game.data.stack.join(" ")}`}
+            data-search={`${game.data.title} ${game.data.summary} ${game.data.genre} ${game.data.engine} ${game.data.platforms.join(" ")} ${game.data.stack.join(" ")}`.toLowerCase()}
           >
-            <ProjectCard project={game} index={index} heading="h2" />
+            <ProjectCard project={game} heading="h2" />
           </div>
         ))
       }
@@ -122,20 +122,45 @@ const engines = [
   import type { CustomSelectElement } from "../../lib/custom-select";
 
   const input = document.querySelector<HTMLInputElement>("#game-search")!;
-  const items = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-game]"),
-  );
-  const buttons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-engine-filter]"),
-  );
   const platform =
     document.querySelector<CustomSelectElement>("#game-platform")!;
   const sort = document.querySelector<CustomSelectElement>("#game-sort")!;
   const grid = document.querySelector<HTMLElement>("#games-grid")!;
+  const emptyEl = document.getElementById("games-empty")!;
+  const countEl = document.getElementById("game-count")!;
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-engine-filter]"),
+  );
+  const items = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-game]"),
+  ).map((el, order) => {
+    const platforms = (el.dataset.platforms ?? "").split("|").filter(Boolean);
+    return {
+      el,
+      order,
+      title: el.dataset.title ?? "",
+      engine: (el.dataset.engine ?? "").toLowerCase(),
+      platforms: new Set(platforms),
+      webOnly: platforms.length === 1 && platforms[0] === "web",
+      download: el.dataset.download === "true",
+      featured: el.dataset.featured === "true" ? 1 : 0,
+      search: (el.dataset.search ?? "").toLowerCase(),
+    };
+  });
+
   let engine = "";
+  let currentSort = "newest";
+  let inputRaf = 0;
 
   const validEngines = ["", "unity", "three", "canvas", "unreal", "rust-godot"];
-  const validPlatforms = ["", "download", "macos", "windows", "linux", "web-only"];
+  const validPlatforms = [
+    "",
+    "download",
+    "macos",
+    "windows",
+    "linux",
+    "web-only",
+  ];
   const validSorts = ["newest", "oldest", "featured", "title", "title-desc"];
 
   function restore() {
@@ -155,90 +180,97 @@ const engines = [
 
   const matchesEngine = (value: string) => {
     if (!engine) return true;
-    const lower = value.toLowerCase();
-    if (engine === "unity") return /unity/.test(lower);
-    if (engine === "three") return /three/.test(lower);
-    if (engine === "canvas") return /webgl|canvas/.test(lower);
-    if (engine === "unreal") return /unreal/.test(lower);
-    return /rust|godot|macroquad/.test(lower);
+    if (engine === "unity") return value.includes("unity");
+    if (engine === "three") return value.includes("three");
+    if (engine === "canvas") return /webgl|canvas/.test(value);
+    if (engine === "unreal") return value.includes("unreal");
+    return /rust|godot|macroquad/.test(value);
   };
 
-  const matchesPlatform = (item: HTMLElement) => {
-    if (!platform.value) return true;
-    if (platform.value === "download") return item.dataset.download === "true";
-    const list = (item.dataset.platforms ?? "").split("|").filter(Boolean);
-    if (platform.value === "web-only") {
-      return list.length === 1 && list[0] === "web";
-    }
-    return list.includes(platform.value);
+  const matchesPlatform = (item: (typeof items)[number]) => {
+    const selected = platform.value;
+    if (!selected) return true;
+    if (selected === "download") return item.download;
+    if (selected === "web-only") return item.webOnly;
+    return item.platforms.has(selected);
   };
 
-  const filter = () => {
+  const filter = (initial = false) => {
+    inputRaf = 0;
     const query = input.value.toLowerCase().trim();
+    const sortMode = sort.value;
     let count = 0;
-    items.forEach((item) => {
-      item.hidden = !(
-        item.dataset.search!.toLowerCase().includes(query) &&
-        matchesEngine(item.dataset.engine ?? "") &&
+    let visibilityChanged = false;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const hidden = !(
+        (!query || item.search.includes(query)) &&
+        matchesEngine(item.engine) &&
         matchesPlatform(item)
       );
-      if (!item.hidden) count++;
-    });
+      if (item.el.hidden !== hidden) {
+        item.el.hidden = hidden;
+        visibilityChanged = true;
+      }
+      if (!hidden) count++;
+    }
 
-    document.getElementById("games-empty")!.hidden = count !== 0;
-    document.getElementById("game-count")!.textContent =
-      `${count} ${count === 1 ? "game" : "games"}`;
+    emptyEl.hidden = count !== 0;
+    countEl.textContent = `${count} ${count === 1 ? "game" : "games"}`;
 
-    const ordered = [...items].sort((a, b) => {
-      if (sort.value === "oldest") {
-        return items.indexOf(b) - items.indexOf(a);
-      }
-      if (sort.value === "featured") {
-        return (
-          (b.dataset.featured === "true" ? 1 : 0) -
-            (a.dataset.featured === "true" ? 1 : 0) ||
-          items.indexOf(a) - items.indexOf(b)
-        );
-      }
-      if (sort.value === "title") {
-        return a.dataset.title!.localeCompare(b.dataset.title!);
-      }
-      if (sort.value === "title-desc") {
-        return b.dataset.title!.localeCompare(a.dataset.title!);
-      }
-      return items.indexOf(a) - items.indexOf(b);
-    });
+    let orderChanged = false;
+    if (sortMode !== currentSort) {
+      currentSort = sortMode;
+      orderChanged = true;
+      const ordered = [...items].sort((a, b) => {
+        if (sortMode === "oldest") return b.order - a.order;
+        if (sortMode === "featured") {
+          return b.featured - a.featured || a.order - b.order;
+        }
+        if (sortMode === "title") return a.title.localeCompare(b.title);
+        if (sortMode === "title-desc") return b.title.localeCompare(a.title);
+        return a.order - b.order;
+      });
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < ordered.length; i++) frag.append(ordered[i].el);
+      grid.append(frag);
+    }
 
-    grid.append(...ordered);
-    grid.dispatchEvent(new CustomEvent("atelier:grid-updated", { bubbles: true }));
+    if (visibilityChanged || orderChanged) {
+      grid.dispatchEvent(
+        new CustomEvent("atelier:grid-updated", { bubbles: true }),
+      );
+    }
 
     const params = new URLSearchParams();
     if (input.value.trim()) params.set("q", input.value.trim());
     if (engine) params.set("engine", engine);
     if (platform.value) params.set("platform", platform.value);
-    if (sort.value !== "newest") params.set("sort", sort.value);
-    history.replaceState(
-      null,
-      "",
-      location.pathname + (params.size ? "?" + params : ""),
-    );
+    if (sortMode !== "newest") params.set("sort", sortMode);
+    const nextUrl = location.pathname + (params.size ? "?" + params : "");
+    if (!initial || nextUrl !== location.pathname + location.search) {
+      history.replaceState(null, "", nextUrl);
+    }
 
-    buttons.forEach((button) =>
+    for (const button of buttons) {
       button.setAttribute(
         "aria-pressed",
         String(button.dataset.engineFilter === engine),
-      ),
-    );
+      );
+    }
   };
 
-  platform.addEventListener("change", filter);
-  sort.addEventListener("change", filter);
+  platform.addEventListener("change", () => filter());
+  sort.addEventListener("change", () => filter());
   window.addEventListener("popstate", () => {
     restore();
     filter();
   });
-  filter();
-  input.addEventListener("input", filter);
+  filter(true);
+  input.addEventListener("input", () => {
+    if (!inputRaf) inputRaf = requestAnimationFrame(() => filter());
+  });
   buttons.forEach((button) =>
     button.addEventListener("click", () => {
       engine = button.dataset.engineFilter!;

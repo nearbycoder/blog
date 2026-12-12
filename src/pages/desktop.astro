@@ -6,6 +6,7 @@ import Arcade from "../components/desktop/Arcade.astro";
 import "../styles/desktop-arcade.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DesktopIcon from "../components/desktop/DesktopIcon.astro";
+import DesktopIconSprite from "../components/desktop/DesktopIconSprite.astro";
 import { desktopFolders, getDesktopFiles } from "../lib/desktop";
 import "../styles/desktop.css";
 import "../styles/desktop-context-menu.css";
@@ -23,6 +24,7 @@ const folderFor = (id: string) =>
   <script is:inline>
     document.documentElement.classList.add("has-desktop-js");
   </script>
+  <DesktopIconSprite />
   <div class="desktop-environment" data-desktop>
     <div
       class="desktop-tiling-controls"
@@ -332,7 +334,6 @@ const folderFor = (id: string) =>
                       href={file.url}
                       data-desktop-file
                       data-file-title={file.title}
-                      title={file.description}
                     >
                       <span
                         class:list={["file-icon", `file-icon-${file.folder}`]}

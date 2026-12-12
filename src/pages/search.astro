@@ -46,12 +46,49 @@ import BlogLayout from "../layouts/BlogLayout.astro";
 >
 <script>
   type Story = { id: string; title: string; description: string; text: string };
+  type IndexedStory = Story & {
+    titleLower: string;
+    textLower: string;
+    haystack: string;
+  };
   const form = document.querySelector<HTMLFormElement>("#full-search")!,
     input = document.querySelector<HTMLInputElement>("#full-query")!,
     status = document.querySelector<HTMLElement>("#full-search-status")!,
     list = document.querySelector<HTMLOListElement>("#full-results")!,
     button = form.querySelector<HTMLButtonElement>("button")!;
-  let catalog: Story[] | null = null;
+  let catalog: IndexedStory[] | null = null;
+  let catalogPromise: Promise<IndexedStory[]> | null = null;
+
+  function loadCatalog(): Promise<IndexedStory[]> {
+    if (catalog) return Promise.resolve(catalog);
+    if (catalogPromise) return catalogPromise;
+    catalogPromise = fetch("/search-index.json", {
+      signal: AbortSignal.timeout(10000),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json() as Promise<Story[]>;
+      })
+      .then((raw) => {
+        catalog = raw.map((story) => {
+          const titleLower = story.title.toLowerCase();
+          const textLower = story.text.toLowerCase();
+          return {
+            ...story,
+            titleLower,
+            textLower,
+            haystack: `${titleLower} ${story.description.toLowerCase()} ${textLower}`,
+          };
+        });
+        return catalog;
+      })
+      .catch((error) => {
+        catalogPromise = null;
+        throw error;
+      });
+    return catalogPromise;
+  }
+
   async function search() {
     const query = input.value.trim().slice(0, 200);
     if (!query) return;
@@ -64,28 +101,21 @@ import BlogLayout from "../layouts/BlogLayout.astro";
       location.pathname + "?" + new URLSearchParams({ q: query }),
     );
     try {
-      if (!catalog) {
-        const response = await fetch("/search-index.json", {
-          signal: AbortSignal.timeout(10000),
-        });
-        if (!response.ok) throw Error();
-        catalog = await response.json();
+      const items = await loadCatalog();
+      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const scored: { story: IndexedStory; score: number }[] = [];
+      for (const story of items) {
+        if (terms.every((term) => story.haystack.includes(term))) {
+          let score = 0;
+          for (const term of terms) {
+            if (story.titleLower.includes(term)) score++;
+          }
+          scored.push({ story, score });
+        }
       }
-      const terms = query.toLowerCase().split(/\s+/);
-      const matches = catalog!
-        .filter((s) =>
-          terms.every((t) =>
-            (s.title + " " + s.description + " " + s.text)
-              .toLowerCase()
-              .includes(t),
-          ),
-        )
-        .sort(
-          (a, b) =>
-            terms.filter((t) => b.title.toLowerCase().includes(t)).length -
-            terms.filter((t) => a.title.toLowerCase().includes(t)).length,
-        );
-      for (const story of matches) {
+      scored.sort((a, b) => b.score - a.score);
+      const frag = document.createDocumentFragment();
+      for (const { story } of scored) {
         const li = document.createElement("li"),
           body = document.createElement("div"),
           h = document.createElement("h2"),
@@ -94,18 +124,23 @@ import BlogLayout from "../layouts/BlogLayout.astro";
         a.href = `/articles/${story.id}/`;
         a.textContent = story.title;
         h.append(a);
-        const index = story.text.toLowerCase().indexOf(terms[0]),
-          start = Math.max(0, index - 70);
-        p.textContent =
-          (start ? "…" : "") +
-          story.text.slice(start, start + 260) +
-          (start + 260 < story.text.length ? "…" : "");
+        const index = story.textLower.indexOf(terms[0]);
+        if (index === -1) {
+          p.textContent = story.description;
+        } else {
+          const start = Math.max(0, index - 70);
+          p.textContent =
+            (start ? "…" : "") +
+            story.text.slice(start, start + 260) +
+            (start + 260 < story.text.length ? "…" : "");
+        }
         body.append(h, p);
         li.append(body);
-        list.append(li);
+        frag.append(li);
       }
-      status.textContent = matches.length
-        ? `${matches.length} ${matches.length === 1 ? "article" : "articles"} found.`
+      list.replaceChildren(frag);
+      status.textContent = scored.length
+        ? `${scored.length} ${scored.length === 1 ? "article" : "articles"} found.`
         : "No articles found. Try fewer words or browse topics.";
     } catch {
       status.textContent =
@@ -114,6 +149,9 @@ import BlogLayout from "../layouts/BlogLayout.astro";
       button.disabled = false;
     }
   }
+  input.addEventListener("focus", () => loadCatalog().catch(() => {}), {
+    once: true,
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     search();

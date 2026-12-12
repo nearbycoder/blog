@@ -61,6 +61,7 @@ export function createTerminalServer({
   const attempts = new Map();
   const server = http.createServer((request, response) => {
     response.setHeader("Cache-Control", "no-store");
+    response.setHeader("X-Content-Type-Options", "nosniff");
     response.writeHead(request.url === "/health" ? 200 : 404, {
       "Content-Type": "text/plain",
     });
@@ -82,7 +83,14 @@ export function createTerminalServer({
     const now = Date.now();
     for (const [key, entry] of attempts)
       if (entry.until < now) attempts.delete(key);
-    const attempt = attempts.get(address) ?? { count: 0, until: now + 60000 };
+    const existing = attempts.get(address);
+    if (!existing && attempts.size >= 4096) {
+      socket.end(
+        "HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+      );
+      return;
+    }
+    const attempt = existing ?? { count: 0, until: now + 60000 };
     attempts.set(address, attempt);
     if (++attempt.count > 30 || wss.clients.size >= 16) {
       socket.end(
@@ -96,6 +104,7 @@ export function createTerminalServer({
   });
   wss.on("connection", (ws) => {
     let process,
+      heartbeat,
       alive = true,
       lastActivity = Date.now(),
       closed = false;
@@ -107,6 +116,7 @@ export function createTerminalServer({
       closed = true;
       clearTimeout(authTimer);
       clearTimeout(lifetime);
+      clearInterval(heartbeat);
       if (process) {
         sessions.delete(ws);
         try {
@@ -204,10 +214,12 @@ export function createTerminalServer({
             fail("Output exceeded the connection capacity.");
             return;
           }
-          for (let start = 0; start < data.length;) {
+          for (let start = 0; start < data.length; ) {
             let end = Math.min(start + 16384, data.length);
-            if (end < data.length && /[\uD800-\uDBFF]/.test(data[end - 1]))
-              end--;
+            if (end < data.length) {
+              const code = data.charCodeAt(end - 1);
+              if (code >= 0xd800 && code <= 0xdbff) end--;
+            }
             send({ type: "output", data: data.slice(start, end) });
             start = end;
           }
@@ -231,7 +243,7 @@ export function createTerminalServer({
         process.resize(message.cols, message.rows);
       } else fail("Unsupported message.");
     });
-    const heartbeat = setInterval(() => {
+    heartbeat = setInterval(() => {
       if (!alive || Date.now() - lastActivity > idleTimeout) {
         cleanup();
         ws.terminate();

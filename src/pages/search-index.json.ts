@@ -1,5 +1,7 @@
 import { getCollection } from "astro:content";
 import { isArticlePublished } from "../lib/articles";
+import { stripMarkdownText } from "../lib/desktop";
+
 export async function GET() {
   const entries = (await getCollection("articles")).filter((e) =>
     isArticlePublished(e),
@@ -9,13 +11,7 @@ export async function GET() {
       id: e.id,
       title: e.data.title,
       description: e.data.description,
-      text: (e.body ?? "")
-        .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-        .replace(/<[^>]*>/g, " ")
-        .replace(/[#*_`>]/g, "")
-        .replace(/\s+/g, " ")
-        .trim(),
+      text: stripMarkdownText(e.body),
     })),
   );
 }

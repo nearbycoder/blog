@@ -54,25 +54,45 @@ export function mountCanvasGame(
     !root.hidden &&
     !panel.hidden &&
     root.classList.contains("is-active");
+  let lastState = "";
+  let lastOverlay = "";
+  let lastToggle = "";
+  let lastPressed = "";
   function render() {
     game.draw(context);
     const result = game.finished();
-    screen.dataset.state = result
+    const nextState = result
       ? "finished"
       : running
         ? "running"
         : started
           ? "paused"
           : "ready";
-    overlay.textContent = result ?? (started ? "PAUSED" : "READY?");
-    toggle.textContent = result
+    if (nextState !== lastState) {
+      lastState = nextState;
+      screen.dataset.state = nextState;
+    }
+    const nextOverlay = result ?? (started ? "PAUSED" : "READY?");
+    if (nextOverlay !== lastOverlay) {
+      lastOverlay = nextOverlay;
+      overlay.textContent = nextOverlay;
+    }
+    const nextToggle = result
       ? "Play again"
       : running
         ? "Pause"
         : started
           ? "Resume"
           : `Start ${title}`;
-    toggle.setAttribute("aria-pressed", String(running));
+    if (nextToggle !== lastToggle) {
+      lastToggle = nextToggle;
+      toggle.textContent = nextToggle;
+    }
+    const nextPressed = String(running);
+    if (nextPressed !== lastPressed) {
+      lastPressed = nextPressed;
+      toggle.setAttribute("aria-pressed", nextPressed);
+    }
     const message = `${game.score()} · ${result ?? (running ? "Playing" : started ? "Paused" : "Ready when you are")}`;
     if (status.textContent !== message) status.textContent = message;
   }

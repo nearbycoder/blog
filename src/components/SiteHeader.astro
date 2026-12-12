@@ -170,34 +170,40 @@ const linkState = (href: string) => {
     trigger: menu.querySelector<HTMLButtonElement>("button")!,
     panel: menu.querySelector<HTMLElement>(".section-panel")!,
   }));
+  let openMenu: (typeof menus)[number] | undefined;
   const setOpen = (target: (typeof menus)[number] | undefined) => {
-    for (const item of menus) {
-      const open = item === target;
-      item.panel.hidden = !open;
-      item.trigger.setAttribute("aria-expanded", String(open));
+    if (openMenu === target) return;
+    if (openMenu) {
+      openMenu.panel.hidden = true;
+      openMenu.trigger.setAttribute("aria-expanded", "false");
+    }
+    openMenu = target;
+    if (openMenu) {
+      openMenu.panel.hidden = false;
+      openMenu.trigger.setAttribute("aria-expanded", "true");
     }
   };
   for (const item of menus) {
     item.trigger.addEventListener("click", () =>
-      setOpen(item.panel.hidden ? item : undefined),
+      setOpen(openMenu === item ? undefined : item),
     );
     item.menu.addEventListener("focusout", (event) => {
+      if (openMenu !== item) return;
       const next = event.relatedTarget as Node | null;
-      if (next && !item.menu.contains(next) && !item.panel.hidden)
-        setOpen(undefined);
+      if (next && !item.menu.contains(next)) setOpen(undefined);
     });
   }
   document.addEventListener("click", (event) => {
-    if (!menus.some(({ menu }) => menu.contains(event.target as Node)))
+    if (openMenu && !openMenu.menu.contains(event.target as Node))
       setOpen(undefined);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
-    const open = menus.find(({ panel }) => !panel.hidden);
-    if (open) {
+    if (openMenu) {
+      const trigger = openMenu.trigger;
       setOpen(undefined);
-      open.trigger.focus();
+      trigger.focus();
     } else if (nav && !nav.hidden) {
       close();
       toggle?.focus();

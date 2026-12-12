@@ -54,13 +54,24 @@ type Confirmation = {
   expires: number;
   topic: string;
 };
+const derivedKeys = new Map<string, Buffer>();
+function deriveKey(secret: string): Buffer {
+  let key = derivedKeys.get(secret);
+  if (!key) {
+    key = createHash("sha256").update(secret).digest();
+    if (derivedKeys.size > 16) derivedKeys.clear();
+    derivedKeys.set(secret, key);
+  }
+  return key;
+}
+
 export function createToken(
   email: string,
   config: NewsletterConfig,
   now = Date.now(),
 ): string {
   const iv = randomBytes(12),
-    key = createHash("sha256").update(config.secret).digest();
+    key = deriveKey(config.secret);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   const data: Confirmation = {
     email,
@@ -92,7 +103,7 @@ export function readToken(
     if (raw.length < 30) return null;
     const decipher = createDecipheriv(
       "aes-256-gcm",
-      createHash("sha256").update(config.secret).digest(),
+      deriveKey(config.secret),
       raw.subarray(0, 12),
     );
     decipher.setAuthTag(raw.subarray(12, 28));
@@ -201,14 +212,23 @@ export function sameOrigin(
   config: NewsletterConfig,
 ): boolean {
   const origin = request.headers.get("origin");
-  return (
-    origin === new URL(request.url).origin &&
-    (origin === config.origin ||
-      (new URL(config.origin).hostname.endsWith(".vercel.app") &&
-        new URL(origin).hostname.endsWith(".vercel.app")) ||
+  if (!origin) return false;
+  try {
+    const requestOrigin = new URL(request.url).origin;
+    if (origin !== requestOrigin) return false;
+    if (
+      origin === config.origin ||
       origin === "https://nearbycoder.com" ||
-      origin === "https://www.nearbycoder.com")
-  );
+      origin === "https://www.nearbycoder.com"
+    )
+      return true;
+    return (
+      new URL(config.origin).hostname.endsWith(".vercel.app") &&
+      new URL(origin).hostname.endsWith(".vercel.app")
+    );
+  } catch {
+    return false;
+  }
 }
 const attempts = new Map<string, { count: number; reset: number }>();
 function allowAttempt(request: Request, now: number): boolean {

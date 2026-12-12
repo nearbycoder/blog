@@ -81,16 +81,21 @@ function getTodayUtcDate(now: Date): string {
   return now.toISOString().slice(0, 10);
 }
 
+const parsedDateCache = new Map<string, number>();
+
 function parseArticleDate(value?: string): number {
   if (!value) {
     return Number.NaN;
   }
 
-  if (ISO_DATE_ONLY.test(value)) {
-    return Date.parse(`${value}T00:00:00.000Z`);
+  let parsed = parsedDateCache.get(value);
+  if (parsed === undefined) {
+    parsed = ISO_DATE_ONLY.test(value)
+      ? Date.parse(`${value}T00:00:00.000Z`)
+      : Date.parse(value);
+    parsedDateCache.set(value, parsed);
   }
-
-  return Date.parse(value);
+  return parsed;
 }
 
 function getPrimaryPublishDate(entry: ArticleEntryLike): string {

@@ -45,12 +45,19 @@ export const mediaOrigin = "https://media.nerb.dev";
 export function mediaUrl(src: string) {
   return src.startsWith("/videos/") ? `${mediaOrigin}${src}` : src;
 }
+const utcDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const formattedDates = new Map<string, string>();
 export function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(value));
+  let formatted = formattedDates.get(value);
+  if (formatted === undefined) {
+    formatted = utcDateFormatter.format(new Date(value));
+    formattedDates.set(value, formatted);
+  }
+  return formatted;
 }
 import artwork from "../data/article-artwork.json";

@@ -1,0 +1,16 @@
+---
+import { desktopIconSymbols } from "../../lib/desktop-icon-symbols";
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+  style="position:absolute;width:0;height:0;overflow:hidden"
+>
+  {
+    Object.entries(desktopIconSymbols).map(([name, body]) => (
+      <symbol id={`desk-icon-${name}`} viewBox="0 0 24 24" set:html={body} />
+    ))
+  }
+</svg>

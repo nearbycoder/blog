@@ -312,7 +312,7 @@ export function mountCommandPalette(
   });
   dialog.addEventListener("keydown", (event) => {
     event.stopPropagation();
-    if (composing || event.isComposing || event.keyCode === 229) return;
+    if (composing || event.isComposing || event.key === "Process") return;
     if (
       event.key === "Escape" ||
       ((event.metaKey || event.ctrlKey) &&

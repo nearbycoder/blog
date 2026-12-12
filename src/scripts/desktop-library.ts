@@ -1,5 +1,6 @@
 import css from "../styles/desktop-library.css?inline";
 import { installAppStyle } from "./desktop-app-style";
+import { loadDesktopSearchCorpus } from "./desktop-search-corpus";
 import { localState } from "./desktop-local-state";
 import {
   libraryPath,
@@ -114,9 +115,15 @@ export function mountLibrary(
   const savedLocation = { folder: state.folder, query: state.query };
   const historyStore = readLibraryHistory();
   let recentPaths = [...historyStore.value.paths];
+  const fileCountEl = win.querySelector<HTMLElement>("[data-file-count]")!;
+  const emptyEl = win.querySelector<HTMLElement>("[data-desktop-empty]")!;
+  let corpusEnriched = false;
+  let corpusLoading = false;
+  let lastOrderKey = "";
   const files = [...list.querySelectorAll<HTMLElement>("[data-file]")].map(
     (row, order) => {
       const link = row.querySelector<HTMLAnchorElement>("[data-desktop-file]")!;
+      const detail = row.querySelector(".file-date")?.textContent?.trim() || "";
       return {
         row,
         link,
@@ -124,7 +131,8 @@ export function mountLibrary(
         path: libraryPath(link.pathname)!,
         title: link.dataset.fileTitle || link.textContent?.trim() || "Untitled",
         kind: row.querySelector(".file-kind")?.textContent?.trim() || "File",
-        detail: row.querySelector(".file-date")?.textContent?.trim() || "",
+        detail,
+        timestamp: fileDate(detail),
         folder: row.dataset.fileFolder!,
         terms: row.dataset.fileSearch || "",
       };
@@ -278,57 +286,94 @@ export function mountLibrary(
     searchGroupUntil = queryChange ? now + 700 : 0;
     historyControls();
   }
+  function ensureCorpus() {
+    if (corpusEnriched || corpusLoading) return;
+    corpusLoading = true;
+    loadDesktopSearchCorpus().then((corpus) => {
+      corpusLoading = false;
+      if (!corpus || disposed) return;
+      corpusEnriched = true;
+      for (const file of files) {
+        const extra = corpus[file.link.pathname];
+        if (extra) {
+          file.terms = `${file.terms} ${extra}`;
+          file.row.dataset.fileSearch = file.terms;
+        }
+      }
+      if (state.query.trim()) {
+        const wasRestoring = restoring;
+        restoring = true;
+        filter(state.folder, state.query);
+        restoring = wasRestoring;
+      }
+    });
+  }
+
   function filter(folder: string, query: string) {
     state = { ...state, folder, query: query.slice(0, 2000) };
-    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const normalized = query.toLowerCase().trim();
+    if (normalized && !corpusEnriched) ensureCorpus();
+    const terms = normalized ? normalized.split(/\s+/) : [];
+    const starSet = folder === "favorites" ? new Set(state.stars) : null;
+    const recentIndex =
+      folder === "recent"
+        ? new Map(recentPaths.map((path, index) => [path, index]))
+        : null;
     let count = 0;
-    for (const file of files) {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
       const inFolder =
         folder === "all" ||
-        (folder === "favorites"
-          ? state.stars.includes(file.path)
-          : folder === "recent"
-            ? recentPaths.includes(file.path)
+        (starSet
+          ? starSet.has(file.path)
+          : recentIndex
+            ? recentIndex.has(file.path)
             : file.folder === folder);
-      file.row.hidden =
+      const hidden =
         !inFolder || !terms.every((term) => file.terms.includes(term));
-      if (!file.row.hidden) count++;
+      if (file.row.hidden !== hidden) file.row.hidden = hidden;
+      if (!hidden) count++;
     }
-    const sorted = [...files].sort((a, b) => {
-      if (state.sort === "original")
-        return folder === "recent"
-          ? (recentPaths.indexOf(a.path) < 0
-              ? 1000
-              : recentPaths.indexOf(a.path)) -
-              (recentPaths.indexOf(b.path) < 0
-                ? 1000
-                : recentPaths.indexOf(b.path)) || a.order - b.order
-          : a.order - b.order;
-      const direction = state.sort.endsWith("desc") ? -1 : 1;
-      if (state.sort.startsWith("date")) {
-        const aDate = fileDate(a.detail);
-        const bDate = fileDate(b.detail);
-        if (aDate === null || bDate === null)
-          return aDate === bDate ? a.order - b.order : aDate === null ? 1 : -1;
-        return (aDate - bDate) * direction || a.order - b.order;
-      }
-      const field = state.sort.startsWith("kind") ? "kind" : "title";
-      return (
-        a[field].localeCompare(b[field], "en", {
-          numeric: true,
-          sensitivity: "base",
-        }) * direction || a.order - b.order
-      );
-    });
-    // Only move rows whose order changed; typing should retain keyboard focus.
-    sorted.forEach((file, index) => {
-      if (list.children[index] !== file.row)
-        list.insertBefore(file.row, list.children[index] || null);
-    });
-    win.querySelector("[data-file-count]")!.textContent =
-      `${count} ${count === 1 ? "file" : "files"}`;
-    win.querySelector<HTMLElement>("[data-desktop-empty]")!.hidden =
-      count !== 0;
+    const orderKey =
+      state.sort === "original" && folder === "recent"
+        ? `recent:${recentPaths.join(",")}`
+        : state.sort;
+    if (orderKey !== lastOrderKey) {
+      lastOrderKey = orderKey;
+      const sorted = [...files].sort((a, b) => {
+        if (state.sort === "original")
+          return recentIndex
+            ? (recentIndex.get(a.path) ?? 1000) -
+                (recentIndex.get(b.path) ?? 1000) || a.order - b.order
+            : a.order - b.order;
+        const direction = state.sort.endsWith("desc") ? -1 : 1;
+        if (state.sort.startsWith("date")) {
+          const aDate = a.timestamp;
+          const bDate = b.timestamp;
+          if (aDate === null || bDate === null)
+            return aDate === bDate
+              ? a.order - b.order
+              : aDate === null
+                ? 1
+                : -1;
+          return (aDate - bDate) * direction || a.order - b.order;
+        }
+        const field = state.sort.startsWith("kind") ? "kind" : "title";
+        return (
+          a[field].localeCompare(b[field], "en", {
+            numeric: true,
+            sensitivity: "base",
+          }) * direction || a.order - b.order
+        );
+      });
+      // Only move rows whose order changed; typing should retain keyboard focus.
+      sorted.forEach((file, index) => {
+        if (list.children[index] !== file.row)
+          list.insertBefore(file.row, list.children[index] || null);
+      });
+    }
+    fileCountEl.textContent = `${count} ${count === 1 ? "file" : "files"}`;
+    emptyEl.hidden = count !== 0;
     clearRecent.hidden = folder !== "recent";
     clearRecent.disabled = recentPaths.length === 0;
     if (selected?.row.hidden) {
