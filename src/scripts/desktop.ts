@@ -1,6 +1,7 @@
 import { mountPersonalization } from "./desktop-personalization";
 import { getCustomization } from "./desktop-customization";
 import { desktopApps, type DesktopAppId } from "../lib/desktop-apps";
+import { loadDesktopSearchCorpus } from "./desktop-search-corpus";
 import { mountWindowLayout } from "./desktop-window-layout";
 import { mountDesktopShell } from "./desktop-shell";
 import { mountDesktopIcons } from "./desktop-icons";
@@ -553,27 +554,50 @@ if (desktop) {
     resizeObserver.observe(win);
   }
 
+  const fileCountEl = desktop.querySelector<HTMLElement>("[data-file-count]")!;
+  const emptyEl = desktop.querySelector<HTMLElement>("[data-desktop-empty]")!;
+  let corpusEnriched = false;
+  let corpusLoading = false;
+
+  function enrichFileSearch() {
+    if (corpusEnriched || corpusLoading) return;
+    corpusLoading = true;
+    loadDesktopSearchCorpus().then((corpus) => {
+      corpusLoading = false;
+      if (!corpus) return;
+      corpusEnriched = true;
+      for (const file of files) {
+        const link = file.querySelector<HTMLAnchorElement>("[data-desktop-file]");
+        const extra = link ? corpus[link.pathname] : undefined;
+        if (extra && !file.dataset.corpusEnriched) {
+          file.dataset.fileSearch = `${file.dataset.fileSearch ?? ""} ${extra}`;
+          file.dataset.corpusEnriched = "1";
+        }
+      }
+      if (search.value.trim()) filterFiles();
+    });
+  }
+
   function filterFiles() {
     if (libraryTools) {
       libraryTools.filter(folder, search.value);
       return;
     }
-    const terms = search.value
-      .toLowerCase()
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
+    const raw = search.value.toLowerCase().trim();
+    if (raw && !corpusEnriched) enrichFileSearch();
+    const terms = raw ? raw.split(/\s+/) : [];
     let count = 0;
-    files.forEach((file) => {
-      file.hidden =
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const hay = file.dataset.fileSearch ?? "";
+      const hidden =
         (folder !== "all" && file.dataset.fileFolder !== folder) ||
-        !terms.every((term) => file.dataset.fileSearch!.includes(term));
-      if (!file.hidden) count++;
-    });
-    desktop!.querySelector<HTMLElement>("[data-file-count]")!.textContent =
-      `${count} ${count === 1 ? "file" : "files"}`;
-    desktop!.querySelector<HTMLElement>("[data-desktop-empty]")!.hidden =
-      count !== 0;
+        !terms.every((term) => hay.includes(term));
+      if (file.hidden !== hidden) file.hidden = hidden;
+      if (!hidden) count++;
+    }
+    fileCountEl.textContent = `${count} ${count === 1 ? "file" : "files"}`;
+    emptyEl.hidden = count !== 0;
   }
 
   function selectFolder(id: string, activateWindow = true) {
@@ -1047,7 +1071,7 @@ if (desktop) {
     switcherRequest++;
   });
   function onShortcut(event: KeyboardEvent) {
-    if (event.isComposing || event.keyCode === 229) return;
+    if (event.isComposing || event.key === "Process") return;
     const switchShortcut =
       event.ctrlKey &&
       event.shiftKey &&

@@ -277,12 +277,12 @@ const DAY = {
 };
 
 /* ---------- drawing ---------- */
-function towerPaths(towers, colors, mood) {
+function towerPaths(towers, colors, _mood) {
   let light = "";
   let shade = "";
   const tint = (t) =>
     Array.isArray(colors) ? colors : (colors[t.id] ?? colors.hero);
-  const custom = towers.filter((t) => !Array.isArray(colors));
+  const custom = towers.filter(() => !Array.isArray(colors));
   if (custom.length) {
     return towers
       .map((t) => {
@@ -367,7 +367,7 @@ function windows(towers, rand, opts) {
     .join("");
 }
 
-function sunburst(cx, cy, mood, { count = 40, radius = 2300, open = 0 } = {}) {
+function sunburst(cx, cy, _mood, { count = 40, radius = 2300, open = 0 } = {}) {
   let d = "";
   const step = Math.PI / count;
   for (let i = 0; i < count; i += 2) {
@@ -497,7 +497,7 @@ function floodlights(towers, fromTier = 1) {
 }
 
 /** A marquee: a row of bulbs on a low street block. */
-function marquee(city, mood, rand) {
+function marquee(city, mood, _rand) {
   const block = city.front
     .filter((t) => t.street && t.cx > 820 && t.cx < 1460)
     .sort((a, b) => b.tiers[0].hw - a.tiers[0].hw)[0];

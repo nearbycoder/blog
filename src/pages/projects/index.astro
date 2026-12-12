@@ -116,7 +116,7 @@ const projectYear = (entry: (typeof sortedProjects)[number]) => {
     </div>
     <div id="projects-grid" class="project-grid">
       {
-        sortedProjects.map((project, index) => (
+        sortedProjects.map((project) => (
           <div
             data-project
             data-title={project.data.title}
@@ -126,10 +126,10 @@ const projectYear = (entry: (typeof sortedProjects)[number]) => {
             data-live={String(Boolean(project.data.link))}
             data-demos={String(project.data.demoVideos.length > 0)}
             data-featured={String(Boolean(project.data.featured))}
-            data-stack={project.data.stack.join(" ")}
-            data-search={`${project.data.title} ${project.data.summary} ${project.data.role} ${project.data.year} ${project.data.stack.join(" ")}`}
+            data-stack={project.data.stack.join(" ").toLowerCase()}
+            data-search={`${project.data.title} ${project.data.summary} ${project.data.role} ${project.data.year} ${project.data.stack.join(" ")}`.toLowerCase()}
           >
-            <ProjectCard project={project} index={index} heading="h2" />
+            <ProjectCard project={project} heading="h2" />
           </div>
         ))
       }
@@ -141,20 +141,39 @@ const projectYear = (entry: (typeof sortedProjects)[number]) => {
   import type { CustomSelectElement } from "../../lib/custom-select";
 
   const input = document.querySelector<HTMLInputElement>("#project-search")!;
-  const items = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-project]"),
-  );
-  const buttons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-project-filter]"),
-  );
   const era = document.querySelector<CustomSelectElement>("#project-era")!;
   const sort = document.querySelector<CustomSelectElement>("#project-sort")!;
   const grid = document.querySelector<HTMLElement>("#projects-grid")!;
+  const emptyEl = document.getElementById("projects-empty")!;
+  const countEl = document.getElementById("project-count")!;
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-project-filter]"),
+  );
+  const items = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-project]"),
+  ).map((el, order) => ({
+    el,
+    order,
+    title: el.dataset.title ?? "",
+    date: el.dataset.date || "9999",
+    year: Number(el.dataset.year) || 0,
+    ongoing: el.dataset.ongoing === "true",
+    live: el.dataset.live === "true",
+    demos: el.dataset.demos === "true",
+    featured: el.dataset.featured === "true" ? 1 : 0,
+    stack: (el.dataset.stack ?? "").toLowerCase(),
+    search: (el.dataset.search ?? "").toLowerCase(),
+  }));
+
   let activeFilter = "";
+  let currentSort = "newest";
+  let inputRaf = 0;
 
   const validFilters = ["", "live", "typescript", "react", "node", "demos"];
   const validEras = ["", "ongoing", "2026", "2025", "2020-2024", "2015-2019"];
   const validSorts = ["newest", "oldest", "featured", "title", "title-desc"];
+  const backendRe =
+    /node\.js|sqlite|postgresql|graphql|websocket|express|cloudflare|redis|supabase|better auth/;
 
   function restore() {
     const params = new URLSearchParams(location.search);
@@ -169,100 +188,108 @@ const projectYear = (entry: (typeof sortedProjects)[number]) => {
 
   restore();
 
-  const matchesFilter = (item: HTMLElement) => {
+  const matchesFilter = (item: (typeof items)[number]) => {
     if (!activeFilter) return true;
-    const stack = (item.dataset.stack ?? "").toLowerCase();
-    if (activeFilter === "live") return item.dataset.live === "true";
-    if (activeFilter === "demos") return item.dataset.demos === "true";
-    if (activeFilter === "typescript") return /typescript/.test(stack);
-    if (activeFilter === "react") return /\breact\b/.test(stack);
-    return /node\.js|sqlite|postgresql|graphql|websocket|express|cloudflare|redis|supabase|better auth/.test(
-      stack,
-    );
+    if (activeFilter === "live") return item.live;
+    if (activeFilter === "demos") return item.demos;
+    if (activeFilter === "typescript") return item.stack.includes("typescript");
+    if (activeFilter === "react") return /\breact\b/.test(item.stack);
+    return backendRe.test(item.stack);
   };
 
-  const matchesEra = (item: HTMLElement) => {
-    if (!era.value) return true;
-    if (era.value === "ongoing") return item.dataset.ongoing === "true";
-    const year = Number(item.dataset.year);
-    if (era.value === "2026") return year >= 2026;
-    if (era.value === "2025") return year === 2025;
-    if (era.value === "2020-2024") return year >= 2020 && year <= 2024;
-    if (era.value === "2015-2019") return year >= 2015 && year <= 2019;
+  const matchesEra = (item: (typeof items)[number]) => {
+    const selected = era.value;
+    if (!selected) return true;
+    if (selected === "ongoing") return item.ongoing;
+    if (selected === "2026") return item.year >= 2026;
+    if (selected === "2025") return item.year === 2025;
+    if (selected === "2020-2024") return item.year >= 2020 && item.year <= 2024;
+    if (selected === "2015-2019") return item.year >= 2015 && item.year <= 2019;
     return true;
   };
 
-  const filter = () => {
+  const filter = (initial = false) => {
+    inputRaf = 0;
     const query = input.value.toLowerCase().trim();
+    const sortMode = sort.value;
     let count = 0;
-    items.forEach((item) => {
-      item.hidden = !(
-        item.dataset.search!.toLowerCase().includes(query) &&
+    let visibilityChanged = false;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const hidden = !(
+        (!query || item.search.includes(query)) &&
         matchesFilter(item) &&
         matchesEra(item)
       );
-      if (!item.hidden) count++;
-    });
+      if (item.el.hidden !== hidden) {
+        item.el.hidden = hidden;
+        visibilityChanged = true;
+      }
+      if (!hidden) count++;
+    }
 
-    document.getElementById("projects-empty")!.hidden = count !== 0;
-    document.getElementById("project-count")!.textContent =
-      `${count} ${count === 1 ? "project" : "projects"}`;
+    emptyEl.hidden = count !== 0;
+    countEl.textContent = `${count} ${count === 1 ? "project" : "projects"}`;
 
-    const ordered = [...items].sort((a, b) => {
-      if (sort.value === "oldest") {
-        const dateA = a.dataset.date || "9999";
-        const dateB = b.dataset.date || "9999";
-        return (
-          dateA.localeCompare(dateB) ||
-          a.dataset.title!.localeCompare(b.dataset.title!)
-        );
-      }
-      if (sort.value === "featured") {
-        return (
-          (b.dataset.featured === "true" ? 1 : 0) -
-            (a.dataset.featured === "true" ? 1 : 0) ||
-          items.indexOf(a) - items.indexOf(b)
-        );
-      }
-      if (sort.value === "title") {
-        return a.dataset.title!.localeCompare(b.dataset.title!);
-      }
-      if (sort.value === "title-desc") {
-        return b.dataset.title!.localeCompare(a.dataset.title!);
-      }
-      return items.indexOf(a) - items.indexOf(b);
-    });
+    let orderChanged = false;
+    if (sortMode !== currentSort) {
+      currentSort = sortMode;
+      orderChanged = true;
+      const ordered = [...items].sort((a, b) => {
+        if (sortMode === "oldest") {
+          return a.date.localeCompare(b.date) || a.title.localeCompare(b.title);
+        }
+        if (sortMode === "featured") {
+          return b.featured - a.featured || a.order - b.order;
+        }
+        if (sortMode === "title") {
+          return a.title.localeCompare(b.title);
+        }
+        if (sortMode === "title-desc") {
+          return b.title.localeCompare(a.title);
+        }
+        return a.order - b.order;
+      });
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < ordered.length; i++) frag.append(ordered[i].el);
+      grid.append(frag);
+    }
 
-    grid.append(...ordered);
-    grid.dispatchEvent(new CustomEvent("atelier:grid-updated", { bubbles: true }));
+    if (visibilityChanged || orderChanged) {
+      grid.dispatchEvent(
+        new CustomEvent("atelier:grid-updated", { bubbles: true }),
+      );
+    }
 
     const params = new URLSearchParams();
     if (input.value.trim()) params.set("q", input.value.trim());
     if (activeFilter) params.set("filter", activeFilter);
     if (era.value) params.set("era", era.value);
-    if (sort.value !== "newest") params.set("sort", sort.value);
-    history.replaceState(
-      null,
-      "",
-      location.pathname + (params.size ? "?" + params : ""),
-    );
+    if (sortMode !== "newest") params.set("sort", sortMode);
+    const nextUrl = location.pathname + (params.size ? "?" + params : "");
+    if (!initial || nextUrl !== location.pathname + location.search) {
+      history.replaceState(null, "", nextUrl);
+    }
 
-    buttons.forEach((button) =>
+    for (const button of buttons) {
       button.setAttribute(
         "aria-pressed",
         String(button.dataset.projectFilter === activeFilter),
-      ),
-    );
+      );
+    }
   };
 
-  era.addEventListener("change", filter);
-  sort.addEventListener("change", filter);
+  era.addEventListener("change", () => filter());
+  sort.addEventListener("change", () => filter());
   window.addEventListener("popstate", () => {
     restore();
     filter();
   });
-  filter();
-  input.addEventListener("input", filter);
+  filter(true);
+  input.addEventListener("input", () => {
+    if (!inputRaf) inputRaf = requestAnimationFrame(() => filter());
+  });
   buttons.forEach((button) =>
     button.addEventListener("click", () => {
       activeFilter = button.dataset.projectFilter!;

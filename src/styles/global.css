@@ -701,7 +701,11 @@ body:not(.desktop-shell) {
 .icon svg {
   width: 100%;
   height: 100%;
+  fill: none;
+  stroke: currentColor;
   stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 kbd {
   border: 1px solid var(--border);
@@ -4076,4 +4080,17 @@ a.chip:hover {
     grid-template-columns: 1fr;
     gap: 4px;
   }
+}
+
+/* Skip layout/paint for off-screen cards in large archive grids. */
+.project-grid > *,
+.article-archive-grid > *,
+.archive-month li {
+  min-width: 0;
+  max-width: 100%;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 340px;
+}
+.archive-month li {
+  contain-intrinsic-block-size: auto 56px;
 }

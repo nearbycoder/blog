@@ -13,10 +13,9 @@ const { id } = Astro.props;
     rows="6"
     maxlength="10000"
     disabled></textarea><div class="reader-controls">
-    <button class="btn" id="save-note" disabled>Save note</button><button
-      class="btn"
-      id="delete-note"
-      disabled>Delete note</button
+    <button type="button" class="btn" id="save-note" disabled>Save note</button
+    ><button type="button" class="btn" id="delete-note" disabled
+      >Delete note</button
     >
   </div><p class="lab-hint" id="note-status" role="status">
     Enable JavaScript to keep private notes.
@@ -67,7 +66,6 @@ const { id } = Astro.props;
   window.addEventListener("beforeunload", (event) => {
     if (dirty) {
       event.preventDefault();
-      event.returnValue = "";
     }
   });
   window.addEventListener("storage", (event) => {

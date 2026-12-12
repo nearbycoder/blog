@@ -183,7 +183,11 @@
 .desktop-icon svg {
   width: 19px;
   height: 19px;
+  fill: none;
+  stroke: currentColor;
   stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .desktop-workspace {
   flex: 1;
@@ -2128,4 +2132,10 @@
 .desktop-environment[data-desktop] .desktop-notification button {
   border-radius: 50%;
   color: var(--desk-ink);
+}
+
+/* Skip layout/paint for off-screen file rows in the 200+ item desktop library. */
+.desktop-files > li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 48px;
 }

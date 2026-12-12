@@ -74,9 +74,10 @@ import Icon from "./Icon.astro";
     }),
   );
   document.addEventListener("click", (event) => {
-    if (!container.contains(event.target as Node)) close();
+    if (!menu.hidden && !container.contains(event.target as Node)) close();
   });
   container.addEventListener("keydown", (event) => {
+    if (menu.hidden) return;
     if (event.key === "Escape") {
       close();
       trigger.focus();

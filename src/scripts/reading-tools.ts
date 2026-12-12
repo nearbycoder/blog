@@ -89,13 +89,24 @@ if (tools) {
       },
       { rootMargin: `0px 0px -${Math.round(innerHeight * 0.35)}px 0px` },
     );
-  let observer = createObserver();
-  headings.forEach((h) => observer.observe(h));
-  window.addEventListener("resize", () => {
-    observer.disconnect();
+  let observer: IntersectionObserver | null = null;
+  if (headings.length > 0) {
     observer = createObserver();
-    headings.forEach((h) => observer.observe(h));
-  });
+    headings.forEach((h) => observer!.observe(h));
+    let resizeTimer = 0;
+    window.addEventListener(
+      "resize",
+      () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          observer?.disconnect();
+          observer = createObserver();
+          headings.forEach((h) => observer!.observe(h));
+        }, 180);
+      },
+      { passive: true },
+    );
+  }
   const finish = document.querySelector<HTMLButtonElement>(
     "#mark-reading-complete",
   )!;
@@ -108,7 +119,7 @@ if (tools) {
   window.addEventListener("storage", (event) => {
     if (event.key === READING_KEY || event.key === null) sync();
   });
-  window.addEventListener("pagehide", () => observer.disconnect());
+  window.addEventListener("pagehide", () => observer?.disconnect());
   resumeLink.addEventListener("click", () => {
     resume.hidden = true;
   });

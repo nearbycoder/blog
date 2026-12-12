@@ -16,10 +16,16 @@
       button.className = "btn code-copy";
       button.textContent = "Copy code";
       button.setAttribute("aria-label", `Copy code block ${index + 1}`);
+      let resetTimer = 0;
       button.addEventListener("click", async () => {
+        clearTimeout(resetTimer);
         try {
           await navigator.clipboard.writeText(code.textContent ?? "");
           status.textContent = "Code copied.";
+          button.textContent = "Copied";
+          resetTimer = window.setTimeout(() => {
+            button.textContent = "Copy code";
+          }, 2000);
         } catch {
           status.textContent =
             "Clipboard unavailable. Select the code to copy it.";

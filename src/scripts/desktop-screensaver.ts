@@ -34,20 +34,24 @@ export function showScreensaver(desktop: HTMLElement, onWake: () => void) {
   date.hidden = !p.saverDate || p.saver === "blank";
   dialog.querySelector<HTMLElement>(".saver-message")!.hidden =
     p.saver === "blank";
+  const timeFormatter = new Intl.DateTimeFormat(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: p.clockSeconds ? "2-digit" : undefined,
+    hour12: p.clock12,
+  });
+  const dateFormatter = new Intl.DateTimeFormat(undefined, {
+    dateStyle: "full",
+  });
   function tick() {
     if (document.hidden) return;
     const now = new Date();
-    clock.textContent = now.toLocaleTimeString(undefined, {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: p.clockSeconds ? "2-digit" : undefined,
-      hour12: p.clock12,
-    });
+    clock.textContent = timeFormatter.format(now);
     clock.dateTime = now.toISOString();
-    date.textContent = now.toLocaleDateString(undefined, { dateStyle: "full" });
+    date.textContent = dateFormatter.format(now);
   }
   tick();
-  const timer = setInterval(tick, 1000);
+  const timer = setInterval(tick, p.clockSeconds ? 1000 : 15000);
   const visibility = () => {
     dialog.dataset.paused = String(document.hidden);
     tick();

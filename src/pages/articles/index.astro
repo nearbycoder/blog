@@ -114,8 +114,8 @@ const topics = [
               )
             }
             data-title={entry.data.title}
-            data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(" ")}`}
-            data-tags={entry.data.tags.join(" ")}
+            data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(" ")}`.toLowerCase()}
+            data-tags={entry.data.tags.join(" ").toLowerCase()}
           >
             <ArticleCard entry={entry} heading="h2" />
           </div>
@@ -128,16 +128,30 @@ const topics = [
   import "../../lib/custom-select";
   import type { CustomSelectElement } from "../../lib/custom-select";
   const input = document.querySelector<HTMLInputElement>("#article-search")!;
-  const items = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-article]"),
-  );
-  const buttons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-topic]"),
-  );
   const budget =
     document.querySelector<CustomSelectElement>("#article-budget")!;
   const sort = document.querySelector<CustomSelectElement>("#article-sort")!;
+  const grid = document.querySelector<HTMLElement>("#articles-grid")!;
+  const emptyEl = document.getElementById("articles-empty")!;
+  const countEl = document.getElementById("article-count")!;
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-topic]"),
+  );
+  const items = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-article]"),
+  ).map((el, order) => ({
+    el,
+    order,
+    title: el.dataset.title ?? "",
+    minutes: Number(el.dataset.minutes) || 0,
+    search: (el.dataset.search ?? "").toLowerCase(),
+    tags: (el.dataset.tags ?? "").toLowerCase(),
+  }));
+
   let topic = "";
+  let currentSort = "newest";
+  let inputRaf = 0;
+
   function restore() {
     const params = new URLSearchParams(location.search);
     input.value = (params.get("q") ?? "").slice(0, 200);
@@ -167,58 +181,77 @@ const topics = [
           : /engineering|react|development|developer|workflow|programming|reliability/.test(
               tags,
             ));
-  const filter = () => {
+  const filter = (initial = false) => {
+    inputRaf = 0;
     const query = input.value.toLowerCase().trim();
+    const maxMinutes = Number(budget.value);
+    const sortMode = sort.value;
     let count = 0;
-    items.forEach((item) => {
-      item.hidden = !(
-        item.dataset.search!.toLowerCase().includes(query) &&
-        matchesTopic(item.dataset.tags!.toLowerCase()) &&
-        (!Number(budget.value) ||
-          Number(item.dataset.minutes) <= Number(budget.value))
+    let visibilityChanged = false;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const hidden = !(
+        (!query || item.search.includes(query)) &&
+        matchesTopic(item.tags) &&
+        (!maxMinutes || item.minutes <= maxMinutes)
       );
-      if (!item.hidden) count++;
-    });
-    document.getElementById("articles-empty")!.hidden = count !== 0;
-    document.getElementById("article-count")!.textContent =
-      `${count} ${count === 1 ? "article" : "articles"}`;
-    const ordered = [...items].sort((a, b) =>
-      sort.value === "oldest"
-        ? items.indexOf(b) - items.indexOf(a)
-        : sort.value === "shortest"
-          ? Number(a.dataset.minutes) - Number(b.dataset.minutes)
-          : sort.value === "title"
-            ? a.dataset.title!.localeCompare(b.dataset.title!)
-            : items.indexOf(a) - items.indexOf(b),
-    );
-    const grid = document.querySelector("#articles-grid")!;
-    grid.append(...ordered);
-    grid.dispatchEvent(new CustomEvent("atelier:grid-updated", { bubbles: true }));
+      if (item.el.hidden !== hidden) {
+        item.el.hidden = hidden;
+        visibilityChanged = true;
+      }
+      if (!hidden) count++;
+    }
+    emptyEl.hidden = count !== 0;
+    countEl.textContent = `${count} ${count === 1 ? "article" : "articles"}`;
+
+    let orderChanged = false;
+    if (sortMode !== currentSort) {
+      currentSort = sortMode;
+      orderChanged = true;
+      const ordered = [...items].sort((a, b) =>
+        sortMode === "oldest"
+          ? b.order - a.order
+          : sortMode === "shortest"
+            ? a.minutes - b.minutes || a.order - b.order
+            : sortMode === "title"
+              ? a.title.localeCompare(b.title)
+              : a.order - b.order,
+      );
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < ordered.length; i++) frag.append(ordered[i].el);
+      grid.append(frag);
+    }
+
+    if (visibilityChanged || orderChanged) {
+      grid.dispatchEvent(
+        new CustomEvent("atelier:grid-updated", { bubbles: true }),
+      );
+    }
+
     const params = new URLSearchParams();
     if (input.value.trim()) params.set("q", input.value.trim());
     if (topic) params.set("topic", topic);
     if (budget.value !== "0") params.set("minutes", budget.value);
-    if (sort.value !== "newest") params.set("sort", sort.value);
-    history.replaceState(
-      null,
-      "",
-      location.pathname + (params.size ? "?" + params : ""),
-    );
-    buttons.forEach((button) =>
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.topic === topic),
-      ),
-    );
+    if (sortMode !== "newest") params.set("sort", sortMode);
+    const nextUrl = location.pathname + (params.size ? "?" + params : "");
+    if (!initial || nextUrl !== location.pathname + location.search) {
+      history.replaceState(null, "", nextUrl);
+    }
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
+    }
   };
-  budget.addEventListener("change", filter);
-  sort.addEventListener("change", filter);
+  budget.addEventListener("change", () => filter());
+  sort.addEventListener("change", () => filter());
   window.addEventListener("popstate", () => {
     restore();
     filter();
   });
-  filter();
-  input.addEventListener("input", filter);
+  filter(true);
+  input.addEventListener("input", () => {
+    if (!inputRaf) inputRaf = requestAnimationFrame(() => filter());
+  });
   buttons.forEach((button) =>
     button.addEventListener("click", () => {
       topic = button.dataset.topic!;

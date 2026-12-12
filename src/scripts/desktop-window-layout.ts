@@ -141,6 +141,8 @@ export function mountWindowLayout(
             top: number;
             right: number;
             bottom: number;
+            wsWidth: number;
+            wsHeight: number;
             minWidth: number;
             minHeight: number;
             moved: boolean;
@@ -180,6 +182,8 @@ export function mountWindowLayout(
           top: rect.top - bounds.top + workspace.scrollTop,
           right: rect.right - bounds.left + workspace.scrollLeft,
           bottom: rect.bottom - bounds.top + workspace.scrollTop,
+          wsWidth: workspace.clientWidth,
+          wsHeight: workspace.clientHeight,
           minWidth: 0,
           minHeight: 0,
           moved: false,
@@ -227,7 +231,7 @@ export function mountWindowLayout(
           : resize.left;
         const right = direction.includes("e")
           ? Math.min(
-              workspace.scrollLeft + workspace.clientWidth - 8,
+              workspace.scrollLeft + resize.wsWidth - 8,
               Math.max(resize.left + resize.minWidth, resize.right + dx),
             )
           : resize.right;
@@ -239,7 +243,7 @@ export function mountWindowLayout(
           : resize.top;
         const bottom = direction.includes("s")
           ? Math.min(
-              workspace.scrollTop + workspace.clientHeight - 8,
+              workspace.scrollTop + resize.wsHeight - 8,
               Math.max(resize.top + resize.minHeight, resize.bottom + dy),
             )
           : resize.bottom;

@@ -5,21 +5,21 @@ import ShareArticle from "../../components/ShareArticle.astro";
 import { getCollection, render } from "astro:content";
 import { formatDate } from "../../lib/media";
 export async function getStaticPaths() {
-  return (await getCollection("layoff"))
+  const entries = (await getCollection("layoff"))
     .filter((entry) => !entry.data.draft)
-    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+    .sort((a, b) => a.data.date.localeCompare(b.data.date));
+  return entries.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: { entry, next: entries[index + 1] },
+  }));
 }
-const { entry } = Astro.props;
+const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 const cadence = entry.data.week
   ? `Week ${entry.data.week}`
   : entry.data.day
     ? `Day ${entry.data.day}`
     : "Build update";
-const entries = (await getCollection("layoff"))
-  .filter((item) => !item.data.draft)
-  .sort((a, b) => a.data.date.localeCompare(b.data.date));
-const next = entries[entries.findIndex((item) => item.id === entry.id) + 1];
 ---
 
 <BlogLayout
@@ -45,6 +45,8 @@ const next = entries[entries.findIndex((item) => item.id === entry.id) + 1];
             alt={entry.data.title}
             width="1200"
             height="600"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       )

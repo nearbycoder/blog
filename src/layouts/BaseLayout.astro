@@ -1,21 +1,13 @@
 ---
 import "../styles/base.css";
 import newsreaderNormalUrl from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
-import newsreaderItalicUrl from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2?url";
 import jostNormalUrl from "@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url";
-import jetbrainsMonoUrl from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
 import KeyboardHelp from "../components/KeyboardHelp.astro";
-import { labs } from "../data/labs";
-import { getReadingPaths } from "../lib/discovery";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import CommandPalette from "../components/CommandPalette.astro";
+import IconSprite from "../components/IconSprite.astro";
 import { site } from "../data/site";
-import { getCollection } from "astro:content";
-import {
-  compareArticlesByPublishDateDesc,
-  isArticlePublished,
-} from "../lib/articles";
 import { getImagePath } from "astro-opengraph-images";
 import { locate } from "../lib/sections";
 
@@ -29,130 +21,13 @@ const pageTitle = Astro.props.title
 const pageDescription = Astro.props.description ?? description;
 const ogType = Astro.props.type ?? "website";
 const imageAlt = Astro.props.imageAlt ?? pageTitle;
+const jsonLd = Astro.props.jsonLd as Record<string, unknown> | undefined;
 const siteUrl = Astro.site ?? new URL("https://nearbycoder.com");
 const currentUrl = Astro.url ?? new URL("/", siteUrl);
 const canonicalUrl = new URL(currentUrl.pathname, siteUrl).toString();
 const rssUrl = new URL("/rss.xml", siteUrl).toString();
 const ogImageUrl = getImagePath({ url: currentUrl, site: Astro.site });
 const twitterHandle = handle ? `@${handle}` : undefined;
-const includeScheduled = !import.meta.env.PROD;
-
-const articles = ((await getCollection("articles")) as any[]).sort(
-  (a: any, b: any) => compareArticlesByPublishDateDesc(a, b),
-);
-const projects = (await getCollection("projects")) as any[];
-const games = (await getCollection("games")) as any[];
-const layoffEntries = (await getCollection("layoff")) as any[];
-
-const readingPaths = await getReadingPaths();
-const postmortems = (await getCollection("postmortems")).filter(
-  (e) => !e.data.draft,
-);
-const searchItems = [
-  ...labs.map((lab) => ({
-    type: "Experiment",
-    title: lab.title,
-    url: `/lab/${lab.slug}`,
-    subtitle: lab.kind,
-    keywords: lab.description,
-  })),
-  ...readingPaths.map((path) => ({
-    type: "Reading path",
-    title: path.title,
-    url: `/start-here/${path.slug}`,
-    subtitle: `${path.entries.length} stories`,
-    keywords: path.description,
-  })),
-  ...postmortems.map((entry) => ({
-    type: "Postmortem",
-    title: entry.data.title,
-    url: `/postmortems/${entry.id}`,
-    subtitle: entry.data.date,
-    keywords: entry.data.description,
-  })),
-  { type: "Page", title: "Home", url: "/", subtitle: "Navigation" },
-  ...[...site.nav, ...site.explore].map((item) => ({
-    type: "Page",
-    title: item.label,
-    url: item.href,
-    subtitle: "Navigation",
-  })),
-  {
-    type: "Theme",
-    title: "Light mode",
-    url: "theme:light",
-    subtitle: "Appearance",
-    keywords: "theme appearance light mode",
-  },
-  {
-    type: "Theme",
-    title: "Dark mode",
-    url: "theme:dark",
-    subtitle: "Appearance",
-    keywords: "theme appearance dark mode",
-  },
-  {
-    type: "Theme",
-    title: "System theme",
-    url: "theme:system",
-    subtitle: "Appearance",
-    keywords: "theme appearance system mode",
-  },
-  ...articles
-    .filter((entry) => isArticlePublished(entry, { includeScheduled }))
-    .map((entry) => ({
-      type: "Article",
-      title: entry.data.title,
-      url: `/articles/${entry.id}`,
-      subtitle: [entry.data.date, entry.data.readTime]
-        .filter(Boolean)
-        .join(" · "),
-      keywords: [entry.data.description, ...(entry.data.tags ?? [])].join(" "),
-    })),
-  ...projects
-    .filter((entry) => !entry.data.draft)
-    .map((entry) => ({
-      type: "Project",
-      title: entry.data.title,
-      url: `/projects/${entry.id}`,
-      subtitle: [entry.data.year, entry.data.role].filter(Boolean).join(" · "),
-      keywords: [entry.data.summary, ...(entry.data.stack ?? [])].join(" "),
-    })),
-  ...games
-    .filter((entry) => !entry.data.draft)
-    .map((entry) => ({
-      type: "Game",
-      title: entry.data.title,
-      url: `/games/${entry.id}`,
-      subtitle: [entry.data.genre, entry.data.platforms.join(", ")]
-        .filter(Boolean)
-        .join(" · "),
-      keywords: [
-        entry.data.summary,
-        entry.data.engine,
-        ...(entry.data.stack ?? []),
-      ].join(" "),
-    })),
-  ...layoffEntries
-    .filter((entry) => !entry.data.draft)
-    .map((entry) => ({
-      type: "Layoff Build",
-      title: entry.data.title,
-      url: `/layoff/${entry.id}`,
-      subtitle: [
-        entry.data.date,
-        entry.data.week
-          ? `Week ${entry.data.week}`
-          : entry.data.day
-            ? `Day ${entry.data.day}`
-            : null,
-        entry.data.status,
-      ]
-        .filter(Boolean)
-        .join(" · "),
-      keywords: [entry.data.summary, ...(entry.data.stack ?? [])].join(" "),
-    })),
-];
 ---
 
 <!doctype html>
@@ -171,23 +46,11 @@ const searchItems = [
       rel="preload"
       as="font"
       type="font/woff2"
-      href={newsreaderItalicUrl}
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
       href={jostNormalUrl}
       crossorigin
     />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={jetbrainsMonoUrl}
-      crossorigin
-    />
+    <link rel="dns-prefetch" href="https://media.nerb.dev" />
+    <link rel="preconnect" href="https://media.nerb.dev" crossorigin />
     <script is:inline>
       (() => {
         try {
@@ -260,14 +123,24 @@ const searchItems = [
       content="#050608"
       media="(prefers-color-scheme: dark)"
     />
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+        />
+      )
+    }
     <script
       is:inline
-      defer
+      async
       data-domain="nearbycoder.com"
       src="https://tic.nrby.xyz/js/script.js"></script>
     <title>{pageTitle}</title>
   </head>
   <body class:list={["flex flex-col", { "desktop-shell": desktop }]}>
+    {!desktop && <IconSprite />}
     <a class="skip-link" href="#main-content">Skip to content</a>
     {!desktop && <SiteHeader />}
     <main
@@ -279,7 +152,7 @@ const searchItems = [
       <slot />
     </main>
     {!desktop && <SiteFooter />}
-    {!desktop && <CommandPalette items={searchItems} />}
+    {!desktop && <CommandPalette />}
     {!desktop && <KeyboardHelp />}
   </body>
 </html>

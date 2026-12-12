@@ -42,6 +42,10 @@ const sharedInputs = [
   "src/data/project-images.json",
 ];
 
+const OG_TITLE_RE = /<meta[^>]*property="og:title"[^>]*>/;
+const OG_DESC_RE = /<meta[^>]*property="og:description"[^>]*>/;
+const CONTENT_RE = /content="([^"]*)"/;
+
 /** @param {(string | Buffer)[]} parts */
 function hash(...parts) {
   const digest = createHash("sha256");
@@ -56,10 +60,10 @@ function htmlFile(/** @type {string} */ dist, /** @type {string} */ pathname) {
   return join(dist, `${pathname.replace(/\/$/, "")}.html`);
 }
 
-/** A meta tag's raw content attribute, or "" without one. */
-function meta(/** @type {string} */ html, /** @type {string} */ property) {
-  const tag = html.match(new RegExp(`<meta[^>]*property="${property}"[^>]*>`));
-  return tag?.[0].match(/content="([^"]*)"/)?.[1] ?? "";
+/** A meta tag's raw content attribute from <head>, or "" without one. */
+function meta(/** @type {string} */ head, /** @type {RegExp} */ re) {
+  const tag = head.match(re);
+  return tag?.[0].match(CONTENT_RE)?.[1] ?? "";
 }
 
 /**
@@ -102,12 +106,14 @@ export function cachedSocialCards(integration) {
         for (const page of context.pages) {
           const html = htmlFile(dist, page.pathname);
           const source = readFileSync(html, "utf8");
+          const headEnd = source.indexOf("</head>");
+          const head = headEnd === -1 ? source : source.slice(0, headEnd);
           const art = cardArt(page.pathname);
           const key = hash(
             shared,
             page.pathname,
-            meta(source, "og:title"),
-            meta(source, "og:description"),
+            meta(head, OG_TITLE_RE),
+            meta(head, OG_DESC_RE),
             JSON.stringify(art),
             ...art.srcs.map(image),
           );
@@ -126,21 +132,27 @@ export function cachedSocialCards(integration) {
             pages: misses.slice(i, i + 4).map((miss) => miss.page),
           });
         // A palette keeps the full-color PNGs about 70% smaller with no
-        // visible change.
-        for (const { card, cached } of misses) {
-          let png = readFileSync(card);
-          if (basename(card) === "index.png") {
-            const smaller = await sharp(png)
-              .png({ palette: true, quality: 85, effort: 10 })
-              .toBuffer();
-            if (smaller.length < png.length) {
-              png = smaller;
-              writeFileSync(card, png);
-            }
-          }
-          // Write, then rename, so an interrupted build can't leave half a card.
-          writeFileSync(`${cached}.tmp`, png);
-          renameSync(`${cached}.tmp`, cached);
+        // visible change. Compress in small parallel batches for faster cold builds.
+        const COMPRESS_BATCH = 4;
+        for (let i = 0; i < misses.length; i += COMPRESS_BATCH) {
+          await Promise.all(
+            misses.slice(i, i + COMPRESS_BATCH).map(async ({ card, cached }) => {
+              let png = readFileSync(card);
+              if (basename(card) === "index.png") {
+                const smaller = await sharp(png)
+                  .png({ palette: true, quality: 85, effort: 10 })
+                  .toBuffer();
+                if (smaller.length < png.length) {
+                  png = smaller;
+                  writeFileSync(card, png);
+                }
+              }
+              // Write, then rename, so an interrupted build can't leave half a card.
+              const tmp = `${cached}.${process.pid}.tmp`;
+              writeFileSync(tmp, png);
+              renameSync(tmp, cached);
+            }),
+          );
         }
 
         for (const [key, time] of Object.entries(lastUsed))

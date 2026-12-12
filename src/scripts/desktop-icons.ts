@@ -30,6 +30,8 @@ export function mountDesktopIcons(
         startX: number;
         startY: number;
         startScroll: number;
+        boundsWidth: number;
+        boundsHeight: number;
         cell: Cell;
         target: Cell;
         moved: boolean;
@@ -214,6 +216,7 @@ export function mountDesktopIcons(
     button.addEventListener("pointerdown", (event) => {
       if (event.button !== 0 || !event.isPrimary || drag) return;
       suppressedClick = undefined;
+      const bounds = workspace.getBoundingClientRect();
       drag = {
         button,
         id,
@@ -221,6 +224,8 @@ export function mountDesktopIcons(
         startX: event.clientX,
         startY: event.clientY,
         startScroll: shortcuts.scrollLeft,
+        boundsWidth: bounds.width,
+        boundsHeight: bounds.height,
         cell: positions[id],
         target: positions[id],
         moved: false,
@@ -236,12 +241,11 @@ export function mountDesktopIcons(
       drag.moved = true;
       button.classList.add("is-icon-dragging");
       shortcuts.classList.add("is-icon-dragging");
-      const bounds = workspace.getBoundingClientRect();
       const maxLeft = geometry.overflow
         ? geometry.x + (geometry.columns - 1) * geometry.stepX
-        : bounds.width - geometry.width;
+        : drag.boundsWidth - geometry.width;
       button.style.left = `${Math.max(0, Math.min(maxLeft, geometry.x + drag.cell.column * geometry.stepX + dx))}px`;
-      button.style.top = `${Math.max(0, Math.min(bounds.height - geometry.height, geometry.y + drag.cell.row * geometry.stepY + dy))}px`;
+      button.style.top = `${Math.max(0, Math.min(drag.boundsHeight - geometry.height, geometry.y + drag.cell.row * geometry.stepY + dy))}px`;
       drag.target = clamp({
         column: Math.round(drag.cell.column + dx / geometry.stepX),
         row: Math.round(drag.cell.row + dy / geometry.stepY),

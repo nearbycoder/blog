@@ -47,6 +47,15 @@ test("every page has one heading, a social card, and local links that resolve", 
   expect(problems).toEqual([]);
 });
 
+test("HTML payload budgets stay lean and JSON indexes are emitted", () => {
+  expect(statSync("dist/index.html").size).toBeLessThan(80_000);
+  expect(statSync("dist/desktop/index.html").size).toBeLessThan(500_000);
+  expect(served("/command-palette.json")).toBe(true);
+  expect(served("/desktop-search.json")).toBe(true);
+  expect(served("/search-index.json")).toBe(true);
+  expect(served("/robots.txt")).toBe(true);
+});
+
 // One page of each kind, in a real browser.
 const samples = [
   "/",
@@ -76,6 +85,10 @@ for (const path of samples) {
     baseURL,
   }) => {
     const problems: string[] = [];
+    // Stub third-party analytics so local smoke tests never stall on external TLS.
+    await page.route("https://tic.nrby.xyz/**", (route) =>
+      route.fulfill({ status: 204, body: "" }),
+    );
     page.on("pageerror", (error) =>
       problems.push(`script error: ${error.message}`),
     );
@@ -97,3 +110,29 @@ for (const path of samples) {
     expect(problems).toEqual([]);
   });
 }
+
+test("command palette lazily fetches its index and filters results", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) =>
+    route.fulfill({ status: 204, body: "" }),
+  );
+  await page.goto("/");
+  await page.locator("[data-command-trigger]").first().click();
+  const input = page.locator("#command-input");
+  await expect(input).toBeVisible();
+  await input.fill("Roomba");
+  await expect(page.locator("#command-results [role='option']").first()).toBeVisible();
+});
+
+test("projects filtering and sorting work interactively", async ({ page }) => {
+  await page.route("https://tic.nrby.xyz/**", (route) =>
+    route.fulfill({ status: 204, body: "" }),
+  );
+  await page.goto("/projects/");
+  const count = page.locator("#project-count");
+  const initialText = await count.textContent();
+  await page.locator("#project-search").fill("easyaccessqr");
+  await expect(count).not.toHaveText(initialText ?? "");
+  await expect(count).toContainText("1 project");
+});

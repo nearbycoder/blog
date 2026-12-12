@@ -27,9 +27,34 @@ const index = game
   ? { href: "/games", noun: "games", label: "Game details" }
   : { href: "/projects", noun: "projects", label: "Project details" };
 const linkLabel = game ? "Play in your browser" : "Visit project";
+const workJsonLd = {
+  "@context": "https://schema.org",
+  "@type": game ? "VideoGame" : "SoftwareApplication",
+  name: entry.data.title,
+  description: entry.data.summary,
+  url: `https://nearbycoder.com/${game ? "games" : "projects"}/${entry.id}/`,
+  author: {
+    "@type": "Person",
+    name: "Josh Hamilton",
+    url: "https://nearbycoder.com/about/",
+  },
+  ...(game
+    ? {
+        genre: game.genre,
+        gamePlatform: game.platforms,
+      }
+    : {
+        applicationCategory: "DeveloperApplication",
+      }),
+  ...(entry.data.link ? { sameAs: entry.data.link } : {}),
+};
 ---
 
-<BlogLayout title={entry.data.title} description={entry.data.summary}>
+<BlogLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  jsonLd={workJsonLd}
+>
   <article>
     <header class="reading-header">
       <a href={index.href} class="nav-link">← All {index.noun}</a><h1
@@ -104,6 +129,7 @@ const linkLabel = game ? "Play in your browser" : "Visit project";
             width="1200"
             height="600"
             fetchpriority="high"
+            decoding="async"
             style="object-fit:contain"
           />
           {entry.data.imageCaption && (

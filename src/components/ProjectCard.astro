@@ -13,7 +13,14 @@ const game = isGame(project);
   <a href={href} class="project-image" tabindex="-1" aria-hidden="true">
     {
       image ? (
-        <img src={image} alt="" loading="lazy" width="720" height="450" />
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="720"
+          height="450"
+        />
       ) : (
         <span class="project-monogram">{project.data.title.slice(0, 2)}</span>
       )

@@ -6,6 +6,7 @@ export class CustomSelectElement extends HTMLElement {
   private trigger!: HTMLButtonElement;
   private menu!: HTMLElement;
   private items: HTMLElement[] = [];
+  private optionList: { value: string; label: string }[] = [];
   private selected = 0;
   private active = 0;
   private opened = false;
@@ -14,16 +15,13 @@ export class CustomSelectElement extends HTMLElement {
   private events?: AbortController;
 
   get options() {
-    return this.items.map((item) => ({
-      value: item.dataset.value!,
-      label: item.textContent!.trim(),
-    }));
+    return this.optionList;
   }
   get value() {
-    return this.options[this.selected]?.value ?? "";
+    return this.optionList[this.selected]?.value ?? "";
   }
   set value(value: string) {
-    const index = this.options.findIndex((option) => option.value === value);
+    const index = this.optionList.findIndex((option) => option.value === value);
     if (index >= 0) this.selectedIndex = index;
   }
   get selectedIndex() {
@@ -43,6 +41,10 @@ export class CustomSelectElement extends HTMLElement {
     this.trigger = this.querySelector<HTMLButtonElement>('[role="combobox"]')!;
     this.menu = this.querySelector<HTMLElement>('[role="listbox"]')!;
     this.items = [...this.querySelectorAll<HTMLElement>('[role="option"]')];
+    this.optionList = this.items.map((item) => ({
+      value: item.dataset.value!,
+      label: item.textContent!.trim(),
+    }));
     this.trigger.disabled = !this.items.length;
     this.render();
     this.trigger.addEventListener(
@@ -100,17 +102,21 @@ export class CustomSelectElement extends HTMLElement {
       },
       { signal },
     );
-    window.addEventListener("resize", () => this.position(), { signal });
+    window.addEventListener("resize", () => this.position(), {
+      signal,
+      passive: true,
+    });
     // Keep the menu anchored through browser scrolling (including scroll-to-focus).
     document.addEventListener(
       "scroll",
       (event) => {
         if (this.opened && event.target !== this.menu) this.position();
       },
-      { capture: true, signal },
+      { capture: true, signal, passive: true },
     );
     window.visualViewport?.addEventListener("resize", () => this.position(), {
       signal,
+      passive: true,
     });
     document.addEventListener(
       "toggle",
