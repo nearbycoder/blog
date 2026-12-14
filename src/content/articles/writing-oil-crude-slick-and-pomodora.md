@@ -1,171 +1,268 @@
 ---
-title: "I wrote Oil for coding agents. One asked me to change it."
-description: "From a jumping beet in Slick to Pomodora, my first Mac app built with Oil and the Crude UI framework."
+title: "I wrote a programming language called Oil. Then I built Crude."
+description: "How I got Oil to compile itself and built a UI framework for Linux, the web and native Mac apps."
 date: "2026-12-14"
-tags: ["ai", "agents", "oil", "games", "macos", "t3-code"]
-readTime: "8 min read"
+tags: ["oil", "crude", "developer-tools", "ai", "agents", "webassembly", "macos", "t3-code"]
+readTime: "12 min read"
 featured: false
-accent: "lime"
+accent: "amber"
 draft: false
 ---
 
-In the first version of my game engine, when the little red beet in the picture above was standing perfectly still, his vertical velocity was 1,024.
+My favorite file in the [Oil repository](https://github.com/nearbycoder/oil) is called [`oil.oil`](https://github.com/nearbycoder/oil/blob/v0.4.1/bootstrap/oil.oil).
 
-I can explain.
+That's the compiler for [Oil](/projects/oil/), the systems programming language I've been building for coding agents. It's written in Oil.
 
-His name is Beat. If he was moving up 20 millimeters per tick, the game stored 1,044. On the way down, it stored 1,004. When his shoes touched the ground, [this line of code](https://github.com/nearbycoder/slick/blob/3d7226686047b151484e4f37633eeea8882f0138/engine/layout.oil) told the game what to put back.
+On Friday, December 11, at 3:31 in the afternoon, I [checked in the version that could build itself](https://github.com/nearbycoder/oil/commit/64f1ac8f4fad6217ba9408d5e8e8ad4bc4560fab). At 3:34, I [checked in the first piece of Crude](https://github.com/nearbycoder/crude/commit/d439a2b4d289660a046d8f5c1eecd8e6a53d715c), a UI framework written in Oil.
+
+Three minutes and thirteen seconds between those two commits.
+
+I'd already put a coding agent to work on Crude in a separate repo. I wanted to write the code behind a button once and reuse it in a Linux window, a browser or a Mac app. I was curious how far I'd get before I had to change the language.
+
+Turns out a volume slider will tell you a lot about your compiler.
+
+## I started with a graph
+
+Earlier that Friday I'd sent an agent in [T3 Code](https://t3.codes/) a write-up about a programming language called [Blood](https://blood-lang.org/). I was looking at benchmarks for command-line tools written in Blood, comparing them with the programs I use every day.
+
+I wanted to beat those numbers.
+
+I even liked the way Blood named its tools. Could we put an O in front of ours? That's how I ended up with [`ogrep`, `ofd`, `odu`, `ojq` and `oawk`](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap/tools).
+
+We got [our graphs](https://nearbycoder.github.io/oil/#benchmarks). We also got a lesson in how easy it is to fool yourself with a benchmark. In [one set of disk usage tests](https://github.com/nearbycoder/oil/tree/v0.4.1/bench/agent/commands-passes/v0.3.0), Oil won overall. In the second run, if you look only at the rounds where Oil ran before GNU `du`, it was too close to call.
+
+By then I was spending a lot more time thinking about a different question. I've watched coding agents work in languages designed for people. What would I change if I knew going in that an agent was going to write most of the code?
+
+For one thing, I wanted the compiler to tell the agent exactly where it went wrong. I also wanted to know when it needed to stop and ask me a question.
+
+## What should 512 divided by 4 be?
+
+Here's a slightly broken version of the example in [Oil's first README](https://github.com/nearbycoder/oil/blob/ebbecb197181d8a1ea98faf0d141a84dd209d14d/README.md). You can paste it into [the Oil playground](https://nearbycoder.github.io/oil/lab/?example=hello) and hit Run.
 
 ```text
-const REST: u64 = 1024;
-```
-
-The game worked. The problem was that I was also the guy writing the programming language, and I'd specifically asked for it to be good at making games.
-
-## On Friday I wanted to beat a benchmark
-
-On December 11, I sent a coding agent in [T3 Code](https://t3.codes/) a write-up about a language called [Blood](https://blood-lang.org/). I'd been looking at graphs comparing command-line tools written in Blood to the programs they were replacing. I wanted to see if I could beat those numbers.
-
-I had a name, **Oil**, and a fairly unreasonable list of things I wanted out of it. Compile fast. Catch mistakes while it still had the source in front of it. Build a server. Build a game. Compile to WebAssembly so I could run it in a browser. And design it for the thing that was going to write an awful lot of the code in it.
-
-A coding agent.
-
-One of my first follow-ups was about naming. Blood put a B in front of the names of its tools. Could we put an O in front of ours? That's how I ended up with [a directory of programs](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap/tools) that includes `ogrep`, `ofd`, `odu`, `ojq` and `oawk`.
-
-We did get our graphs. The [Oil 0.3 command tests](https://github.com/nearbycoder/oil/tree/v0.4.1/bench/agent/commands-passes/v0.3.0) favored Oil across all five of the main workloads on that Linux box. There's a detail in the results I like. Take the second run, look at the disk usage test and keep only the rounds where Oil ran before GNU `du`. Now it's too close to call. Even the order you start two programs in can change the story you tell about them.
-
-## What do you give the agent when it's wrong?
-
-Here's a little program I used to check [Oil](/projects/oil/) while writing this post.
-
-```text
-fn pace(metres: u64, seconds: u64) -> u64 {
-    metres / seconds
+fn average(total: u64, requests: u64) -> u64 {
+    total / requests
 }
 
 fn main() -> unit needs { stdout } {
-    print(pace(120, 4))
+    print(average(512, 4))
 }
 ```
 
-I can do that one in my head. It's 30.
+![Oil's browser compiler highlights the slash in total divided by requests and reports a possible division by zero on line 2.](/images/articles/oil-playground-average.webp)
 
-The compiler won't build it.
+_I'm passing in a four. I promise._
 
-`seconds` is an unsigned integer. It can be zero. If somebody else calls `pace` tomorrow, the fact that I happened to pass 4 today won't help them. Run `oil check --json` and the agent gets a possible division by zero, the file, line 2, column 12 and the byte offset of the slash.
+Oil checks `average` against what I said it would accept. I told it `requests` could be any unsigned 64-bit integer. That includes zero. Somebody calling this function tomorrow is entitled to take me at my word.
 
-Now the agent has a much better question to ask me. **What should happen when no time has elapsed?** For this example, I want zero. The body becomes one line.
+On Linux, `oil check --json` gave me the file, line 2, column 11 and the byte offset of the slash. That's enough information for an editor to highlight the problem or an agent to go straight to it.
 
-```text
-if seconds == 0 { 0 } else { metres / seconds }
-```
+Here's the part I want the agent to ask me about. **If the server hasn't received any requests, what do I want the report to say?**
 
-Now it prints 30. I can also see from the two function signatures that `main` needs permission to write to standard output and `pace` just does math.
-
-The first compiler was written in Rust. Today you can open [the source for the compiler](https://github.com/nearbycoder/oil/blob/v0.4.1/bootstrap/oil.oil) and read it in Oil. You still need a compiler to get started, so the repo includes a small prebuilt one called a seed. I used the Linux x64 seed to build the compiler, then had the result compile the same file again. Both builds came out to 388,421 bytes. Every byte matched the seed.
-
-That's a fun program to get working in your own language. I also wanted a button I could click.
-
-## Crude and a 15-byte step to the left
-
-About an hour and twenty minutes after my first message about Oil, I sent over a link to [Rune](https://github.com/anomalyco/rune). I wanted to take a run at a UI framework like that, written in Oil. I called it [Crude](/projects/crude/) and asked for it to live in a separate repository. If it needed something the language didn't have yet, I wanted to find out the same way anybody else using Oil would.
-
-Here's a tiny test you can try in [Crude's text editor](https://nearbycoder.github.io/crude/demo/grapheme/). Put the cursor at the end of `é🇯🇵👩🏽‍💻`. Hold Shift and press the left arrow once.
-
-![Crude shows an accented e, the Japanese flag and a woman at a laptop. The final emoji is selected, and the counters show three clusters, eight scalars and 26 bytes.](/images/projects/crude-grapheme.webp)
-
-_All three characters fit on one line. The last one takes up more than half the bytes._
-
-The e and its accent take three bytes. The flag takes eight. The woman, her skin tone, the invisible joiner and the laptop take another 15. One press of the arrow key should select that last character in its entirety.
-
-I ran the same edit twice, on Linux, without opening a window. Once I asked Crude for a PNG. That's the picture above. The other time I asked for its tree of controls. The text box reported that the selection started at byte 11 and ended at byte 26.
-
-I can look at that picture and tell you the highlight looks right. An agent can check those two numbers every time it changes the editor.
-
-## On Sunday the game engine filed a feature request
-
-By Sunday I had an agent working on [Slick](/projects/slick/), a game engine written in Oil. You can [play Clover Run](https://nearbycoder.github.io/slick/play/) in your browser. Hold Space down to jump. Let go a little early to land on a shorter platform. Press 2 and you can try it in 3D.
-
-![Beat in orange shoes at the foot of a ramp in Windmill Heights, with gold notes, apple trees and the sea beyond.](/images/projects/slick-windmill.webp)
-
-_If you've been following along since [Quadrillion Beets](/articles/building-quadrillion-beets-from-a-youtube-playthrough/), apparently I'm still making games about beets._
-
-Press 3 and you're in the editor. You can move the platforms around in the sandbox, open the Oil script, change it and compile it right there in the browser. The compiler itself runs as WebAssembly. When you're done you can hand somebody a single HTML file with a playable game in it.
-
-The agent working on Slick said Oil's range checks had already caught a possible division by zero. Then it got to the part that was giving it trouble.
-
-> My first language improvement would be checked signed cell reads and writes.
-
-That brings us back to 1,024.
-
-Oil could already do math with negative numbers. The problem came when the game had to remember one between frames. The workspace that holds the game state let you read and write unsigned numbers. To make room for falling, the game had moved zero up by 1,024. Every bit of code that touched velocity had to remember the arrangement.
-
-I pasted that message into the conversation with the agent working on Oil. We'd already published 0.4.0. That evening we shipped [0.4.1](https://github.com/nearbycoder/oil/blob/v0.4.1/docs/releases/v0.4.1.md) with two new functions, `cell_i64` and `put_cell_i64`. Same eight bytes in memory. Now you could read and write them as a signed number.
-
-Here's [what changed in Slick](https://github.com/nearbycoder/slick/commit/6edcf6d3f09f112ad1cb10e875ee612b091d7087). Going up, Beat loses 10 millimeters per tick of speed each step. Once he starts falling, gravity pulls a little harder. There's a limit to how fast he can fall.
+For [the little program I wrote to report request times](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap/examples/telemetry), I want zero. This is enough for Oil to figure out that the division is safe.
 
 ```text
-let falling = if rise < 0 { rise - 13 } else { rise - 10 };
-let speed = if falling < -385 { -385 } else { falling };
+if requests == 0 { 0 } else { total / requests }
 ```
 
-And when he lands?
+Now it prints 128. See `needs { stdout }` on `main`? That's where I tell Oil this function can write to the terminal. Put a debug print inside `average` and the compiler will ask you to declare that there, too. You can [try a missing declaration in the playground](https://nearbycoder.github.io/oil/lab/?example=effect).
+
+## How do you compile the first compiler?
+
+I started with Rust.
+
+The [first version of Oil](https://github.com/nearbycoder/oil/tree/ebbecb197181d8a1ea98faf0d141a84dd209d14d/src) was a Rust program that could read Oil, check it and generate C for Clang to compile. That gave me just enough of a language to start writing another compiler.
+
+I went back to that Friday afternoon commit while writing this and rebuilt it from scratch. The part I like is [how small the handoff was](https://github.com/nearbycoder/oil/blob/64f1ac8f4fad6217ba9408d5e8e8ad4bc4560fab/bootstrap/reference/prelude.oil). Six functions. Read and write a number in memory. Read and write a byte. Redirect a file. Report an error.
+
+With those six things available, the code in `oil.oil` could read its own source, break it into tokens, check function calls, pick CPU instructions and write a Linux executable.
+
+So I used the Rust toolchain to build that compiler. Then I gave it `oil.oil`. Then I took the executable it produced and gave *that* one `oil.oil`.
+
+Both Linux x64 builds came out to **41,691 bytes**. I compared them with each other and with the original compiler I checked in on Friday. Every byte matched.
+
+If you've ever wondered what people mean when they say a language is *self-hosting*, that's it. You can keep going around that loop without Rust or Clang.
+
+Today the [Oil 0.4.1 checkout](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap#linux-bootstrap) includes a starting compiler called a seed. I ran the same two builds with that version. This time I got 388,421 bytes. Still identical.
+
+Apparently I found a few things to add over the weekend.
+
+## The program that compiled and got the wrong answer
+
+Remember the request times? I gave that program a single request that came in at time 100 and took 14 milliseconds. The report said the average was 14 milliseconds.
+
+Then I swapped the order of two fields in a record. The program still compiled. Now the same request took **100 milliseconds**.
+
+Here's what the call looked like in the failing version.
 
 ```text
-set_signed(VY, 0);
+Sample(time, elapsed, success)
 ```
 
-I love that I got to ship a new version of a programming language so I could write zero.
+Time and elapsed time are both numbers. When I moved `elapsed` into the first position in the record, the timestamp quietly became the duration. Imagine an agent doing that halfway through a much larger edit and telling you the build passed.
 
-Slick has a recording of the button presses it takes to finish each course. I replayed both. Beat collected 32 of 32 notes and rang the bell in 1,143 ticks in 2D and 983 in 3D. The game still worked. The next person reading the code has one less thing to figure out.
-
-## On Monday I put Oil in my menu bar
-
-[Pomodora](/projects/pomodora/) is my first native Mac app built with Oil and Crude. It's a Pomodoro timer, which is also why you'll find it [on GitHub under Pomodoro](https://github.com/nearbycoder/Pomodoro).
-
-![Pomodora’s main window with 25:00 above the Start button, a fire lookout, a lake and a mountain sunset.](/images/projects/pomodora-window.webp)
-
-_Sunset Lookout, one of 18 scenes. You can close the window and leave the clock running in the menu bar._
-
-There are three places to see the time. The big window, the popover in the menu bar and a tiny clock that floats over your work. I wanted to be able to start a session in one, pause it in another and pick it back up with the space bar.
-
-Crude gives the button a name that stays put, `toggle`, even as the label goes from Start to Pause to Resume. Every view sends the same action to [one Oil timer](https://github.com/nearbycoder/Pomodoro/blob/main/Sources/Oil/Timer.oil). While it's running, the timer remembers when it's due to finish.
-
-That leaves a question the compiler has absolutely no business answering. What happens if I start a 25-minute focus session, close my laptop and open it tomorrow?
-
-I ran the timer with a clock I could move forward by hand. I turned on automatic breaks and let the same session finish three times.
-
-- **Five seconds late.** The app credited one session and started my break.
-- **Five seconds and one millisecond late.** It credited the same session and waited for me to start the break.
-- **A day late.** Still one session, logged at the time it was supposed to finish.
-
-Here's the whole decision about starting the next timer. `end` is the deadline and `now` is the time on the clock when the app gets a chance to check it.
+So I added [labels to record constructors](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap/tests/labeled).
 
 ```text
-if auto == 1 && minus(now, end) <= 5000 { start(now) }
+Sample(time: time, elapsed: elapsed, success: success)
 ```
 
-I don't want my Mac putting in a full day of work while I'm asleep.
+With the labels I got 14 in either order. [Oil's `oagent` tool](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap/tools/oagent) can now go through a project and propose the patch to add those names **before** you move the fields around.
 
-## The expensive part was drawing the numbers
+I wanted to bring that same idea to building an interface. If an agent changed the order of three switches on a screen, how would it know it was still turning on the right one?
 
-Oil's Mac tools could build the timer as a command-line program. Getting a window on screen took [a small addition inside Pomodora](https://github.com/nearbycoder/Pomodoro/blob/main/Docs/MacApp.md). It produces an object file Apple's linker understands and connects Oil to six functions in the Objective-C runtime. AppKit handles the windows, menus and controls.
+## Crude started with three switches
 
-On the M5 Max used for the release, compiling the desktop app took about 10 milliseconds. Compiling and linking together took 94 milliseconds. A full repeat build with the art and sound already prepared took just over two seconds.
+About an hour and twenty minutes after I first asked about Oil, I sent over a link to [Rune](https://github.com/anomalyco/rune). What got me interested was the idea that you could build an interface, interact with it and find out exactly what it did without ever opening a window.
 
-Then there was the clock.
+I wanted that in Oil. I called it [Crude](/projects/crude/).
 
-In a five-second test, the first way of drawing those big changing numbers used 222 MiB of memory. Think about how many different characters a countdown ever draws.
+The first commit could draw into a rectangle and write a PNG. The next two gave me a column of switches, keyboard focus and a way to click on things. Here's how I set up the switches in [that little settings app](https://github.com/nearbycoder/crude/blob/main/examples/console.oil).
 
 ```text
-0123456789:
+column(52, 142, 640, 12);
+toggle("LIVE PREVIEW", true);
+toggle("HIGH CONTRAST", false);
+toggle("REDUCED MOTION", false)
 ```
 
-[That exact string is in the source](https://github.com/nearbycoder/Pomodoro/blob/main/Sources/Mac/Numerals.oil). The app asks the system font for those eleven outlines once per size and draws them again as the time changes. A separate text field still gives assistive software the current value. The same short test came in at 41 MiB. The [full measurements](https://github.com/nearbycoder/Pomodoro/blob/main/Docs/Performance.md) include the longer countdown, switching scenes and the much higher peaks during transitions.
+I give Crude the starting position, the width of the column and the gap between rows. It works out where to draw each switch and what counts as a click on it. Here's what I get when I turn on High Contrast.
 
-On Friday I was asking an agent to make a language faster than somebody else's. By Monday I was looking at how much memory it took to draw a colon.
+![Crude's settings panel. The High Contrast switch is on and outlined in amber to show it has keyboard focus.](/images/articles/crude-console-hd.webp)
 
-If you're writing a language for coding agents, here's the experiment I'd repeat. Give a second agent a real project, let it get far enough to do something awkward, then ask what it would change about the language. Ask to see the code that made it say that.
+I made that picture twice. Once with the keyboard and once with a click. After running [the quick start](https://nearbycoder.github.io/crude/#quickstart), I ran these commands from the `crude` directory.
 
-In my case it was a beet standing still.
+```sh
+out/console png tab press > keyboard.png
+out/console png tap 350 240 > pointer.png
+cmp keyboard.png pointer.png
+```
 
-You can [try the signed numbers in Oil](https://nearbycoder.github.io/oil/lab/?example=turn), [play with Crude](https://nearbycoder.github.io/crude/), [make a game in Slick Studio](https://nearbycoder.github.io/slick/play/#studio) or [download Pomodora](https://github.com/nearbycoder/Pomodoro/releases/latest) for an Apple silicon Mac running macOS 13 or newer.
+Same picture, down to the last byte. Change `png` to `tree` in those first two commands and Crude will tell you what it thinks is on the screen. Here's the part I care about.
+
+```json
+{
+  "role": "switch",
+  "label": "HIGH CONTRAST",
+  "focused": true,
+  "checked": true
+}
+```
+
+Then I swapped the last two switches, rebuilt the app and ran both commands again.
+
+The pictures still matched. **Both times I'd turned on Reduced Motion.**
+
+Same problem as the request times. If I want High Contrast on, I need to check it by name. An agent can read that tree and tell me which switch got the click and where the keyboard focus went. I can look at the picture and tell it I don't like the color.
+
+We both get to be useful.
+
+## The slider that sent me back to the compiler
+
+Let's say I want a volume slider that goes from 0 to 100 in increments of 5. Fifteen is a perfectly good value. Fourteen isn't.
+
+The person using [Crude's slider](https://github.com/nearbycoder/crude/blob/316098e2da1e80144f39cc3631b044a57dc3e1a6/src/slider.oil) gets to pick the step size. I need to know if the value divides evenly by that step. The `%` operator gives me the remainder. And just like the division in `average`, it needs a check for zero.
+
+```text
+fn aligned(value: u64, step: u64) -> bool {
+    if step > 0 {
+        value % step == 0
+    } else {
+        false
+    }
+}
+```
+
+I went back to [the self-hosted compiler I had on Friday afternoon](https://github.com/nearbycoder/oil/tree/2c3ad06c0e3647265da1f6cff934dcf880425a34/bootstrap) and tried that function.
+
+It told me I might divide by zero. Look at the line right above the percent sign. **I just checked.**
+
+The [fix at 4:23 that afternoon](https://github.com/nearbycoder/oil/commit/ee61c8d169657ba2fdbec45c255af8c7179e46ad) was in `oil.oil`. The compiler keeps track of the smallest and largest numbers a variable could hold. Going into that `if`, the smallest possible value of `step` is zero. Inside the block it's one. When the compiler gets to the closing brace it has to put the zero back, or it'll let me do an unsafe division on the very next line.
+
+Here's the fun part. **I used the compiler that couldn't build my slider example to build the compiler that could.**
+
+I tried it while writing this. The new compiler matched the one in that commit byte for byte. It accepted the same file the old one rejected. Fifteen passed, fourteen failed and a step size of zero returned false. I tried dividing by `step` again after the closing brace and Oil caught it.
+
+That's why I wanted Crude in its own repository. I could have spent the rest of Friday making `ogrep` faster and been perfectly happy with the language I had.
+
+[Slick](/projects/slick/), my game engine, turned up another gap on Sunday. Oil could do math with negative numbers, but the cells where the game kept its state between frames only held unsigned values. The agent had moved zero up to 1,024 to leave room for falling. We added [signed storage in Oil 0.4.1](https://github.com/nearbycoder/oil/blob/v0.4.1/docs/releases/v0.4.1.md). I got to ship a new version of a programming language so I could [write zero](https://github.com/nearbycoder/slick/commit/6edcf6d3f09f112ad1cb10e875ee612b091d7087).
+
+## The same edit on Linux and the web
+
+Once Crude knew what a control was and what it could do, I had a choice to make for each app. How much of the interface did I want to take with me to the next platform?
+
+For [Crossing](https://nearbycoder.github.io/oil/crossing/), the answer was pretty much all of it. It's a transit editor you can open in your browser or build as a [Linux desktop app](https://github.com/nearbycoder/oil/tree/v0.4.1/bootstrap/examples/transit/editor).
+
+The dwell time tells a shuttle how long to wait at a stop. Open a fresh map, press **D** and type `256`.
+
+![Crossing's route editor with Route 7 selected. The dwell field still reads 25 and the message under the map asks for a number from 0 to 255.](/images/articles/crude-crossing-dwell.webp)
+
+_I typed three digits. There are two in the box._
+
+The limit is 255. When I typed the 6, the editor kept the 25, left my cursor in the field and told me the range. Backspace, 0, Enter. Now the shuttle waits 20 ticks, or one second.
+
+How many times should I have to write that interaction?
+
+The [Oil code for the editor](https://github.com/nearbycoder/oil/blob/v0.4.1/bootstrap/examples/transit/editor/editor.oil) decides whether to accept each digit. Crude keeps track of which control has focus, the range it accepts and where it goes on the screen.
+
+The [build script](https://github.com/nearbycoder/oil/blob/v0.4.1/bootstrap/examples/transit/editor/build.sh) has one list of source files for the map, the simulation, the editor and the Crude controls. It hands that list to two compilers. The Linux build adds code to talk to an X11 window. The web build adds a small Oil function the page can call when you press a key or tap the map. That version runs as WebAssembly and draws to a canvas.
+
+I built both versions from the same checkout and ran [a recording of 34 actions](https://github.com/nearbycoder/oil/blob/v0.4.1/bootstrap/examples/transit/editor/session.json) against each one. That bad 6 is action 14.
+
+At the start and after every action, the test compared the transit network, Crude's description of the controls and the actual pixels read back from a Linux window on a virtual display and a Chrome canvas. I ran it at two resolutions. All 35 checkpoints matched at each size.
+
+Now if I change what happens when you type that 6, I have one place to make the change and two places to catch myself breaking it.
+
+## Sometimes I want the browser to do the work
+
+If I'm drawing a transit map, I want to be in charge of every pixel. If I'm typing a paragraph on my phone, I want the browser to handle the keyboard, text selection and paste.
+
+[Daybook](https://nearbycoder.github.io/crude/daybook/) is a notebook I built to work that way.
+
+![Daybook in a browser with a list of projects, a searchable notebook and an open entry about a morning at South Pier.](/images/articles/crude-daybook.webp)
+
+_This copy of Daybook is one HTML file I opened from disk. It works offline._
+
+The [Oil part](https://github.com/nearbycoder/crude/tree/main/examples/daybook) searches the notebook, sorts the entries, validates a backup before importing it and keeps track of what you can undo. [Crude's browser adapter](https://github.com/nearbycoder/crude/blob/main/docs/dom.md) gives you real HTML controls to type into.
+
+I ran the same notebook model as a native program on Linux and as WebAssembly. The tests compared 29 views and documents. Then I ran the browser tests for the things a Linux command-line program can't tell me, like whether the editor fits on a phone and where focus goes when I save a note.
+
+In Crossing, I wanted to share the drawing code. In Daybook, I'm quite happy for the text selection handles on your phone to look and behave just like they do everywhere else on your phone.
+
+## My first Mac app in Oil
+
+On Monday I put [Pomodora](/projects/pomodora/) in my menu bar. It's my first native Mac app built with Oil and Crude. It's a Pomodoro timer, which is why the [repo is called Pomodoro](https://github.com/nearbycoder/Pomodoro). You can [download it](https://github.com/nearbycoder/Pomodoro/releases/latest) for an Apple silicon Mac running macOS 13 or newer.
+
+![Pomodora's main Mac window shows 25 minutes and a Start button over a lake and a fire lookout at sunset.](/images/projects/pomodora-window.webp)
+
+_Sunset Lookout, one of 18 scenes. There's a much smaller version of that clock floating over my other windows when I need it._
+
+I wanted to start a session in the main window, close it, pause from the menu bar and pick it back up from the little floating clock. Here's [the button in Oil](https://github.com/nearbycoder/Pomodoro/blob/main/Sources/Oil/Interface.oil).
+
+```text
+button(TOGGLE, "toggle", toggle_name());
+```
+
+The name I see changes from Start to Pause to Resume. The name Crude uses stays `toggle`. Whichever view I have open, that action goes to [one timer](https://github.com/nearbycoder/Pomodoro/blob/main/Sources/Oil/Timer.oil).
+
+Crude describes the controls, lays them out and routes their actions. AppKit gives me the actual Mac windows, menus and buttons. Getting the two together took [some work on the Mac side](https://github.com/nearbycoder/Pomodoro/blob/main/Docs/MacApp.md). The app has its own extension to Oil's compiler that produces an object file Apple's linker can use. The code talking to AppKit is written in Oil, too.
+
+Here's the test I'd take with me to any other platform.
+
+I turn on automatic breaks, start a 25-minute focus session, close my laptop and forget about it until tomorrow. How much work did I get done?
+
+I ran the Oil timer on Linux with a clock I could move forward by hand. Five seconds late, it counted one session and started my break. Five seconds **and one millisecond** late, it counted one session and waited for me. A day late, it still credited one session, right when it was supposed to end.
+
+I don't want my laptop putting in a full day's work while I'm asleep.
+
+## What I'd reuse for the next app
+
+Say I wanted a web version of Pomodora. I'd start with that test. Then I'd take the timer and the actions behind the controls and give `toggle` a real HTML button, the same way Daybook gets a real text field. I'd have to decide where to save the session and what to do when a browser tab goes to sleep. I already know what the clock should say when it wakes up.
+
+Oil is still experimental. It has [a Windows compiler](https://github.com/nearbycoder/oil/blob/v0.4.1/docs/platform-bootstrap.md), for instance, and I'd still have to build the part that connects Crude to native Windows controls.
+
+If I were starting another Mac app today, I'd start with [Cadence](https://github.com/nearbycoder/crude/blob/main/docs/macos.md). It's a small Crude app with a window, a menu bar popover and a floating panel already talking to the same model. For the browser, there are [80 examples you can take apart](https://nearbycoder.github.io/crude/).
+
+If you're curious, open the [Crude settings panel](https://nearbycoder.github.io/crude/demo/console/) and choose **UI tree**. Turn on High Contrast and watch what changes. Or [start with the compiler](https://nearbycoder.github.io/oil/lab/?example=hello) and see if you can get it to print 128.
+
+I started Friday wanting a faster answer from `grep`. The part of this weekend I'm most excited about is that I can sit down on Linux, write a test for what happens when I close my MacBook and run it against the code that's counting down in my menu bar.

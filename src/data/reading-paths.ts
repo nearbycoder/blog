@@ -23,7 +23,7 @@ export const readingPaths = [
       },
       {
         id: "writing-oil-crude-slick-and-pomodora",
-        note: "See how a jumping beet led to a change in the Oil compiler.",
+        note: "Follow Oil from its first compiler to Crude apps on Linux, the web and macOS.",
       },
     ],
   },

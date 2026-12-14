@@ -31,7 +31,7 @@
       "reviewedCommit": "f559cc3e82694fdd2514eee805396508af426d50",
       "page": "/projects/slick/",
       "action": "added",
-      "notes": "The Studio, island, windmill and courier captures are from site/images. Clover Run provides the article cover. All three players have arcade entries."
+      "notes": "The Studio, island, windmill and courier captures are from site/images. All three players have arcade entries."
     },
     {
       "repository": "https://github.com/nearbycoder/claw-and-effect",
@@ -87,7 +87,7 @@
       "reviewedCommit": "830bb4e190e9bbba1b5f22ab12d12f8236da094a",
       "page": "/projects/crude/",
       "action": "added",
-      "notes": "Rendered the library, spreadsheet, grapheme and node graph scenes from a local build of the gallery."
+      "notes": "Rendered the library, spreadsheet, grapheme and node graph scenes from a local build of the gallery. The article shows the settings console after tab press and the locally built Daybook app."
     },
     {
       "repository": "https://github.com/nearbycoder/otter-rush",
@@ -103,7 +103,7 @@
       "reviewedCommit": "f5a61a14e16c17cf2a1c372d8b8eb08fa76074fc",
       "page": "/projects/oil/",
       "action": "added",
-      "notes": "Website artwork, Crossing and Relay. Local Linux x64 build of Oil 0.4.1 for the diagnostic and self-hosting check."
+      "notes": "Website artwork, Crossing and Relay. The article cover uses assets/wordmark.svg and site/current.webp from Oil. The Crossing capture is from the local browser build at step 14 of the editor replay. Rebuilt the first self-hosting compiler and Oil 0.4.1 on Linux x64."
     },
     {
       "repository": "https://github.com/nearbycoder/thawline",
