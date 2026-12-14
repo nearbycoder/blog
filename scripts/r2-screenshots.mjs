@@ -16,7 +16,7 @@ const checksums = new Map(
     .filter(Boolean)
     .map((line) => JSON.parse(line)),
 );
-const folders = ["images/games", "images/projects"];
+const folders = ["images/games", "images/projects", "images/articles"];
 const types = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
@@ -56,7 +56,7 @@ async function publish(file) {
   const type = types[extname(file)];
   if (!type || !folders.some((folder) => key.startsWith(folder + "/"))) {
     throw new Error(
-      `Expected a screenshot under public/images/games or public/images/projects: ${file}`,
+      `Expected artwork under ${folders.map((folder) => "public/" + folder).join(", ")}. Received ${file}`,
     );
   }
   const digest = sha256(readFileSync(file));
