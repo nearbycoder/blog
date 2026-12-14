@@ -1,8 +1,17 @@
+const oilStory = {
+  articles: ["writing-oil-crude-slick-and-pomodora"],
+  updates: [],
+};
+
 /** Explicit editorial relationships, independent of fuzzy search or matching titles. */
 export const projectStories: Record<
   string,
   { articles: string[]; updates: string[] }
 > = {
+  oil: oilStory,
+  crude: oilStory,
+  slick: oilStory,
+  pomodora: oilStory,
   "clank-run": {
     articles: ["how-clank-works-from-a-button-click-to-a-running-app"],
     updates: [],

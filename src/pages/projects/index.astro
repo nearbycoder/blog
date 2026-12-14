@@ -28,6 +28,7 @@ const filters = [
   { label: "Live sites", value: "live" },
   { label: "TypeScript", value: "typescript" },
   { label: "React", value: "react" },
+  { label: "Oil", value: "oil" },
   { label: "Node & APIs", value: "node" },
   { label: "With demos", value: "demos" },
 ];
@@ -169,7 +170,7 @@ const projectYear = (entry: (typeof sortedProjects)[number]) => {
   let currentSort = "newest";
   let inputRaf = 0;
 
-  const validFilters = ["", "live", "typescript", "react", "node", "demos"];
+  const validFilters = buttons.map((button) => button.dataset.projectFilter);
   const validEras = ["", "ongoing", "2026", "2025", "2020-2024", "2015-2019"];
   const validSorts = ["newest", "oldest", "featured", "title", "title-desc"];
   const backendRe =
@@ -194,6 +195,7 @@ const projectYear = (entry: (typeof sortedProjects)[number]) => {
     if (activeFilter === "demos") return item.demos;
     if (activeFilter === "typescript") return item.stack.includes("typescript");
     if (activeFilter === "react") return /\breact\b/.test(item.stack);
+    if (activeFilter === "oil") return /\boil\b/.test(item.stack);
     return backendRe.test(item.stack);
   };
 

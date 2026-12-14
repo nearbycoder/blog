@@ -1,0 +1,219 @@
+{
+  "reviewedOn": "2026-12-14",
+  "account": "https://github.com/nearbycoder",
+  "scope": "All public repositories, matched case-insensitively to published project and game links. Creation dates use GitHub UTC timestamps. Companion repositories share their parent entry.",
+  "totalPublicRepositoriesReviewed": 228,
+  "directRepositoryLinks": 175,
+  "publishedPages": {
+    "projects": 111,
+    "games": 65
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/Pomodoro",
+      "createdAt": "2026-12-14T16:13:13Z",
+      "reviewedCommit": "76220c7eedc25623e36a7c78071cf22c1508d0dd",
+      "page": "/projects/pomodora/",
+      "action": "added",
+      "notes": "Release 1.0.0 and the scene gallery in Site/assets. The app is called Pomodora. Oil and Crude supply the model and UI, with AppKit on Apple silicon Macs."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/tabby",
+      "createdAt": "2026-12-14T01:45:47Z",
+      "reviewedCommit": "d649e24136aa7577ae4dcc024e22564f04d9162c",
+      "page": "/games/gizmos-night-shift/",
+      "action": "added",
+      "notes": "Gizmo’s Night Shift 1.0.1. Website art and frames from its gameplay clip at 4.6, 14.8 and 19.4 seconds. Captions from Site/media."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/slick",
+      "createdAt": "2026-12-14T01:10:09Z",
+      "reviewedCommit": "f559cc3e82694fdd2514eee805396508af426d50",
+      "page": "/projects/slick/",
+      "action": "added",
+      "notes": "The Studio, island, windmill and courier captures are from site/images. Clover Run provides the article cover. All three players have arcade entries."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/claw-and-effect",
+      "createdAt": "2026-12-14T00:08:19Z",
+      "reviewedCommit": "46d3abb68d90c1de7f249b2456de186eb90893eb",
+      "page": "/games/claw-and-effect/",
+      "action": "added",
+      "notes": "Version 1.1.1 screenshots in docs, including three portrait captures."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/tidywick",
+      "createdAt": "2026-12-13T22:29:39Z",
+      "reviewedCommit": "fb1f62eb4db5b5b6e56b6df94aa1dd0706ca0fc7",
+      "page": "/games/tidywick/",
+      "action": "added",
+      "notes": "Web build and gallery from docs/screens and the site. The film and captions come from the published site. No public release downloads at review time."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/games",
+      "createdAt": "2026-12-13T22:05:39Z",
+      "reviewedCommit": "2df9acb29186f926099332e09143d85ebc5fee54",
+      "page": "/projects/nearby-arcade/",
+      "action": "added",
+      "notes": "Local captures of the revised arcade, including its share art, collection filter and information panel."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/fizzlift",
+      "createdAt": "2026-12-12T08:23:27Z",
+      "reviewedCommit": "4a2ba740765c96bcd8e538c51c6823434ad2a534",
+      "page": "/games/fizzlift/",
+      "action": "added",
+      "notes": "Version 1.4.0 captures in docs/art. The project and gameplay recording are silent."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/brassfall",
+      "createdAt": "2026-12-12T08:20:03Z",
+      "reviewedCommit": "7a884853e31d0b9652d4db94c16adeb7a00569c3",
+      "page": "/games/brassfall/",
+      "action": "added",
+      "notes": "Version 1.8.0 footage and images in site/media. English sound captions timed against the published gameplay clip."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/windwick",
+      "createdAt": "2026-12-11T22:10:10Z",
+      "reviewedCommit": "977596d0719e816ea1d407845823dee53e695bc2",
+      "page": "/games/windwick/",
+      "action": "added",
+      "notes": "Version 0.5.1 field, map, workshop and boat captures in Docs."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/crude",
+      "createdAt": "2026-12-11T21:14:40Z",
+      "reviewedCommit": "830bb4e190e9bbba1b5f22ab12d12f8236da094a",
+      "page": "/projects/crude/",
+      "action": "added",
+      "notes": "Rendered the library, spreadsheet, grapheme and node graph scenes from a local build of the gallery."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/otter-rush",
+      "createdAt": "2026-12-11T20:24:52Z",
+      "reviewedCommit": "b97074cde97239c6d5d23892276bb830a9b4909d",
+      "page": "/games/otter-rush/",
+      "action": "added",
+      "notes": "Gallery images in docs/images and the captioned website trailer. The desktop preview is a prerelease, so the download links to v0.6.0."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/oil",
+      "createdAt": "2026-12-11T20:16:13Z",
+      "reviewedCommit": "f5a61a14e16c17cf2a1c372d8b8eb08fa76074fc",
+      "page": "/projects/oil/",
+      "action": "added",
+      "notes": "Website artwork, Crossing and Relay. Local Linux x64 build of Oil 0.4.1 for the diagnostic and self-hosting check."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/thawline",
+      "createdAt": "2026-12-11T18:35:33Z",
+      "reviewedCommit": "eca29d2c289145905b7fe46edae5ff547ddca2b5",
+      "page": "/games/thawline/",
+      "action": "added",
+      "notes": "Version 1.0.2 screenshots in site/media under CC BY 4.0. English sound captions timed against the published trailer."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/dummy-skills-test",
+      "createdAt": "2026-11-18T16:49:26Z",
+      "reviewedCommit": "32aeac0995714bdcef97b9d805463d852e37d05c",
+      "page": "/projects/dad-joke-skill/",
+      "action": "added",
+      "notes": "Three local runs of the standalone Bash script in skills/dad-joke."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/materialpoll",
+      "createdAt": "2015-06-26T02:10:37Z",
+      "reviewedCommit": "269b52f9955ea07d7724becec78d730be243adec",
+      "page": "/projects/material-poll/",
+      "action": "published existing draft",
+      "notes": "Replaced a one-line draft with the original README screenshots and links to the client and server implementation. The demo domain has retired."
+    }
+  ],
+  "companions": {
+    "copperwick-site": "/projects/copperwick/",
+    "dollyscope-site": "/projects/dollyscope/",
+    "sayzap-site": "/projects/sayzap/",
+    "waxseal-site": "/projects/waxseal/",
+    "formwork": "/projects/formwork/",
+    "scoop-unbind": "/projects/unbind-dev/",
+    "homebrew-unbind": "/projects/unbind-dev/",
+    "homebrew-soloagent": "/projects/soloagent-dev/",
+    "sanity-gatsby-blog": "/projects/nearbycoder-com/",
+    "example-blog": "/projects/nearbycoder-com/",
+    "dailystand-server": "/projects/dailystand-2021/",
+    "tulsarb-graphql-server": "/projects/graphql-tulsarb-talk/",
+    "graphql_store_server": "/projects/graphql-store/",
+    "BarnaclesApi": "/projects/barnacles/",
+    "barnacles-scraper": "/projects/barnacles/",
+    "getting-started-with-angular-1.5-webpack": "/projects/boilerplate-es6-angular-webpack/",
+    "react.chat.v2": "/projects/react-boilerplate-with-testing/",
+    "ghost-blog": "/projects/nearbycoder-tk/"
+  },
+  "previousExclusions": {
+    "nearbycoder": "Profile README",
+    "dotfiles": "Personal configuration",
+    "mentor-group": "Git practice",
+    "nearbycoder.github.io": "Account site and app advertising declaration",
+    "repo6": "Mirror of another author’s code",
+    "text-behind-image": "Copy of another author’s project"
+  },
+  "excludedForks": [
+    "angular-datepicker",
+    "angular-paginate-anything",
+    "apollo-client",
+    "apollo-link-prismic",
+    "css-in-readme-like-wat",
+    "devblogs",
+    "docker-sample-nginx",
+    "docs",
+    "es6features",
+    "fuel",
+    "gatsby",
+    "gatsby-starter-netlify-cms",
+    "markup-inline-loader",
+    "middleman-es6",
+    "open-bot-avatar",
+    "overreacted.io",
+    "photo-frame-dashboard",
+    "react-datasheet",
+    "react-docs",
+    "react-fullpage",
+    "reactjs.org",
+    "redwood",
+    "slack-manager",
+    "sparkles",
+    "tulsawebdevs",
+    "tulsawebdevs.org",
+    "webpush",
+    "whiteboard",
+    "winget-pkgs"
+  ],
+  "arcade": {
+    "site": "https://games.nearbycoder.com/",
+    "added": [
+      "Gizmo’s Night Shift",
+      "Tidywick",
+      "Claw & Effect",
+      "Clover Run",
+      "Windmill Heights",
+      "Comet Courier"
+    ],
+    "alreadyPlayable": [
+      "Brassfall",
+      "Fizzlift",
+      "Otter Rush",
+      "Thawline",
+      "Windwick"
+    ],
+    "updatedBlogPages": {
+      "/games/moonwick/": "Added the existing web player and trailer captions.",
+      "/games/touchgrass-city/": "Kept the source and removed the unavailable player link."
+    },
+    "noPublicWebPlayer": [
+      "Cloudroot",
+      "Shatterday",
+      "TouchGrass.city"
+    ]
+  }
+}

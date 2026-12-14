@@ -1,11 +1,21 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import { readFileSync } from "node:fs";
+import decompress from "woff2-encoder/decompress";
 
 import tailwindcss from "@tailwindcss/vite";
 import opengraphImages from "astro-opengraph-images";
 import { renderNearbycoderOg } from "./src/lib/opengraph-renderer.js";
 import { cachedSocialCards } from "./src/lib/social-card-cache.js";
+
+// Hand Satori raw font data. Its WOFF decoder expects the fflate 0.7 API,
+// but the site uses 0.8. Without this, cards render empty boxes for letters.
+/** @param {string} face */
+async function cardFont(face) {
+  const family = face.split("-")[0];
+  const file = `node_modules/@fontsource/${family}/files/${face}.woff2`;
+  return Buffer.from(await decompress(readFileSync(file)));
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -25,49 +35,37 @@ export default defineConfig({
               name: "Newsreader",
               weight: 400,
               style: "normal",
-              data: readFileSync(
-                "node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff",
-              ),
+              data: await cardFont("newsreader-latin-400-normal"),
             },
             {
               name: "Newsreader",
               weight: 500,
               style: "normal",
-              data: readFileSync(
-                "node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff",
-              ),
+              data: await cardFont("newsreader-latin-500-normal"),
             },
             {
               name: "Newsreader",
               weight: 400,
               style: "italic",
-              data: readFileSync(
-                "node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff",
-              ),
+              data: await cardFont("newsreader-latin-400-italic"),
             },
             {
               name: "Jost",
               weight: 400,
               style: "normal",
-              data: readFileSync(
-                "node_modules/@fontsource/jost/files/jost-latin-400-normal.woff",
-              ),
+              data: await cardFont("jost-latin-400-normal"),
             },
             {
               name: "Jost",
               weight: 500,
               style: "normal",
-              data: readFileSync(
-                "node_modules/@fontsource/jost/files/jost-latin-500-normal.woff",
-              ),
+              data: await cardFont("jost-latin-500-normal"),
             },
             {
               name: "Jost",
               weight: 600,
               style: "normal",
-              data: readFileSync(
-                "node_modules/@fontsource/jost/files/jost-latin-600-normal.woff",
-              ),
+              data: await cardFont("jost-latin-600-normal"),
             },
           ],
         },

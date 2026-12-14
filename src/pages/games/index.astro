@@ -37,6 +37,9 @@ const engines = [
     <nav class="signposts" aria-label="Other ways to explore games">
       <p class="label">Other ways in</p>
       <ul>
+        <li>
+          <a href="https://games.nearbycoder.com/">Play in Nearby Arcade</a>
+        </li>
         <li><a href="/projects">Looking for projects?</a></li>
         <li><a href="/technologies/">Explore by technology</a></li>
       </ul>
@@ -144,7 +147,7 @@ const engines = [
       webOnly: platforms.length === 1 && platforms[0] === "web",
       download: el.dataset.download === "true",
       featured: el.dataset.featured === "true" ? 1 : 0,
-      search: (el.dataset.search ?? "").toLowerCase(),
+    search: (el.dataset.search ?? "").toLowerCase().replaceAll("’", "'"),
     };
   });
 
@@ -197,7 +200,7 @@ const engines = [
 
   const filter = (initial = false) => {
     inputRaf = 0;
-    const query = input.value.toLowerCase().trim();
+    const query = input.value.toLowerCase().replaceAll("’", "'").trim();
     const sortMode = sort.value;
     let count = 0;
     let visibilityChanged = false;

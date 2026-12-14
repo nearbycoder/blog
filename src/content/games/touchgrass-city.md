@@ -16,7 +16,6 @@ stack:
     "PostgreSQL",
     "Drizzle",
   ]
-link: "https://touchgrass.city"
 githubLink: "https://github.com/nearbycoder/touchgrass.city"
 image: "/images/projects/touchgrass-city.webp"
 imageAlt: "The TouchGrass.city signup screen with display name, email, password, and a choice of player colors."
@@ -42,6 +41,6 @@ The server maintains the active world and connected players in memory. PostgreSQ
 
 ## Project status and source
 
-The [public site](https://touchgrass.city) provides the account screen for entering the game. The repository contains the game client, WebSocket server, database schema and migrations, and instructions for running it with Bun and PostgreSQL or deploying it on Railway.
+The public player was unavailable when I checked on December 14, 2026. The [source and setup instructions](https://github.com/nearbycoder/touchgrass.city#readme) are still available. The repository includes the game client, WebSocket server, database schema and migrations, with instructions for running it with Bun and PostgreSQL or deploying it on Railway.
 
 The image above is the project's published signup screenshot, including its player-color picker. Gameplay capabilities are documented in the README and shared game/server code. These details and the repository creation date come from [the public source repository](https://github.com/nearbycoder/touchgrass.city).

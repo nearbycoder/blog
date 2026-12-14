@@ -227,6 +227,14 @@ const workJsonLd = {
                     aria-label={demo.title}
                     aria-describedby={`project-demo-caption-${index}`}
                   >
+                    {demo.captions && (
+                      <track
+                        kind="captions"
+                        src={demo.captions}
+                        srclang="en"
+                        label="English"
+                      />
+                    )}
                     <a href={mediaUrl(demo.src)}>Watch {demo.title}</a>
                   </video>
                   <figcaption id={`project-demo-caption-${index}`}>

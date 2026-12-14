@@ -3,7 +3,7 @@ title: "Moonwick"
 summary: "A third-person climbing game. You play Wick, a little tin automaton whose lantern head holds a lighthouse's last flame, and climb a spire of floating junk through twelve zones, lighting beacons on the way, to light the dark moon again. There's no fall damage, but a fall costs you all the height you lost."
 role: "Creator"
 genre: "Third-person climbing"
-platforms: ["Windows", "macOS", "Linux", "Android"]
+platforms: ["Windows", "macOS", "Linux", "Android", "Web"]
 engine: "Unity 6 (URP)"
 year: "2026"
 createdAt: "2026-12-11T07:46:11Z"
@@ -22,6 +22,7 @@ stack:
     "GitHub Actions",
     "GitHub Pages",
   ]
+link: "https://nearbycoder.github.io/moonwick/play/"
 download: "https://github.com/nearbycoder/moonwick/releases/latest"
 website: "https://nearbycoder.github.io/moonwick/"
 githubLink: "https://github.com/nearbycoder/moonwick"
@@ -35,6 +36,7 @@ demoVideos:
   - src: "https://nearbycoder.github.io/moonwick/trailer.mp4"
     title: "Trailer"
     caption: "The game's 60-second trailer, in 1080p with sound. Title cards tell how the Updraft came and the moon went dark, and the Keeper says four lines while the climb goes up through the zones: the harbor, the rooftops, the tea set, the orchard, the belfry, the library, where a beacon is lit, the carnival, Cloudwood, the foundry's lightning rods, the ice, the dark and the Starwell. It ends on the moon and a title card. The gameplay was recorded in the game, and the video is served from the game's website."
+    captions: "/captions/moonwick.vtt"
     poster: "/images/games/moonwick-trailer-poster.webp"
 ---
 
@@ -119,6 +121,8 @@ The game's 117 models come from Python scripts for Blender 5 in `art/blender`: o
 A script, `tools/marketing.sh`, films the website's stills and clips straight from the game, with the camera work in `Promo.cs`. Another script cuts the trailer from them, with title cards in the game's own serif font, the Keeper's voice and the recorded title theme.
 
 ## Play it
+
+[Climb the spire in your browser](https://nearbycoder.github.io/moonwick/play/). You can also find Moonwick in [Nearby Arcade](https://games.nearbycoder.com/?q=moonwick).
 
 The [latest release](https://github.com/nearbycoder/moonwick/releases/latest) has downloads for Windows 10 or 11 (a 118 MB zip), macOS 12 or later on Apple silicon or Intel (a 134 MB disk image or a 127 MB zip), Linux on x86_64 (a 118 MB archive or a 120 MB AppImage) and Android 7.1 or newer on 64-bit devices (a 103 MB APK). The release notes say the Mac version is signed with a Developer ID, and that macOS may ask you to confirm it in System Settings > Privacy & Security the first time you open it.
 

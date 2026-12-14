@@ -3,7 +3,7 @@ export const readingPaths = [
     slug: "building-with-ai",
     title: "Building with AI",
     description:
-      "From a change in daily workflow to building the harness and artifact tools around an agent.",
+      "From a change in daily workflow to building tools and a programming language for coding agents.",
     articles: [
       {
         id: "ai-has-changed-the-way-i-code",
@@ -20,6 +20,10 @@ export const readingPaths = [
       {
         id: "building-agfs-dev-to-make-remote-agent-files-easy-to-share",
         note: "Close the gap between an agent’s work and a human’s review.",
+      },
+      {
+        id: "writing-oil-crude-slick-and-pomodora",
+        note: "See how a jumping beet led to a change in the Oil compiler.",
       },
     ],
   },

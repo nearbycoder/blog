@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import sharp from "sharp";
 
 // A quick check that the built site renders. Run `npm run build` first.
 
@@ -54,6 +55,26 @@ test("HTML payload budgets stay lean and JSON indexes are emitted", () => {
   expect(served("/desktop-search.json")).toBe(true);
   expect(served("/search-index.json")).toBe(true);
   expect(served("/robots.txt")).toBe(true);
+});
+
+test("the newsletter card renders text in its section label", async () => {
+  // A missing font can still produce a valid PNG with a completely blank label.
+  const posts: Array<{ publishedAt: string; image: string }> = JSON.parse(
+    readFileSync("dist/newsletter-feed.json", "utf8"),
+  );
+  const [latest] = posts.sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
+  );
+  const card = sharp(join("dist", new URL(latest.image).pathname));
+  const { width, height } = await card.metadata();
+  expect([width, height]).toEqual([1200, 630]);
+  // Sample inside the Read label, excluding its border.
+  const label = await card
+    .extract({ left: 78, top: 130, width: 160, height: 20 })
+    .greyscale()
+    .raw()
+    .toBuffer();
+  expect(label.filter((pixel) => pixel > 150).length).toBeGreaterThan(50);
 });
 
 // One page of each kind, in a real browser.
@@ -135,4 +156,29 @@ test("projects filtering and sorting work interactively", async ({ page }) => {
   await page.locator("#project-search").fill("easyaccessqr");
   await expect(count).not.toHaveText(initialText ?? "");
   await expect(count).toContainText("1 project");
+});
+
+test("the Oil filter and article lead to all four builds", async ({ page }) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  const story = "/articles/writing-oil-crude-slick-and-pomodora";
+  const builds = ["oil", "crude", "slick", "pomodora"];
+  await page.goto("/projects/?filter=oil");
+  await expect(page.locator('[data-project-filter="oil"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  for (const slug of builds) {
+    await expect(
+      page.locator(`[data-project] h2 a[href="/projects/${slug}"]`),
+    ).toBeVisible();
+  }
+  await page.locator("#project-search").fill("Pomodoro");
+  await expect(page.locator("[data-project]:visible h2")).toHaveText("Pomodora");
+  await page.locator("[data-project]:visible h2 a").click();
+  await page.locator(`.story-connections a[href="${story}"]`).click();
+  for (const slug of builds) {
+    await expect(
+      page.locator(`.context-projects a[href="/projects/${slug}"]`),
+    ).toBeVisible();
+  }
 });

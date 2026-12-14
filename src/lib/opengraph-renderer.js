@@ -6,18 +6,19 @@ import projectImages from "../data/project-images.json" with { type: "json" };
 
 const h = React.createElement;
 const artCache = new Map();
-async function coverData(src) {
-  if (!artCache.has(src)) {
+async function coverData(src, position = "centre") {
+  const key = `${position}:${src}`;
+  if (!artCache.has(key)) {
     artCache.set(
-      src,
+      key,
       sharp(readFileSync(new URL(`../../public${src}`, import.meta.url)))
-        .resize(440, 630, { fit: "cover" })
+        .resize(440, 630, { fit: "cover", position })
         .png()
         .toBuffer()
         .then((buffer) => `data:image/png;base64,${buffer.toString("base64")}`),
     );
   }
-  return artCache.get(src);
+  return artCache.get(key);
 }
 
 const PANEL = { width: 410, height: 630, gap: 6, background: "#050608" };
@@ -286,16 +287,20 @@ export function cardArt(pathname) {
   if (shots.length > 1)
     return { kind: "mosaic", columns: 1, srcs: shots.slice(0, 2) };
   if (shots[0] || articleArt)
-    return { kind: "cover", srcs: [shots[0] ?? articleArt.src] };
+    return {
+      kind: "cover",
+      srcs: [shots[0] ?? articleArt.src],
+      position: articleArt?.socialPosition,
+    };
   if (projectShot) return { kind: "vitrine", srcs: [projectShot] };
   if (path === "/" || path.startsWith("/about") || path.startsWith("/resume"))
     return { kind: "portrait", srcs: [PORTRAIT] };
   return { kind: "silk", srcs: [] };
 }
 
-function artData({ kind, columns, srcs }) {
+function artData({ kind, columns, srcs, position }) {
   if (kind === "mosaic") return mosaicData(srcs, columns);
-  if (kind === "cover") return coverData(srcs[0]);
+  if (kind === "cover") return coverData(srcs[0], position);
   if (kind === "vitrine") return vitrinePanel(srcs[0]);
   if (kind === "portrait") return portraitPanel();
   return silkPanel();

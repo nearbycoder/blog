@@ -2758,6 +2758,11 @@ a.chip:hover {
 .article-context .text-link {
   white-space: normal;
 }
+.context-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
 .context-path + .context-path {
   margin-top: 16px;
 }

@@ -17,11 +17,13 @@ const projects = (await getPublishedWork()).filter((project) =>
       {projects.length > 0 && (
         <div>
           <h2>Behind this story</h2>
-          {projects.map((project) => (
-            <a href={workHref(project)} class="text-link">
-              Explore {project.data.title} →
-            </a>
-          ))}
+          <div class="context-projects">
+            {projects.map((project) => (
+              <a href={workHref(project)} class="text-link">
+                Explore {project.data.title} →
+              </a>
+            ))}
+          </div>
         </div>
       )}
       {paths.length > 0 && (
