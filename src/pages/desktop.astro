@@ -328,7 +328,7 @@ const folderFor = (id: string) =>
                   <li
                     data-file
                     data-file-folder={file.folder}
-                    data-file-search={`${file.title} ${file.description} ${file.keywords}`.toLowerCase()}
+                    data-file-search={file.keywords}
                   >
                     <a
                       href={file.url}

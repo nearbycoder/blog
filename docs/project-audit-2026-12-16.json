@@ -1,0 +1,87 @@
+{
+  "reviewedOn": "2026-12-16",
+  "account": "https://github.com/nearbycoder",
+  "scope": "Game updates since the December 14 review. All public repository names were checked against the catalog and the companion and exclusion lists in project-audit-2026-12-14.json. Dates use GitHub UTC timestamps.",
+  "totalPublicRepositoriesReviewed": 233,
+  "directRepositoryLinks": 180,
+  "publishedPages": {
+    "projects": 111,
+    "games": 70
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/bumbershooter",
+      "createdAt": "2026-12-16T11:30:30Z",
+      "reviewedCommit": "fd857ef50a2c821a480c470572d42be1e9c9ae40",
+      "release": "v1.0.0",
+      "page": "/games/bumbershooter/",
+      "action": "added",
+      "notes": "Six stills from site/img/stills. The homepage and arcade cover show Crumpet in front of the windmill."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/hot-mitts",
+      "createdAt": "2026-12-16T09:43:44Z",
+      "reviewedCommit": "57dce802f3b99bd612e21286ea4f0d5cd4314ce9",
+      "release": "v1.0.0",
+      "page": "/games/hot-mitts/",
+      "action": "added",
+      "notes": "Five captures from web/pictures, including the quilt and the birds puzzle."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/the-hills-are-snoring",
+      "createdAt": "2026-12-16T05:32:06Z",
+      "reviewedCommit": "5aa6c3db8fa92fa0416d7f4fdd793dfcce6ae236",
+      "release": "v1.0.1",
+      "page": "/games/the-hills-are-snoring/",
+      "action": "added",
+      "notes": "Seven images from site/img, including four movement examples. The sleeping giant is the homepage and arcade cover."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/big-tangle",
+      "createdAt": "2026-12-16T05:06:27Z",
+      "reviewedCommit": "6d3e59f826b2383c0a9fe40882db8ba6cb29c8d5",
+      "release": "v1.0.0",
+      "page": "/games/big-tangle/",
+      "action": "added",
+      "notes": "Seven images from site/pictures. The digging notes link to the terrain write-up for Burrowbay."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/there-was-traffic",
+      "createdAt": "2026-12-15T22:44:02Z",
+      "reviewedCommit": "2a3224de98faa96d8ced8aff8126eb296e2273fa",
+      "release": "v1.0.1",
+      "page": "/games/there-was-traffic/",
+      "action": "added",
+      "notes": "The cover comes from the opening screen of the live browser build. Six more captures, including three portrait views, come from web/media."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/burrowbay",
+      "createdAt": "2026-12-10T18:57:59Z",
+      "reviewedCommit": "969cfafdc6e31c4657f87ea0d3f3d88a745b59c5",
+      "release": "v1.1",
+      "page": "/games/burrowbay/",
+      "action": "updated",
+      "notes": "Updated the guide for climbing, radar, the lift, sales and equipment changes. Added three images from site/img/new and identified the 1.0 captures."
+    }
+  ],
+  "arcade": {
+    "site": "https://games.nearbycoder.com/",
+    "added": [
+      "Bumbershooter",
+      "Hot Mitts",
+      "The Hills Are Snoring",
+      "Big Tangle",
+      "There Was Traffic"
+    ],
+    "updatedBlogPages": [
+      "/games/burrowbay/",
+      "/projects/nearby-arcade/"
+    ],
+    "playableGames": 119,
+    "repositories": 69,
+    "trailers": 41,
+    "previews": 52,
+    "captionedVideos": 21,
+    "notes": "Each new game uses the public browser player, the original trailer and English captions shared with the blog. The project page uses three captures of the updated arcade."
+  }
+}

@@ -97,6 +97,14 @@ if (desktop) {
   const tasks = desktop.querySelector<HTMLElement>("[data-desktop-tasks]")!;
   const status = desktop.querySelector<HTMLElement>("[data-desktop-status]")!;
   const files = [...desktop.querySelectorAll<HTMLElement>("[data-file]")];
+  // Reuse the visible title and summary instead of shipping a second copy in HTML.
+  for (const file of files) {
+    const copy = file.querySelector(".file-copy")!;
+    const terms = Array.from(copy.children, (child) => child.textContent);
+    file.dataset.fileSearch = [...terms, file.dataset.fileSearch]
+      .join(" ")
+      .toLowerCase();
+  }
   const windows = new Map<string, HTMLElement>([["library", library]]);
   const cleanups = new Map<string, () => void>();
   const pendingLoads = new Map<HTMLElement, () => void>();

@@ -79,6 +79,8 @@ const engines = [
           { value: "macos", label: "macOS" },
           { value: "windows", label: "Windows" },
           { value: "linux", label: "Linux" },
+          { value: "android", label: "Android" },
+          { value: "ios", label: "iOS" },
           { value: "web-only", label: "Web only" },
         ]}
       />
@@ -147,7 +149,7 @@ const engines = [
       webOnly: platforms.length === 1 && platforms[0] === "web",
       download: el.dataset.download === "true",
       featured: el.dataset.featured === "true" ? 1 : 0,
-    search: (el.dataset.search ?? "").toLowerCase().replaceAll("’", "'"),
+      search: (el.dataset.search ?? "").toLowerCase().replaceAll("’", "'"),
     };
   });
 
@@ -156,14 +158,7 @@ const engines = [
   let inputRaf = 0;
 
   const validEngines = ["", "unity", "three", "canvas", "unreal", "rust-godot"];
-  const validPlatforms = [
-    "",
-    "download",
-    "macos",
-    "windows",
-    "linux",
-    "web-only",
-  ];
+  const validPlatforms = platform.options.map((option) => option.value);
   const validSorts = ["newest", "oldest", "featured", "title", "title-desc"];
 
   function restore() {

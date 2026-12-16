@@ -182,3 +182,53 @@ test("the Oil filter and article lead to all four builds", async ({ page }) => {
     ).toBeVisible();
   }
 });
+
+test("mobile filters and Unity search lead to playable, captioned games", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  await page.goto("/games/?q=Unity+7&platform=ios");
+  const platform = page.getByRole("combobox", { name: "Platform" });
+  await expect(platform).toHaveText("iOS");
+  const games = [
+    "bumbershooter",
+    "hot-mitts",
+    "the-hills-are-snoring",
+    "big-tangle",
+    "there-was-traffic",
+  ];
+  for (const slug of games) {
+    await expect(
+      page.locator(`[data-game] h2 a[href="/games/${slug}"]`),
+    ).toBeVisible();
+  }
+  await platform.click();
+  await page.getByRole("option", { name: "Android" }).click();
+  await expect(page).toHaveURL(/platform=android/);
+  await page.reload();
+  await expect(platform).toHaveText("Android");
+  await expect(page.locator("#game-search")).toHaveValue("Unity 7");
+  await page.getByRole("link", { name: "Hot Mitts", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Hot Mitts");
+  await expect(
+    page.getByRole("link", { name: "Play in your browser" }),
+  ).toHaveAttribute("href", "https://nearbycoder.github.io/hot-mitts/play/");
+  await expect(
+    page.locator('video track[kind="captions"][srclang="en"]'),
+  ).toHaveAttribute("src", "/captions/hot-mitts.vtt");
+});
+
+test("desktop search finds game titles, summaries and keywords without the full-text index", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  await page.route("**/desktop-search.json", (route) => route.abort());
+  await page.goto("/desktop/");
+  await page.locator("[data-show-library]").click();
+  await page.locator('[data-folder="games"]').click();
+  const search = page.locator("[data-desktop-search]");
+  await search.fill("Bumbershooter umbrellas Unity");
+  await expect(
+    page.locator("[data-file]:visible .file-copy strong"),
+  ).toHaveText("Bumbershooter");
+});
