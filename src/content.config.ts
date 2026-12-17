@@ -79,6 +79,7 @@ const work = z.object({
         ]),
         title: z.string(),
         caption: z.string(),
+        kind: z.enum(["trailer", "gameplay"]).optional(),
         captions: z.string().regex(/^\/captions\/[\w-]+\.vtt$/).optional(),
         poster: z.string().optional(),
         original: z.url().optional(),

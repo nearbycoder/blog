@@ -191,6 +191,7 @@ test("mobile filters and Unity search lead to playable, captioned games", async 
   const platform = page.getByRole("combobox", { name: "Platform" });
   await expect(platform).toHaveText("iOS");
   const games = [
+    "ebbfall",
     "bumbershooter",
     "hot-mitts",
     "the-hills-are-snoring",
@@ -211,11 +212,44 @@ test("mobile filters and Unity search lead to playable, captioned games", async 
   await page.getByRole("link", { name: "Hot Mitts", exact: true }).click();
   await expect(page.locator("h1")).toHaveText("Hot Mitts");
   await expect(
+    page.getByRole("link", { name: "Watch the trailer" }),
+  ).toBeVisible();
+  await expect(
     page.getByRole("link", { name: "Play in your browser" }),
   ).toHaveAttribute("href", "https://nearbycoder.github.io/hot-mitts/play/");
   await expect(
     page.locator('video track[kind="captions"][srclang="en"]'),
   ).toHaveAttribute("src", "/captions/hot-mitts.vtt");
+});
+
+test("EBBFALL offers a gameplay preview and a playable build", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  await page.goto("/games/ebbfall/");
+  await expect(
+    page.getByRole("heading", { name: "EBBFALL", level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Play in your browser" }),
+  ).toHaveAttribute("href", "https://nearbycoder.github.io/ebbfall/play/");
+  await expect(
+    page.getByRole("link", { name: "Download", exact: true }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/nearbycoder/ebbfall/releases/latest",
+  );
+  await page.getByRole("link", { name: "Watch gameplay" }).click();
+  await expect(page).toHaveURL(/#project-demos-heading$/);
+  const preview = page.locator(".project-demos video");
+  await expect(preview).toHaveAttribute(
+    "src",
+    "https://nearbycoder.github.io/ebbfall/clips/flood.mp4",
+  );
+  await expect(preview.locator('track[srclang="en"]')).toHaveAttribute(
+    "src",
+    "/captions/ebbfall-flood.vtt",
+  );
 });
 
 test("desktop search finds game titles, summaries and keywords without the full-text index", async ({

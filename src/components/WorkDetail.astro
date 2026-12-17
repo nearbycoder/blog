@@ -103,7 +103,9 @@ const workJsonLd = {
         }{
           game && entry.data.demoVideos.length > 0 && (
             <a href="#project-demos-heading" class="btn">
-              Watch the trailer
+              {entry.data.demoVideos.every((demo) => demo.kind === "gameplay")
+                ? "Watch gameplay"
+                : "Watch the trailer"}
             </a>
           )
         }{
