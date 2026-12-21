@@ -225,7 +225,7 @@ const topics = [
 
     if (visibilityChanged || orderChanged) {
       grid.dispatchEvent(
-        new CustomEvent("atelier:grid-updated", { bubbles: true }),
+        new CustomEvent("grid:updated", { bubbles: true }),
       );
     }
 

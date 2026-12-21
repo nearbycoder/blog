@@ -18,7 +18,9 @@
   },
   "dependencies": {
     "@danfessler/trellis": "0.3.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/national-park": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/jost": "^5.3.1",

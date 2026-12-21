@@ -1,91 +1,47 @@
 ---
-import { getCollection } from "astro:content";
-import Icon from "./Icon.astro";
 import { sections } from "../lib/sections";
+import { getCollection } from "astro:content";
 import { isArticlePublished } from "../lib/articles";
-import { getReadingPaths } from "../lib/discovery";
-import { getTopics } from "../lib/topics";
-import { formatDate } from "../lib/media";
-import { now } from "../data/now";
+import { getPublishedWork } from "../lib/work";
 
 const includeScheduled = !import.meta.env.PROD;
-const published = (entry: { data: { draft?: boolean } }) => !entry.data.draft;
-const articles = (await getCollection("articles")).filter((entry) =>
+const stories = (await getCollection("articles")).filter((entry) =>
   isArticlePublished(entry, { includeScheduled }),
-);
-const projects = (await getCollection("projects")).filter(published);
-const games = (await getCollection("games")).filter(published);
-const builds = (await getCollection("layoff")).filter(published);
-const postmortems = (await getCollection("postmortems")).filter(published);
-const topics = await getTopics();
-const paths = await getReadingPaths();
-
-const plural = (count: number, one: string, many = `${one}s`) =>
-  `${count} ${count === 1 ? one : many}`;
-const facts: Record<string, string[]> = {
-  read: [
-    plural(articles.length, "story", "stories"),
-    plural(topics.length, "topic"),
-    plural(paths.length, "reading path"),
-  ],
-  workshop: [
-    plural(projects.length, "project"),
-    plural(games.length, "game"),
-    plural(builds.length, "build log"),
-    plural(postmortems.length, "postmortem"),
-  ],
-  about: [`Now · updated ${formatDate(now.updated)}`],
+).length;
+const builds = (await getPublishedWork()).length;
+const front: Record<string, string> = {
+  read: `${stories} stories`,
+  workshop: `${builds} builds`,
+  about: "1 Josh",
 };
-const shortcuts: Record<string, string[]> = {
-  read: ["/start-here", "/topics/", "/discover/"],
-  workshop: ["/layoff", "/lab", "/postmortems"],
-  about: ["/now", "/uses", "/subscribe"],
-};
-const doors = sections.map((section) => ({
-  ...section,
-  facts: facts[section.id] ?? [],
-  shortcuts: (shortcuts[section.id] ?? []).map((href) =>
-    section.links.find((link) => link.href === href)!,
-  ),
-  homeLabel: section.links.find((link) => link.href === section.home)!.label,
-}));
 ---
 
-<section class="home-section section-doors" aria-labelledby="doors-heading">
+<section class="home-section" aria-labelledby="doors-heading">
   <header class="section-head">
-    <h2 id="doors-heading">Three ways in</h2>
-    <p class="label">Explore the archive</p>
+    <h2 id="doors-heading">Three bigger keys</h2>
   </header>
-  <ol class="door-grid">
+  <ol class="macro-grid">
     {
-      doors.map((door) => (
-        <li class="door" data-section={door.id}>
-          <div class="door-transom" aria-hidden="true">
-            <span class="door-orb" />
-            <p class="door-number">Collection {door.number}</p>
-          </div>
-          <h3>{door.label}</h3>
-          <p class="door-title">{door.title}</p>
-          <p class="door-blurb">{door.blurb}</p>
-          <p class="door-facts">
-            {door.facts.map((fact) => (
-              <span>{fact}</span>
-            ))}
-          </p>
-          <ul class="door-links">
-            {door.shortcuts.map((link) => (
-              <li>
-                <a href={link.href}>
-                  <span>{link.label}</span>
-                  <small>{link.note}</small>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={door.home} class="text-link door-enter">
-            {door.homeLabel}
-            <Icon name="arrow" />
+      sections.map((section) => (
+        <li class="macro" data-section={section.id}>
+          <a href={section.home} class="macro-key">
+            <span class="macro-cap">
+              <strong>{section.label}</strong>
+              <span>{section.blurb}</span>
+            </span>
+            <small>{front[section.id]}</small>
           </a>
+          <ul class="macro-links">
+            {section.links
+              .filter((link) => link.href !== section.home)
+              .map((link) => (
+                <li>
+                  <a href={link.href} title={link.note}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+          </ul>
         </li>
       ))
     }

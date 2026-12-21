@@ -1,0 +1,159 @@
+---
+import { rows, type Key } from "../data/keyboard";
+import { site } from "../data/site";
+import { getPublishedWork } from "../lib/work";
+import { capSets } from "../lib/cap-sets";
+
+const builds = await getPublishedWork();
+const tally = (values: string[]) =>
+  values.reduce<Record<string, number>>((counts, value) => {
+    counts[value] = (counts[value] ?? 0) + 1;
+    return counts;
+  }, {});
+const byLetter = tally(builds.map((b) => b.data.title[0].toUpperCase()));
+const byYear = tally(
+  builds.map((b) => (b.data.createdAt ?? b.data.year).slice(0, 4)),
+);
+const busiest = Math.max(...Object.values(byYear).filter(Number.isFinite));
+const plural = (n: number) => `${n} ${n === 1 ? "build" : "builds"}`;
+
+const cap = (key: Key) => {
+  const width = key.width ?? 4;
+  let { front = "", name = key.label } = key;
+  let heat = "";
+  if (key.kind === "alpha") {
+    const count = byLetter[key.label] ?? 0;
+    front = count ? String(count) : "";
+    name = `${key.label}, ${plural(count)}`;
+  }
+  if (key.kind === "year") {
+    const year = key.code.slice(4);
+    const count = byYear[year] ?? 0;
+    front = String(count);
+    name = `${year}, ${plural(count)}`;
+    // Log scale: one very busy year would flatten the rest.
+    heat = `;--heat:${Math.round((Math.log1p(count) / Math.log1p(busiest)) * 100)}%`;
+  }
+  if (key.kind === "job") {
+    const job = site.work[(Number(key.label) + 9) % 10];
+    name = `${key.label}, ${job.company}`;
+  }
+  return {
+    front,
+    name,
+    // The gap is a margin inside a wider cell, so the grid needs no spacers.
+    style: `--w:${width + (key.gap ?? 0)}${heat}`,
+  };
+};
+---
+
+<div class="board" data-board>
+  <div class="screen" data-screen data-view="idle">
+    <p class="screen-top">
+      <span data-mode>Everything</span>
+      <span data-count>{builds.length} builds, one keyboard</span>
+      <span class="screen-keys" data-listen></span>
+    </p>
+    <p class="screen-line" aria-hidden="true">
+      <span data-buffer></span>
+      <i class="caret"></i>
+      <span data-ghost>type a name, or mash a key</span>
+    </p>
+    <div class="screen-body">
+      <a class="screen-open" data-open>
+        <strong data-title>Letters launch things I’ve built.</strong>
+        <span class="screen-note" data-note>
+          Numbers are places I’ve worked. The top row is years.
+        </span>
+        <span class="screen-about" data-about>
+          The space bar picks something for you.
+        </span>
+      </a>
+      <div class="screen-shot" data-shot hidden>
+        <img alt="" data-image />
+      </div>
+      <ol class="screen-next" data-next></ol>
+      <div class="screen-tape" data-tape aria-hidden="true" hidden>
+        {[...site.work].reverse().map((job) => {
+          const [from, to = from] = job.range.split(" - ");
+          const end = to === "current" ? 2026.9 : Number(to);
+          return (
+            <i
+              data-company={job.company}
+              style={`flex-grow:${Math.max(0.7, end - Number(from))}`}
+            />
+          );
+        })}
+      </div>
+    </div>
+    <p class="sr-only" role="status" data-say></p>
+  </div>
+  <div class="plate" data-plate role="group" aria-label="Launcher keyboard">
+    <span class="underglow" aria-hidden="true"></span>
+    {rows.map((row, r) =>
+      row.map((key) => {
+        const { front, name, style } = cap(key);
+        const shared = {
+          class: `key key-${key.kind ?? "alpha"}`,
+          "data-code": key.code,
+          "data-row": r,
+          "data-gapped": key.gap ? "" : undefined,
+          style,
+          tabindex: key.code === "KeyJ" ? 0 : -1,
+          "aria-label": name,
+        };
+        const face = (
+          <Fragment>
+            <span class="cap">{key.label}</span>
+            {front && <small>{front}</small>}
+          </Fragment>
+        );
+        return key.href ? (
+          <a
+            {...shared}
+            href={key.href}
+            target={key.href === "/desktop" ? "_top" : undefined}
+          >
+            {face}
+          </a>
+        ) : (
+          <button {...shared} type="button">
+            {face}
+          </button>
+        );
+      }),
+    )}
+    <button
+      type="button"
+      class="knob"
+      data-knob
+      tabindex="-1"
+      aria-label="Switch sound: Silent"
+    >
+      <span class="knob-dial" aria-hidden="true"></span>
+      <small data-knob-label>Silent</small>
+    </button>
+  </div>
+</div>
+<p class="board-hint">
+  <span class="hint-real">
+    Your real keyboard works too. Turn the knob for sound. Six words do
+    something they shouldn’t.
+  </span>
+  <span class="hint-caps" role="group" aria-label="Keycap colors">
+    {capSets.map((set) => (
+      <button
+        type="button"
+        class="swatch"
+        data-cap-set={set.id}
+        aria-label={set.label}
+        aria-pressed="false"
+        title={set.label}
+      />
+    ))}
+  </span>
+</p>
+
+<script>
+  import "../scripts/keyboard";
+</script>

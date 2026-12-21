@@ -5,64 +5,22 @@ import BlogLayout from "../layouts/BlogLayout.astro";
 import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
 import { articleImage, formatDate } from "../lib/media";
-import ArticleCard from "../components/ArticleCard.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import LayoffEntryCard from "../components/LayoffEntryCard.astro";
+import BuildWall from "../components/BuildWall.astro";
 import WorkTimeline from "../components/WorkTimeline.astro";
 import { getCollection } from "astro:content";
 import {
   compareArticlesByPublishDateDesc,
   isArticlePublished,
 } from "../lib/articles";
-import { compareWorkByDate } from "../lib/work";
 
 const includeScheduled = !import.meta.env.PROD;
-const [articles, projects, games, layoffEntries] = await Promise.all([
-  getCollection("articles"),
-  getCollection("projects"),
-  getCollection("games"),
-  getCollection("layoff"),
-]);
+const articles = await getCollection("articles");
 
 const sortedArticles = articles
   .filter((entry) => isArticlePublished(entry, { includeScheduled }))
   .sort(compareArticlesByPublishDateDesc);
-const featuredArticles = sortedArticles.slice(1, 4);
+const featuredArticles = sortedArticles.slice(1, 5);
 
-const pinnedProjectSlug = "easyaccessqr-com";
-const sortedProjects = projects
-  .filter((entry) => !entry.data.draft)
-  .sort((a, b) => {
-    const aIsPinned = a.id === pinnedProjectSlug;
-    const bIsPinned = b.id === pinnedProjectSlug;
-
-    if (aIsPinned && !bIsPinned) return -1;
-    if (!aIsPinned && bIsPinned) return 1;
-
-    return b.data.year.localeCompare(a.data.year);
-  });
-const selectedBuildProjectSlugs = ["agfs-dev", "dailystand-dev"];
-const selectedBuildProjectSet = new Set(selectedBuildProjectSlugs);
-const featuredProjects = [
-  ...selectedBuildProjectSlugs
-    .map((slug) =>
-      sortedProjects.find((entry) => entry.id === slug && entry.data.featured),
-    )
-    .filter((entry): entry is (typeof sortedProjects)[number] =>
-      Boolean(entry),
-    ),
-  ...sortedProjects.filter(
-    (entry) => entry.data.featured && !selectedBuildProjectSet.has(entry.id),
-  ),
-].slice(0, 2);
-const featuredGames = games
-  .filter((entry) => !entry.data.draft && entry.data.featured)
-  .sort(compareWorkByDate)
-  .slice(0, 2);
-const recentLayoffEntries = layoffEntries
-  .filter((entry) => !entry.data.draft)
-  .sort((a, b) => b.data.date.localeCompare(a.data.date))
-  .slice(0, 2);
 const latest = sortedArticles[0];
 const homeJsonLd = {
   "@context": "https://schema.org",
@@ -92,130 +50,68 @@ const homeJsonLd = {
 
 <BlogLayout jsonLd={homeJsonLd}>
   <Hero />
-  {
-    latest && (
-      <section class="home-section reveal" style="--delay:80ms">
-        <header class="section-head">
-          <>
-            <h2>Fresh from the keyboard</h2>
-            <a href="/articles" class="text-link">
-              All articles <Icon name="arrow" />
-            </a>
-          </>
-        </header>
-        <div class="featured-story">
-          <a
-            href={`/articles/${latest.id}`}
-            class="marquee"
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            <span class="marquee-sign">Latest essay</span>
-            <span class="story-image">
-            <img
-              src={articleImage(latest)}
-              alt=""
-              width="900"
-              height="620"
-              fetchpriority="high"
-              decoding="async"
-            />
-            </span>
-          </a>
-          <div>
-            <>
-              <div class="meta-row">
-                <>
-                  <span class="meta-topic">Latest article</span>
-                  <time datetime={latest.data.date}>
-                    {formatDate(latest.data.date)}
-                  </time>
-                  <span>{latest.data.readTime}</span>
-                </>
-              </div>
-              <h2>
-                <a href={`/articles/${latest.id}`}>{latest.data.title}</a>
-              </h2>
-              <p>{latest.data.description}</p>
-              <a href={`/articles/${latest.id}`} class="text-link">
-                Read the story <Icon name="arrow" />
-              </a>
-            </>
-          </div>
-        </div>
-        <div class="article-archive-grid mt-12">
-          {featuredArticles.map((entry) => (
-            <ArticleCard entry={entry} />
-          ))}
-        </div>
-      </section>
-    )
-  }
-  <SectionDoors />
-  <section class="home-section">
-    <header class="section-head">
-      <h2>Ideas, made real.</h2><a href="/projects" class="text-link"
-        >All projects <Icon name="arrow" /></a
-      >
-    </header><div class="project-grid">
-      {featuredProjects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
-  {
-    featuredGames.length > 0 && (
-      <section class="home-section">
-        <header class="section-head">
-          <h2>Made to be played.</h2>
-          <a href="/games" class="text-link">
-            All games <Icon name="arrow" />
-          </a>
-        </header>
-        <div class="project-grid">
-          {featuredGames.map((game) => (
-            <ProjectCard project={game} />
-          ))}
-        </div>
-      </section>
-    )
-  }
-  {
-    recentLayoffEntries.length > 0 && (
-      <section class="home-section home-log">
+  <BuildWall />
+  {latest && (
+    <section class="home-section">
+      <header class="section-head">
         <>
-          <div>
-            <>
-              <p class="label mb-4">The layoff log</p>
-              <h2 class="display">
-                A little uncertainty.
-                <>
-                  <br />
-                  <em>A lot of building.</em>
-                </>
-              </h2>
-              <p class="intro-copy">
-                Three weeks of experiments, shipped projects, and finding my
-                next chapter at Augment Code.
-              </p>
-              <a href="/layoff" class="text-link mt-4">
-                Follow the journey <Icon name="arrow" />
-              </a>
-            </>
-          </div>
-          <div>
-            {recentLayoffEntries.map((entry) => (
-              <LayoffEntryCard entry={entry} />
-            ))}
-          </div>
+          <h2>Fresh from the keyboard</h2>
+          <a href="/articles" class="text-link">
+            All stories <Icon name="arrow" />
+          </a>
         </>
-      </section>
-    )
-  }
-  <section class="home-section">
-    <header class="section-head">
-      <h2>Selected experience</h2><a href="/resume" class="text-link"
-        >View résumé <Icon name="arrow" /></a
-      >
-    </header><WorkTimeline />
+      </header>
+      <div class="fresh">
+        <a href={`/articles/${latest.id}`} class="fresh-lead">
+          <img
+            src={articleImage(latest)}
+            alt=""
+            width="900"
+            height="620"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="fresh-meta">
+            Latest, {formatDate(latest.data.date)}
+            {latest.data.readTime && ` · ${latest.data.readTime}`}
+          </span>
+          <h3>{latest.data.title}</h3>
+          <p>{latest.data.description}</p>
+        </a>
+        <ol class="fresh-list">
+          {featuredArticles.map((entry) => (
+            <li>
+              <a href={`/articles/${entry.id}`}>
+                <h3>{entry.data.title}</h3>
+                <span class="fresh-meta">
+                  {formatDate(entry.data.date)}
+                  {entry.data.readTime && ` · ${entry.data.readTime}`}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+  <SectionDoors />
+  <section class="home-section career">
+    <header class="career-head">
+      <h2>The number row</h2>
+      <p>
+        Ten keys, ten jobs, newest first. Between two of them I got laid off and
+        shipped something every week until the next one.
+      </p>
+      <p class="career-links">
+        <a href="/layoff" class="text-link">
+          Read the layoff log
+        </a>
+        <a href="/resume" class="text-link">
+          See the résumé
+        </a>
+      </p>
+    </header>
+    <WorkTimeline />
   </section>
-  <NewsletterInvite /></BlogLayout
->
+  <NewsletterInvite />
+</BlogLayout>

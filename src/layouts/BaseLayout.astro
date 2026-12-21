@@ -2,6 +2,8 @@
 import "../styles/base.css";
 import newsreaderNormalUrl from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
 import jostNormalUrl from "@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url";
+import nationalParkUrl from "@fontsource-variable/national-park/files/national-park-latin-wght-normal.woff2?url";
+import atkinsonUrl from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
 import KeyboardHelp from "../components/KeyboardHelp.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -14,6 +16,9 @@ import { locate } from "../lib/sections";
 const { title, description, handle } = site;
 const desktop = Astro.props.desktop ?? false;
 // Each section is a floor with its own colour; pages inherit it as --blaze.
+const fonts = desktop
+  ? [newsreaderNormalUrl, jostNormalUrl]
+  : [nationalParkUrl, atkinsonUrl];
 const floor = desktop ? undefined : locate(Astro.url.pathname)?.section.id;
 const pageTitle = Astro.props.title
   ? `${Astro.props.title} · Josh Hamilton`
@@ -31,24 +36,19 @@ const twitterHandle = handle ? `@${handle}` : undefined;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html
+  lang="en"
+  data-theme={desktop ? "dark" : "light"}
+  data-caps={desktop ? undefined : "marigold"}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={newsreaderNormalUrl}
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href={jostNormalUrl}
-      crossorigin
-    />
+    {
+      fonts.map((href) => (
+        <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+      ))
+    }
     <link rel="dns-prefetch" href="https://media.nerb.dev" />
     <link rel="preconnect" href="https://media.nerb.dev" crossorigin />
     <script is:inline>
@@ -69,12 +69,15 @@ const twitterHandle = handle ? `@${handle}` : undefined;
           }
         } catch {}
         try {
+          const root = document.documentElement;
+          // Pages opened inside Desktop match it until a theme is chosen.
+          if (root.dataset.desktopReader)
+            root.dataset.theme = parent.document.documentElement.dataset.theme;
           const stored = localStorage.getItem("theme-preference");
-          const theme =
-            stored === "light" || stored === "dark" || stored === "system"
-              ? stored
-              : "dark";
-          document.documentElement.setAttribute("data-theme", theme);
+          if (stored === "light" || stored === "dark" || stored === "system")
+            root.dataset.theme = stored;
+          const caps = localStorage.getItem("nearbycoder:caps");
+          if (caps && root.dataset.caps) root.dataset.caps = caps;
         } catch {}
       })();
     </script>
@@ -115,12 +118,12 @@ const twitterHandle = handle ? `@${handle}` : undefined;
     <link rel="manifest" href="/site.webmanifest" />
     <meta
       name="theme-color"
-      content="#f4f2ec"
+      content={desktop ? "#f4f2ec" : "#ffc21a"}
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#050608"
+      content={desktop ? "#050608" : "#16171b"}
       media="(prefers-color-scheme: dark)"
     />
     {
