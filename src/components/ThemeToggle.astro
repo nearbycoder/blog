@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { capSets } from "../lib/cap-sets";
 ---
 
 <div class="relative" data-theme-root>
@@ -9,7 +10,7 @@ import Icon from "./Icon.astro";
     aria-expanded="false"
     aria-controls="theme-options"
     data-theme-trigger
-    aria-label="Choose color theme"><Icon name="theme" /></button
+    aria-label="Choose lights and keycap colors"><Icon name="theme" /></button
   >
   <div
     id="theme-options"
@@ -31,9 +32,25 @@ import Icon from "./Icon.astro";
         ))
       }
     </div>
+    <div class="cap-options" role="group" aria-label="Keycap colors">
+      {
+        capSets.map((set) => (
+          <button
+            type="button"
+            class="swatch"
+            data-cap-option={set.id}
+            aria-label={set.label}
+            aria-pressed="false"
+            title={set.label}
+          />
+        ))
+      }
+    </div>
   </div>
 </div>
 <script>
+  import { capSets } from "../lib/cap-sets";
+  import { currentCaps, setCaps } from "../lib/keyboard-client";
   const container = document.querySelector<HTMLElement>("[data-theme-root]")!;
   const trigger = container.querySelector<HTMLButtonElement>(
     "[data-theme-trigger]",
@@ -95,4 +112,19 @@ import Icon from "./Icon.astro";
   });
   document.addEventListener("themechange", update);
   update();
+
+  const swatches =
+    container.querySelectorAll<HTMLButtonElement>("[data-cap-option]");
+  const updateCaps = () =>
+    swatches.forEach((swatch) =>
+      swatch.setAttribute(
+        "aria-pressed",
+        String(swatch.dataset.capOption === capSets[currentCaps()].id),
+      ),
+    );
+  swatches.forEach((swatch) =>
+    swatch.addEventListener("click", () => setCaps(swatch.dataset.capOption!)),
+  );
+  document.addEventListener("capschange", updateCaps);
+  updateCaps();
 </script>

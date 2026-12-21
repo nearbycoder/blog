@@ -16,7 +16,7 @@ const linkState = (href: string) => {
   <div class="site-container header-inner">
     <a href="/" class="brand" aria-label="Nearbycoder home">
       <BrandMark />
-      <span class="brand-word">Nearby<em>coder</em></span>
+      <span class="brand-word">nearbycoder</span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <ul class="section-menus">
@@ -36,9 +36,6 @@ const linkState = (href: string) => {
                   here?.section.id === section.id ? "true" : undefined
                 }
               >
-                <span class="section-number" aria-hidden="true">
-                  {section.number}
-                </span>
                 {section.label}
                 <Icon name="chevronDown" />
               </button>
@@ -50,7 +47,7 @@ const linkState = (href: string) => {
                 <div class="site-container section-panel-inner">
                   <div class="section-panel-intro">
                     <p class="label">
-                      {section.number} · {section.title}
+                      {section.title}
                     </p>
                     <p class="section-panel-blurb">{section.blurb}</p>
                   </div>
@@ -103,7 +100,7 @@ const linkState = (href: string) => {
       sections.map((section) => (
         <div class="mobile-nav-group">
           <p class="label">
-            {section.number} · {section.label}
+            {section.label}
           </p>
           {section.links.map((link) => (
             <a
@@ -131,9 +128,6 @@ const linkState = (href: string) => {
     >
       <div class="site-container section-nav-inner">
         <a href={here.section.home} class="section-nav-title">
-          <span class="section-number" aria-hidden="true">
-            {here.section.number}
-          </span>
           {here.section.label}
         </a>
         <ul class="section-nav-links">

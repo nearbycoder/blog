@@ -1,6 +1,7 @@
 ---
 import { formatDate, projectImage } from "../lib/media";
 import { isGame, workHref } from "../lib/work";
+import { accentHex } from "../lib/accents";
 import Icon from "./Icon.astro";
 const { project, heading = "h3" } = Astro.props;
 const Heading = heading as "h2" | "h3";
@@ -9,7 +10,7 @@ const href = workHref(project);
 const game = isGame(project);
 ---
 
-<article class="project-card">
+<article class="project-card" style={`--cap:${accentHex(project.data.accent)}`}>
   <a href={href} class="project-image" tabindex="-1" aria-hidden="true">
     {
       image ? (

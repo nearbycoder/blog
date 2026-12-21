@@ -1,0 +1,59 @@
+---
+import { getPublishedWork } from "../lib/work";
+const total = (await getPublishedWork()).length;
+const orders = [
+  { id: "date", label: "By year" },
+  { id: "name", label: "A to Z" },
+  { id: "kind", label: "By kind" },
+  { id: "color", label: "By color" },
+];
+---
+
+<section class="home-section wall-section" aria-labelledby="wall-heading">
+  <header class="wall-head">
+    <h2 id="wall-heading">All {total}, at once</h2>
+    <p>
+      One key per build, and each one opens its page. Run your hand across them.
+    </p>
+    <div class="wall-orders" role="group" aria-label="Sort the wall">
+      {orders.map((order, i) => (
+        <button
+          type="button"
+          class="filter-button"
+          data-order={order.id}
+          aria-pressed={i === 0 ? "true" : "false"}
+        >
+          {order.label}
+        </button>
+      ))}
+    </div>
+  </header>
+  <div class="wall-layout" data-wall-root>
+    <ol class="wall" data-wall aria-label="Every build"></ol>
+    <a class="wall-peek" data-peek href="/projects">
+      <span class="wall-peek-shot">
+        <img alt="" data-peek-image hidden />
+      </span>
+      <strong data-peek-title>Pick a key</strong>
+      <span class="wall-peek-note" data-peek-note>
+        Its story shows up here.
+      </span>
+      <span class="wall-peek-about" data-peek-about></span>
+    </a>
+  </div>
+  <p class="wall-links">
+    <a href="/projects" class="text-link">
+      Projects, with search
+    </a>
+    <a href="/games" class="text-link">
+      Games, with search
+    </a>
+    <a href="/technologies/" class="text-link">
+      Everything by technology
+    </a>
+  </p>
+</section>
+
+<script>
+  import "../scripts/build-wall";
+</script>

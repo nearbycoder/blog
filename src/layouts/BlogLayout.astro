@@ -1,13 +1,14 @@
 ---
-// Blog pages carry the Volcanic Ink & Liquid Glass (Nearby Atelier) theme.
+// Blog pages carry the keyboard theme: tokens and keys in keys.css, page parts in global.css.
 // /desktop uses BaseLayout directly, keeping blog CSS and scripts separate.
 import BaseLayout from "./BaseLayout.astro";
 import "../styles/global.css";
+import "../styles/keys.css";
 ---
 
 <BaseLayout {...Astro.props}>
   <slot />
   <script>
-    import "../scripts/atelier-motion";
+    import "../scripts/page-motion";
   </script>
 </BaseLayout>
