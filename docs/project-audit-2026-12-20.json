@@ -1,0 +1,58 @@
+{
+  "reviewedOn": "2026-12-20",
+  "account": "https://github.com/nearbycoder",
+  "scope": "New repositories since the December 16 review. All public repository names were checked against the catalog and the companion and exclusion lists in project-audit-2026-12-14.json. EBBFALL was published on December 17 and is included in the totals. Dates use GitHub UTC timestamps.",
+  "totalPublicRepositoriesReviewed": 239,
+  "directRepositoryLinks": 186,
+  "publishedPages": {
+    "projects": 113,
+    "games": 74
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/daymark",
+      "createdAt": "2026-12-20T06:10:25Z",
+      "reviewedCommit": "174731a8af67c5ce5a3550763d5b82411a64e6e5",
+      "release": null,
+      "page": "/projects/daymark/",
+      "action": "added",
+      "notes": "Both builds were run in Web Sim Studio. The cover pairs the two apps with the same sample week. The midnight frames come from an iPhone session left open across a date change."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/web-sim",
+      "createdAt": "2026-12-18T20:39:38Z",
+      "reviewedCommit": "216901bc9a1c1d0868762066f3cd1d8b698ca423",
+      "release": "v0.1.2",
+      "page": "/projects/web-sim/",
+      "action": "added",
+      "notes": "Four captures from the public Studio. The three-step test on the page passed on Daymark's Android and iPhone builds."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/backrooms-dead-air",
+      "createdAt": "2026-12-18T20:02:22Z",
+      "reviewedCommit": "fdffc0d4a235836e6cecdc8ff77403d1d880c47e",
+      "release": null,
+      "page": "/games/backrooms-dead-air/",
+      "action": "added",
+      "notes": "The default branch is dead-air. Stills come from the trailer, the lighting comparison and the repository. The page links to the earlier Backrooms game."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/silt-and-steel",
+      "createdAt": "2026-12-18T13:48:02Z",
+      "reviewedCommit": "5a414e2d7de7610afd192f8756feaa350b588d68",
+      "release": "v0.9.0",
+      "page": "/games/silt-and-steel/",
+      "action": "added",
+      "notes": "Seven stills from the project website. The 100 MB trailer was reduced for the page and links to the original."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/midnight-scratch",
+      "createdAt": "2026-12-18T07:31:47Z",
+      "reviewedCommit": "baea7001cffb16ca5a8ef8f78582351f4132e545",
+      "release": "v1.0.0",
+      "page": "/games/midnight-scratch/",
+      "action": "added",
+      "notes": "Five website stills and one close-up of the foil. The Mac build is Apple silicon only. iOS is an Xcode project, so it is not listed as a platform."
+    }
+  ]
+}
