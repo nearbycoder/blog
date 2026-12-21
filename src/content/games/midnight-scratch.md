@@ -3,11 +3,12 @@ title: "Midnight Scratch"
 summary: "Your car's dead, the tow bill is $14,000 and you've got twelve dollars. Sal sells scratch tickets. A pixel-art game where you do the scratching yourself."
 role: "Creator"
 genre: "Cozy incremental"
-platforms: ["Windows", "macOS", "Linux", "Android"]
+platforms: ["Windows", "macOS", "Linux", "Android", "iOS", "Web"]
 engine: "Unity 7"
 createdAt: "2026-12-18T07:31:47Z"
 year: "2026"
-stack: ["Unity 7", "C#", "Python", "Pillow", "FFmpeg", "JavaScript", "GitHub Pages"]
+stack: ["Unity 7", "C#", "Python", "Pillow", "FFmpeg", "JavaScript", "WebGL2", "WebAssembly", "GitHub Pages"]
+link: "https://nearbycoder.github.io/midnight-scratch/play/"
 download: "https://github.com/nearbycoder/midnight-scratch/releases/latest"
 website: "https://nearbycoder.github.io/midnight-scratch/"
 githubLink: "https://github.com/nearbycoder/midnight-scratch"
@@ -70,6 +71,8 @@ All of that has to land somewhere. [Every shaving](https://github.com/nearbycode
 
 A square opens once 65% of its foil is gone. You don't have to do the corners. I know you're going to.
 
-You can [scratch five of the tickets on the website](https://nearbycoder.github.io/midnight-scratch/#try) first, with the same odds. The whole thing is [a free download](https://github.com/nearbycoder/midnight-scratch/releases/latest) for Apple silicon Macs, Windows, Linux and Android, and it works with a mouse, a controller or your finger. For an iPhone or iPad there's only an Xcode project to build yourself. In my simulations the story runs about three hours.
+Now you can [play the whole game in your browser](https://nearbycoder.github.io/midnight-scratch/play/). It's about 17 MB, it needs WebGL 2 and your save stays in that browser. On a phone, Sal will ask you to turn it sideways. If you just want a taste, [five of the tickets are on the website](https://nearbycoder.github.io/midnight-scratch/#try) with the same odds.
+
+The game is also [a free download](https://github.com/nearbycoder/midnight-scratch/releases/latest) for Apple silicon Macs, Windows, Linux and Android, and it works with a mouse, a controller or your finger. For a native iPhone or iPad app there's an Xcode project to build yourself. In my simulations the story runs about three hours.
 
 None of the money is real, including the fifty billion.

@@ -1,0 +1,40 @@
+{
+  "reviewedOn": "2026-12-21",
+  "account": "https://github.com/nearbycoder",
+  "scope": "New repositories since the December 20 review, plus new commits to published games. All public repository names were checked against the catalog and the companion and exclusion lists in project-audit-2026-12-14.json. Dates use GitHub UTC timestamps.",
+  "totalPublicRepositoriesReviewed": 241,
+  "directRepositoryLinks": 188,
+  "publishedPages": {
+    "projects": 113,
+    "games": 76
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/bayshift",
+      "createdAt": "2026-12-21T18:07:25Z",
+      "reviewedCommit": "bd98e6cdaf1eb96c1d56654592439511556f530d",
+      "release": "v1.1.0",
+      "page": "/games/bayshift/",
+      "action": "added",
+      "notes": "Seven stills from the project website. The trailer was reduced to 540p for the page and links to the original. The web build was loaded with a real GPU. Unity 6000.7.1f1 without URP, so the engine is listed as Unity 6. iPhone and iPad play in Safari or build with Xcode, so iOS is listed."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/turfquake",
+      "createdAt": "2026-12-21T17:30:32Z",
+      "reviewedCommit": "af5f2da221f4bc0e95cdbeeb977bf7816f652bca",
+      "release": "v1.0.0",
+      "page": "/games/turfquake/",
+      "action": "added",
+      "notes": "Seven stills from the project website. The trailer was reduced to 540p for the page and links to the original. The web build is served from the gh-pages branch and was loaded with a real GPU. Unity 6000.3.29f1 without URP, so the engine is listed as Unity 6. iPhone and iPad play in Safari, and the IPA is unsigned, so iOS is listed."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/midnight-scratch",
+      "createdAt": "2026-12-18T07:31:47Z",
+      "reviewedCommit": "3c4cff016f6b1468bf46373646babfec2ead8511",
+      "release": "v1.0.0",
+      "page": "/games/midnight-scratch/",
+      "action": "updated",
+      "notes": "The full game now plays in the browser at /play/. Added the play link and the Web and iOS platforms, and rewrote the closing paragraph. iOS is listed because iPhone and iPad can now play in the browser and the release still has the Xcode project. The Mac download is still Apple silicon only."
+    }
+  ]
+}
