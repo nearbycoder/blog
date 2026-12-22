@@ -1,0 +1,76 @@
+{
+  "reviewedOn": "2026-12-22",
+  "account": "https://github.com/nearbycoder",
+  "scope": "New repositories since the December 21 review. All public repository names were checked against the catalog and the companion and exclusion lists in project-audit-2026-12-14.json. Dates use GitHub UTC timestamps.",
+  "totalPublicRepositoriesReviewed": 248,
+  "directRepositoryLinks": 195,
+  "publishedPages": {
+    "projects": 115,
+    "games": 81
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/spoils-of-gore",
+      "createdAt": "2026-12-21T21:56:53Z",
+      "reviewedCommit": "3f18ed966ac2c8b9b7e0f8aac4104917983397c5",
+      "release": "v1.1.0",
+      "page": "/games/spoils-of-gore/",
+      "action": "added",
+      "notes": "Seven stills from the project website. Unity 6000.7.1f1 with URP, so the engine is listed as Unity 6 (URP). The web build was loaded with a real GPU. iOS is listed because the browser version plays on phones; the release only has an Xcode project. The README links the video that inspired it, so the game in that video is named."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/what-did-i-come-in-here-for",
+      "createdAt": "2026-12-21T23:02:51Z",
+      "reviewedCommit": "d410d27e79b84a4f077888571902e9db936046d8",
+      "release": "v1.2.0",
+      "page": "/games/what-did-i-come-in-here-for/",
+      "action": "added",
+      "notes": "The main picture is from the repository. The others were taken with the Linux release's own photo mode. Unity 7000.0.0b2, so the engine is listed as Unity 7. The web build was loaded with a real GPU. The ending is left out of the page."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/joes-towing",
+      "createdAt": "2026-12-22T01:05:33Z",
+      "reviewedCommit": "013d18dbd5747e36f2ba3fb4235326c180cb3fa0",
+      "release": "v1.2.1",
+      "page": "/games/joes-towing/",
+      "action": "added",
+      "notes": "Stills from the project website. The trailer was reduced to 540p for the page and links to the original; it has no speech, so the captions give the words on screen. Unity 6000.3.29f1 with URP. iPhone and iPad play in Safari and the IPA is unsigned, so iOS is listed."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/make-no-mistakes",
+      "createdAt": "2026-12-22T01:00:51Z",
+      "reviewedCommit": "02f10057744037d75ae915b3f56dfee0437a7fb6",
+      "release": "v2.0.0",
+      "page": "/games/make-no-mistakes/",
+      "action": "added",
+      "notes": "Stills from the project website. The trailer was reduced to 540p for the page and uses the project's own captions. Unity 6000.7.1f1 with URP. The autopilot link was run on the live site. The page follows the README's 34 endings; the GitHub description still says fourteen."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/outrun-survivor",
+      "createdAt": "2026-12-22T05:04:22Z",
+      "reviewedCommit": "3d332a120354ec2a9baf30c95ace2ebbbee35c8f",
+      "release": null,
+      "page": "/games/outrun-survivor/",
+      "action": "added",
+      "notes": "Browser only, with no release. The main picture is from the repository. The others were captured from the live game with its bot driving. Three.js, so only Web is listed."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blanket-fort",
+      "createdAt": "2026-12-22T04:54:18Z",
+      "reviewedCommit": "65be7484571e4d68e8d7bd7fe46b03297f676cfe",
+      "release": null,
+      "page": "/projects/blanket-fort/",
+      "action": "added",
+      "notes": "Pictures from the repository, except the machine wall, which was retaken from the live site. There are no releases yet, and the page says which editions have not been tried."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/joshcartoon",
+      "createdAt": "2026-12-22T08:10:56Z",
+      "reviewedCommit": "75edab1bfc1ebfdc0e8ab2a7e78d319d6a08f89c",
+      "release": null,
+      "page": "/projects/josh-cartoon/",
+      "action": "added",
+      "notes": "Pictures captured from the live site. The page uses the 202 cartoons counted in the source; the GitHub description still says 101."
+    }
+  ]
+}
