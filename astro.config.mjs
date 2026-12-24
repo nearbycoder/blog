@@ -10,11 +10,15 @@ import { cachedSocialCards } from "./src/lib/social-card-cache.js";
 
 // Hand Satori raw font data. Its WOFF decoder expects the fflate 0.7 API,
 // but the site uses 0.8. Without this, cards render empty boxes for letters.
-/** @param {string} face */
-async function cardFont(face) {
-  const family = face.split("-")[0];
-  const file = `node_modules/@fontsource/${family}/files/${face}.woff2`;
-  return Buffer.from(await decompress(readFileSync(file)));
+/** @param {string} name @param {string} family @param {400 | 600 | 700 | 800} weight */
+async function cardFont(name, family, weight) {
+  const file = `node_modules/@fontsource/${family}/files/${family}-latin-${weight}-normal.woff2`;
+  return {
+    name,
+    weight,
+    style: /** @type {const} */ ("normal"),
+    data: Buffer.from(await decompress(readFileSync(file))),
+  };
 }
 
 // https://astro.build/config
@@ -31,42 +35,10 @@ export default defineConfig({
           width: 1200,
           height: 630,
           fonts: [
-            {
-              name: "Newsreader",
-              weight: 400,
-              style: "normal",
-              data: await cardFont("newsreader-latin-400-normal"),
-            },
-            {
-              name: "Newsreader",
-              weight: 500,
-              style: "normal",
-              data: await cardFont("newsreader-latin-500-normal"),
-            },
-            {
-              name: "Newsreader",
-              weight: 400,
-              style: "italic",
-              data: await cardFont("newsreader-latin-400-italic"),
-            },
-            {
-              name: "Jost",
-              weight: 400,
-              style: "normal",
-              data: await cardFont("jost-latin-400-normal"),
-            },
-            {
-              name: "Jost",
-              weight: 500,
-              style: "normal",
-              data: await cardFont("jost-latin-500-normal"),
-            },
-            {
-              name: "Jost",
-              weight: 600,
-              style: "normal",
-              data: await cardFont("jost-latin-600-normal"),
-            },
+            await cardFont("National Park", "national-park", 700),
+            await cardFont("National Park", "national-park", 800),
+            await cardFont("Atkinson", "atkinson-hyperlegible-next", 400),
+            await cardFont("Atkinson", "atkinson-hyperlegible-next", 600),
           ],
         },
         render: renderNearbycoderOg,

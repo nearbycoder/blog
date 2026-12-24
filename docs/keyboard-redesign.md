@@ -16,5 +16,9 @@ Switch sounds are synthesized and start silent. Colors live in
 `src/styles/keys.css`; `data-theme` sets light or dark and `data-caps` the keycap
 set. `/desktop` keeps its own tokens from `base.css`.
 
+Social cards use the same keycaps (`src/lib/opengraph-renderer.js`). A page with a
+picture gets it on one big key, `/games` and `/projects` show their nine newest,
+and everything else shows the key for the first letter of its title.
+
 When adding a year or a job, update `years` and `jobLegends`. Twelve years and ten
 jobs fill their rows exactly, so the next one needs a layout decision.

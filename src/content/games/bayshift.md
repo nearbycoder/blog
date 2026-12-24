@@ -31,6 +31,8 @@ Your car has wings. They only come out when the wheels leave the road, so you'll
 
 **BAYSHIFT** is an arcade racer set in San Francisco in 2086. There are six cars on the grid and three models to choose from. The **Vega RS** is balanced, the **Mako 80** has the strongest acceleration and the **Kestrel XR** has the highest top speed.
 
+If that sounds like _San Francisco Rush 2049_, good. That's the game it follows. BAYSHIFT has its own cars, tracks, art and sound, and it has no connection to that game's makers.
+
 ## Do a barrel roll
 
 [Start a Quick Race](https://nearbycoder.github.io/bayshift/play/), hold **W** and aim for the orange ring when the ramp comes up. In the air, **Q** and **E** roll and **Space** flips.

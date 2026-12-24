@@ -8,8 +8,7 @@ export async function GET() {
     title: site.title,
     description: site.description,
     eyebrow: site.handle,
-    footer: `${site.role} - ${site.location}`,
-    accent: "cyan",
+    footer: `${site.role} · ${site.location}`,
   });
 
   return new Response(svg, {
