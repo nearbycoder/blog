@@ -67,7 +67,12 @@ It clears [all 36 rooms with the first gun](https://github.com/nearbycoder/veins
 
 ## Take a seat
 
-[Play it in your browser](https://nearbycoder.github.io/veinshot/play/) on a computer or a phone. In a WebXR headset you get an **Enter VR** button as well. As well as the campaign there's a timed arcade run, endless survival, and a daily set of five rooms that's the same for everybody.
+[Play it in your browser](https://nearbycoder.github.io/veinshot/play/) on a computer or a phone. In a WebXR headset you get an **Enter VR** button too. Besides the campaign there's a timed arcade run, endless survival, and a daily set of five rooms that's the same for everybody.
+
+<figure>
+  <img src="/images/games/veinshot-headset.webp" alt="The view through an emulated headset. A long, ornate gun flashes and its red beam breaks a target in the middle of a gothic arch. One red target and a gold chalice are left, and a desk in front reads HP 5, Ammo 4, Left 1." width="1280" height="720" loading="lazy" />
+  <figcaption>Two down, one to go. Leave the chalice. Or don't.</figcaption>
+</figure>
 
 I've tested the headset side with a simulated Quest 3, not a real one. The [release page](https://github.com/nearbycoder/veinshot/releases/latest) has a copy you can host yourself, and early headset apps for Quest and Android XR that are for developers for now.
 
