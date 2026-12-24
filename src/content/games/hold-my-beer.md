@@ -78,19 +78,29 @@ I can't tell if a game's fair by playing it, because I know where the tomato is.
 
 So there are [three pretend players](https://github.com/nearbycoder/hold-my-beer/blob/main/tools/players.mjs#L7-L11) who aren't perfect. They react late, they miss blocks and their hands shake. The clumsiest one wins three rounds in four at the start of the game and one in ten by the end. The steadiest one still loses some.
 
-There's also [a player who does nothing](https://github.com/nearbycoder/hold-my-beer/blob/main/tests/simulation.test.mjs#L73-L82). It stands there holding the glass, in all 52 places, and it has to lose every time. If it ever wins one, that place isn't trying hard enough.
+There's also [a player who does nothing](https://github.com/nearbycoder/hold-my-beer/blob/main/tests/campaign.mjs#L11-L15). It stands there holding the glass, in all 52 places. The first three go easy on beginners, so it can get away with it there. After that it has to lose every time. If it ever wins one, that place isn't trying hard enough.
 
 If you lose the same one three times in a row, you can skip it, unless it's the last one. Nobody will say anything.
+
+## Get off your stool
+
+In a headset, there aren't any menus. You're standing in the pub, and everything you can choose is something you touch. You slap a button on the counter to change your drink, and you pick up the glass when you're ready to go.
+
+<div class="project-media-gallery">
+  <figure><img src="/images/games/hold-my-beer-hands-swat.webp" alt="The view through an emulated headset. One gloved hand holds a pint and the other comes up beside it as a pretzel flies in. A board over the bar reads Swat the pretzels." width="1280" height="720" loading="lazy" /><figcaption>This is the training.</figcaption></figure>
+  <figure><img src="/images/games/hold-my-beer-hands-counter.webp" alt="The pub seen from a step back, in the same emulated headset. A wooden counter has colored buttons marked Rules, Drink, Fit me, More, Glass and Training around a pint, and a gloved hand reaches over it." width="1280" height="720" loading="lazy" /><figcaption>These are the menus.</figcaption></figure>
+</div>
+
+If you go in through [the front door](https://nearbycoder.github.io/hold-my-beer/) on your first visit, Buddy takes you through the moves. One of them is spilling some on purpose.
+
+After that, wander off. There's a jukebox to slap, and balls to throw at a target. You can walk around all 52 places too, drink in hand. If you leave in the middle of a round, the trouble comes with you.
+
+If the bar's too high, push **Fit me** and pull the red handle, and it comes down to meet you. You can also play with the bar standing on your own table, but then the jukebox stays at the pub.
+
+All of that's been tested on a pretend Quest 3 and not a real one yet. Please don't try it with a real drink.
 
 ## Last orders
 
 [Play it in your browser](https://nearbycoder.github.io/hold-my-beer/?play), on a computer or a phone. You need WebGL 2, and your progress is saved on your device. I've only tested it in Chrome so far, so Safari and Firefox are a bit of an adventure.
 
-In a headset you hold the glass with your own wrist, either in VR or on your own table. That's been tested on a pretend Quest 3 and not a real one yet. Please don't try it with a real drink.
-
-<figure>
-  <img src="/images/games/hold-my-beer-headset.webp" alt="The view through an emulated headset. A gloved hand has tipped a pint nearly on its side in front of the mechanical bull, and beer is falling out. The sign reads 36%, 28 seconds." width="1280" height="720" loading="lazy" />
-  <figcaption>It was full a second or two ago.</figcaption>
-</figure>
-
-The sound effects and the trailer music were made with an AI tool. The code is [on GitHub](https://github.com/nearbycoder/hold-my-beer) under the MIT license, and it's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr).
+The sound effects and the trailer music were made with an AI tool, and the jukebox tunes are written in code. The code is [on GitHub](https://github.com/nearbycoder/hold-my-beer) under the MIT license, and it's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr).
