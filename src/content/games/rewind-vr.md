@@ -66,9 +66,22 @@ He won't. When a tape comes back, the game rolls a die to see if it's been rewou
   <figcaption>Look at that face.</figcaption>
 </figure>
 
-So you free the reel if it's jammed, splice the tape and put it in the rewinder. You can waive the late fee if you're feeling generous.
+On a screen, you free the reel if it's jammed, splice the tape and put it in the rewinder. You can waive the late fee if you're feeling generous.
 
 Walter has [a few lines of his own](https://github.com/nearbycoder/rewind-vr/blob/main/game/regulars-sim.blood#L45-L48) in there. Some nights he turns up with a tape that's 782 days late. At 75 cents a day that's $586.50, but the store won't charge more than $49.95. He says it was behind a radiator. After that he pays like anyone else.
+
+## Use your hands
+
+In a headset there's no menu floating in front of you. You hold the case over the scanner, put the cash in the drawer and hand the movie across the counter.
+
+For a return, you hold the case in one hand and open it with the other, then lift the tape out and look it over. Dirt comes off with a swab. A jam needs a pencil, which is how everybody did it.
+
+<div class="project-media-gallery">
+  <figure><img src="/images/games/rewind-vr-hands-tape.webp" alt="The view through an emulated headset. One blue-gloved hand holds an open case and the other holds up a tape, while Denny watches from across the counter. He says, I left it at the credits so you'd know the ending works. A label reads Hold it up and look it over." width="1280" height="720" loading="lazy" /><figcaption>He left it at the credits. As a favor.</figcaption></figure>
+  <figure><img src="/images/games/rewind-vr-hands-aisles.webp" alt="Looking down the store toward the glass front doors on a rainy night, with shelves of cases on both sides and a mat that says Thank You." width="1280" height="720" loading="lazy" /><figcaption>You can walk around. Somebody has to put the tapes back.</figcaption></figure>
+</div>
+
+Then you put the tape in the rewinder and press the button. Hand over a movie and the next customer walks in. There's a bell too, for when it's closing time and you'd rather stay open.
 
 ## We're open
 

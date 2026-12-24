@@ -138,11 +138,11 @@
     {
       "repository": "https://github.com/nearbycoder/rewind-vr",
       "createdAt": "2026-12-24T04:13:22Z",
-      "reviewedCommit": "382f707a5016bbb3ca126a64841914d81a69e297",
+      "reviewedCommit": "ed72c43889aee7f9072863b13648193d041f89b4",
       "release": null,
       "page": "/games/rewind-vr/",
       "action": "added",
-      "notes": "Went live during this review. The Walter and Denny rules were rechecked after e8db5ca changed them. No headset has been measured; the tests use an emulated one."
+      "notes": "Went live during this review. The Walter and Denny rules were rechecked after e8db5ca changed them. No headset has been measured; the tests use an emulated one. Rechecked the same day for the hands-on headset version."
     },
     {
       "repository": "https://github.com/nearbycoder/hold-my-beer",
