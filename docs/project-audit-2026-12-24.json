@@ -1,0 +1,148 @@
+{
+  "reviewedOn": "2026-12-24",
+  "account": "https://github.com/nearbycoder",
+  "scope": "New repositories since the December 22 review. All public repository names were checked against the catalog and the companion and exclusion lists in project-audit-2026-12-14.json. Dates use GitHub UTC timestamps.",
+  "totalPublicRepositoriesReviewed": 265,
+  "directRepositoryLinks": 210,
+  "publishedPages": {
+    "projects": 118,
+    "games": 93
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/blood-sport",
+      "createdAt": "2026-12-22T22:56:52Z",
+      "reviewedCommit": "baacf80f6f7ef599b2c818840896853088b28396",
+      "release": null,
+      "page": "/games/blood-sport/",
+      "action": "added",
+      "notes": "Written in Blood, a programming language by other people. Stills and the silent clip were captured from the live game."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/dernier-arret",
+      "createdAt": "2026-12-22T23:39:11Z",
+      "reviewedCommit": "9e1a1aff1e50706afb60eed13a1bb73d06f5d58e",
+      "release": null,
+      "page": "/games/dernier-arret/",
+      "action": "added",
+      "notes": "Ported from TypeScript to Blood, with the TypeScript version kept as the reference. The 510 MB download is the README's figure for the default quality."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/vampi",
+      "createdAt": "2026-12-23T00:09:34Z",
+      "reviewedCommit": "fabe84f5aa17c598699aaeb1bed605f0a297ea7b",
+      "release": "v0.1.1",
+      "page": "/projects/vampi/",
+      "action": "added",
+      "notes": "The railway timetable is a recorded run on the project website, played back faster."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/only-blood",
+      "createdAt": "2026-12-23T01:09:01Z",
+      "reviewedCommit": "b42c12d46ed17a7fe22eac8e45cdeda66a8367eb",
+      "release": null,
+      "page": "/games/only-blood/",
+      "action": "added",
+      "notes": "Stills from the live game. The build's climbing bot runs with the rising blood held back, so the page says so. The website says the ribs lift the player; the code moves the air sacs, so the page follows the code."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-of-duty",
+      "createdAt": "2026-12-23T03:56:15Z",
+      "reviewedCommit": "4c4c2c05f56c1197195b594b1a81b8da31c05078",
+      "release": null,
+      "page": "/games/blood-of-duty/",
+      "action": "added",
+      "notes": "The repository has no license file, so the page doesn't call it open source."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/bloodcraft",
+      "createdAt": "2026-12-23T04:52:42Z",
+      "reviewedCommit": "f0f235407fc8d714cfb3417f0d284c7c63fa614f",
+      "release": "v0.2.0",
+      "page": "/games/bloodcraft/",
+      "action": "added",
+      "notes": "The page lists what the Android version can't do (docs/PHONES.md) and that the Windows and Mac versions have barely been tried."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/hell-house",
+      "createdAt": "2026-12-23T05:14:39Z",
+      "reviewedCommit": "36912e92a3fe4cd5f6443531f405ddcb16271c06",
+      "release": null,
+      "page": "/games/hell-house/",
+      "action": "added",
+      "notes": "Voices and pictures have their own terms, listed in the repository."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-studios",
+      "createdAt": "2026-12-23T05:49:56Z",
+      "reviewedCommit": "f4b96799221ddf1967be64b6fa4917c32a9c9db3",
+      "release": null,
+      "page": "/projects/blood-studios/",
+      "action": "added",
+      "notes": "No website, so the page links to the source. Timing comes from docs/performance.md: one prompt, three runs."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-xr",
+      "createdAt": "2026-12-23T15:34:14Z",
+      "reviewedCommit": "ffd0bb50bbe365428e0ebe0bc92f0a5289f1d836",
+      "release": null,
+      "page": "/projects/blood-xr/",
+      "action": "added",
+      "notes": "The site moved to bloodxr.com. Thirteen worlds were counted on the live site."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/interior-designer-vr",
+      "createdAt": "2026-12-24T01:00:34Z",
+      "reviewedCommit": "97ce39eeddb6b9e2d12bea974f423151cdc0721a",
+      "release": null,
+      "page": "/games/interior-designer-vr/",
+      "action": "added",
+      "notes": "Built on Blood XR. Client wishes are quoted loosely from content/world.mjs."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-hunt",
+      "createdAt": "2026-12-24T01:34:36Z",
+      "reviewedCommit": "e12d4809dbb31dac94d420cfed54651b878b6da3",
+      "release": null,
+      "page": "/games/blood-hunt/",
+      "action": "added",
+      "notes": "Built on Blood XR. The seated test plays all 108 hunts, alternating hands."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/veinshot",
+      "createdAt": "2026-12-24T02:04:28Z",
+      "reviewedCommit": "5f6a1694882671ea4636f830ab44a12b09822b74",
+      "release": "v1.0.0",
+      "page": "/games/veinshot/",
+      "action": "added",
+      "notes": "Built on Blood XR. The trailer is the one on the project website."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/mechanic-vr",
+      "createdAt": "2026-12-24T02:14:08Z",
+      "reviewedCommit": "9ec3bddadb9864725d9b4027443165f999ebf23f",
+      "release": null,
+      "page": "/games/mechanic-vr/",
+      "action": "added",
+      "notes": "Built on Blood XR. The game says its numbers are simplified, and the page repeats that."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/stylist-vr",
+      "createdAt": "2026-12-24T02:38:10Z",
+      "reviewedCommit": "88cfb1ff122be4ce51c958d651ff8419f541ce1c",
+      "release": null,
+      "page": "/games/stylist-vr/",
+      "action": "added",
+      "notes": "Published under its in-game name, Velour Hair Studio. Built on Blood XR."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/rewind-vr",
+      "createdAt": "2026-12-24T04:13:22Z",
+      "reviewedCommit": "382f707a5016bbb3ca126a64841914d81a69e297",
+      "release": null,
+      "page": "/games/rewind-vr/",
+      "action": "added",
+      "notes": "Went live during this review. The Walter and Denny rules were rechecked after e8db5ca changed them. No headset has been measured; the tests use an emulated one."
+    }
+  ]
+}
