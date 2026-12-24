@@ -68,6 +68,6 @@ That matters most in a headset, where one hand holds a section out and the other
 
 [Play it in your browser](https://nearbycoder.github.io/stylist-vr/play.html) on a computer or a phone. You need WebGL 2. Your salon is saved on your own device, and you can export a copy.
 
-For Quest 3 and Android XR, open the same page in the headset and choose **Enter VR**. That side's been tested with emulated controllers and hands, and not yet on a real headset, so I can't promise how it feels.
+For Quest 3 and Android XR, open the same page in the headset and choose **Enter the salon**. The tools are real things on a tray, you can use one in each hand, and somebody called Odette talks you through your first client. That side's been tested with emulated controllers and hands, and not yet on a real headset, so I can't promise how it feels.
 
 It's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr). All 28 clients are fictional. They're very patient.

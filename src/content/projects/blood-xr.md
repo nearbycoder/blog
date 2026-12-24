@@ -23,7 +23,7 @@ Getting somebody to try a thing in VR usually starts with an app store, an accou
 
 ## Things to put your hands in
 
-There are thirteen on the site.
+There are twenty on the site.
 
 <div class="project-media-gallery">
   <figure><img src="/images/projects/blood-xr-crusher.webp" alt="A rusty red car between two yellow hydraulic arms in a dark factory, seen from behind the controls." width="1360" height="850" loading="lazy" /><figcaption>Breaker 09. Feed the car to the rollers.</figcaption></figure>
@@ -34,9 +34,14 @@ There are thirteen on the site.
   <figure><img src="/images/projects/blood-xr-workbench.webp" alt="A wooden workbench with a winding line of dominoes, colored blocks, a ramp and a white ring to build a tower on." width="1360" height="850" loading="lazy" /><figcaption>Workbench. Dominoes.</figcaption></figure>
 </div>
 
+<div class="project-media-gallery">
+  <figure><img src="/images/projects/blood-xr-nine-pints.webp" alt="A fairground at sunset with green mini golf holes laid out on a striped floor, strings of lights and a giant in a red top hat asleep in the middle." width="1360" height="850" loading="lazy" /><figcaption>Nine Pints. Mini golf through a sleeping giant.</figcaption></figure>
+  <figure><img src="/images/projects/blood-xr-noctule.webp" alt="A mountain town at night seen from the air, with a clock tower, lit windows and a full moon. Two red bat wings reach in from the sides." width="1360" height="850" loading="lazy" /><figcaption>Noctule. You're the bat.</figcaption></figure>
+</div>
+
 You can also scoop blood out of a basin and pour it back, draw veins in the air that carry on growing after you stop, or defend a castle with a bow.
 
-I've made some whole games with it too: [Blood Hunt](/games/blood-hunt), [Veinshot](/games/veinshot), [Mechanic VR](/games/mechanic-vr), [Velour Hair Studio](/games/stylist-vr), [Interior Designer VR](/games/interior-designer-vr) and [Be Kind, Rewind](/games/rewind-vr).
+I've made some whole games with it too: [Blood Hunt](/games/blood-hunt), [Veinshot](/games/veinshot), [Mechanic VR](/games/mechanic-vr), [Velour Hair Studio](/games/stylist-vr), [Interior Designer VR](/games/interior-designer-vr), [Be Kind, Rewind](/games/rewind-vr) and [Hold My Beer](/games/hold-my-beer).
 
 ## Your first one
 
@@ -53,7 +58,7 @@ You can also bring your own coding agent in with you. Point at something, say "p
 
 ## It doesn't know what a browser is
 
-Each world is a single file. The smallest one on the site is 146 KB.
+Each world is a single file. The smallest one on the site is 199 KB.
 
 That file never talks to the headset, or to the web page. The page puts some numbers in a shared bit of memory: where your head is, where your hands are. The world reads them, thinks, and leaves other numbers behind that say what to draw. Those are [already laid out the way the graphics chip wants them](https://github.com/nearbycoder/blood-xr/blob/main/docs/ARCHITECTURE.md#the-contract), so nothing has to be converted on the way.
 
