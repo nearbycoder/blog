@@ -3,11 +3,12 @@ title: "Bloodcraft"
 summary: "A block sandbox in a world that's alive. Dig, build, farm and fight under a red sky, alone or with friends, and change the game while you're playing it."
 role: "Creator"
 genre: "Block-building sandbox"
-platforms: ["Windows", "macOS", "Linux", "Android"]
+platforms: ["Web", "Windows", "macOS", "Linux", "Android"]
 engine: "Custom OpenGL"
 createdAt: "2026-12-23T04:52:42Z"
 year: "2026"
-stack: ["Blood", "OpenGL", "SDL3", "GLSL", "C", "MCP"]
+stack: ["Blood", "OpenGL", "SDL3", "GLSL", "C", "MCP", "WebAssembly", "WebGL2"]
+link: "https://bloodcraft.app/play/"
 website: "https://bloodcraft.app"
 download: "https://github.com/nearbycoder/bloodcraft/releases/latest"
 githubLink: "https://github.com/nearbycoder/bloodcraft"
@@ -74,8 +75,10 @@ You can change how it all looks as well.
 
 ## Get it
 
-There's no browser version of the game, but [bloodcraft.app](https://bloodcraft.app) grows a small piece of a world from your name and lets you dig in it.
+You can [play it in your browser](https://bloodcraft.app/play/) with nothing to install. It's the same game for one player, so there are no friends, plugins, companions or texture packs in there. It's an early version. It's been tried in Chrome and Firefox on one strong computer, and not in Safari or on a real phone yet.
 
-The [downloads](https://github.com/nearbycoder/bloodcraft/releases/latest) cover Windows, Macs with Apple chips on macOS 15 or newer, Linux on Intel, AMD or ARM, and Android 9 or newer. Now for the honest part. The Windows version has been tried on one ordinary PC, by a script, and the Mac one has barely been played. The Windows one isn't signed either, so Windows will be suspicious of it. The Android one has been on emulators and one real handheld, and it can't use invite codes, build plugins or run a companion. It's young, and [here's what I know is wrong](https://github.com/nearbycoder/bloodcraft/blob/main/docs/ISSUES.md).
+Your worlds stay in that browser, and clearing the site's data takes them with it. You can save one as a file, and the downloaded game will open it.
+
+The rest is in the [downloads](https://github.com/nearbycoder/bloodcraft/releases/latest), which cover Windows, Macs with Apple chips on macOS 15 or newer, Linux on Intel, AMD or ARM, and Android 9 or newer. Now for the honest part. The Windows version has been tried on one ordinary PC, by a script, and the Mac one has barely been played. The Windows one isn't signed either, so Windows will be suspicious of it. The Android one has been on emulators and one real handheld, and it can't use invite codes, build plugins or run a companion. It's young, and [here's what I know is wrong](https://github.com/nearbycoder/bloodcraft/blob/main/docs/ISSUES.md).
 
 It's written in [Blood](https://blood-lang.org/), a programming language somebody else made. If you've played *Minecraft* you'll know your way around, and you can bring a Java texture pack if you have the right to use it. Bloodcraft is its own game, with its own world, creatures, art and sounds, and has no connection to Mojang or Microsoft.

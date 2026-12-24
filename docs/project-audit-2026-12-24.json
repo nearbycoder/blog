@@ -3,10 +3,10 @@
   "account": "https://github.com/nearbycoder",
   "scope": "New repositories since the December 22 review. All public repository names were checked against the catalog and the companion and exclusion lists in project-audit-2026-12-14.json. Dates use GitHub UTC timestamps.",
   "totalPublicRepositoriesReviewed": 265,
-  "directRepositoryLinks": 211,
+  "directRepositoryLinks": 212,
   "publishedPages": {
     "projects": 118,
-    "games": 94
+    "games": 95
   },
   "entries": [
     {
@@ -57,11 +57,11 @@
     {
       "repository": "https://github.com/nearbycoder/bloodcraft",
       "createdAt": "2026-12-23T04:52:42Z",
-      "reviewedCommit": "f0f235407fc8d714cfb3417f0d284c7c63fa614f",
-      "release": "v0.2.0",
+      "reviewedCommit": "3f49bf8358f9570d6236570114387c270356fcb1",
+      "release": "v0.2.2",
       "page": "/games/bloodcraft/",
       "action": "added",
-      "notes": "The page lists what the Android version can't do (docs/PHONES.md) and that the Windows and Mac versions have barely been tried."
+      "notes": "The page lists what the Android version can't do (docs/PHONES.md) and that the Windows and Mac versions have barely been tried. Rechecked the same day after 0.2.2 added a browser version."
     },
     {
       "repository": "https://github.com/nearbycoder/hell-house",
@@ -147,11 +147,20 @@
     {
       "repository": "https://github.com/nearbycoder/hold-my-beer",
       "createdAt": "2026-12-24T04:40:08Z",
-      "reviewedCommit": "b2c4f0da7c7cfe2a38826f9fb74bec3cafaf5087",
+      "reviewedCommit": "e1af9204b171d397a38e8a2a367c66094ef87a1d",
       "release": null,
       "page": "/games/hold-my-beer/",
       "action": "added",
-      "notes": "Built on Blood XR. Stills were rendered from the published build with the repository's own capture tool. The bot win rates were rerun and match docs/PERFORMANCE.md."
+      "notes": "Built on Blood XR. Stills were rendered from the published build with the repository's own capture tool. The bot win rates were rerun and match docs/PERFORMANCE.md. Rechecked the same day after the headset version moved to a walk-in pub and a guided first shift."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/forklift-uncertified",
+      "createdAt": "2026-12-24T03:59:47Z",
+      "reviewedCommit": "422a4574de9339cbd227511f873ec552a1a4cc07",
+      "release": null,
+      "page": "/games/forklift-uncertified/",
+      "action": "added",
+      "notes": "Built on Blood XR. The repository was empty until the afternoon of the review. Stills were filmed with the repository's own footage tool, and the headset pictures come from its emulated headset tests. The cover is the project's key art."
     }
   ]
 }
