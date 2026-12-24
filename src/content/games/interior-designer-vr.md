@@ -71,4 +71,9 @@ Clients check your work about as carefully. If one wants a reading lamp by the a
 
 The headset side was built for Quest 3 and Android XR, and it's only been tested on an emulated one so far. The furniture and rooms are all drawn by the game. The wall art, the views outside and the sounds were made with AI tools.
 
+<div class="project-media-gallery">
+  <figure><img src="/images/games/interior-designer-vr-hands-paint.webp" alt="The view through an emulated headset. A cream-gloved hand holds a paint roller, and about half of the cream paneled wall behind it is now green. An oval wooden palette of finishes floats by the other hand over a red velvet tool tray." width="1280" height="720" loading="lazy" /><figcaption>Cover about half and the game does the rest.</figcaption></figure>
+  <figure><img src="/images/games/interior-designer-vr-hands-hammer.webp" alt="A gloved hand lifts a big hammer off the tool tray in front of a wooden chest. A card reads That chest has to go." width="1280" height="720" loading="lazy" /><figcaption>It's in the first lesson. You didn't like the chest.</figcaption></figure>
+</div>
+
 It's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr). Prices are fictional. The sofa isn't for sale.

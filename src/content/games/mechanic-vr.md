@@ -75,4 +75,9 @@ The numbers and procedures are simplified and made up. Please don't fix a real c
 
 In a Quest 3 or Android XR headset, open the same page and choose **Enter VR**. You take the tools off a cart, pull the parts out by hand and swing the wrench yourself, and somebody called Mack talks you through the first repair. That's been tested with simulated headsets, and I still need to measure how it holds up on a real one.
 
+<div class="project-media-gallery">
+  <figure><img src="/images/games/mechanic-vr-hands-battery.webp" alt="The view through an emulated headset. A black and red glove holds a ratchet on a battery bolt under the hood, with a cart of tools on the right. A card reads Loosen bolt 2 of 2." width="1280" height="720" loading="lazy" /><figcaption>Counterclockwise. Everybody checks.</figcaption></figure>
+  <figure><img src="/images/games/mechanic-vr-hands-wheel.webp" alt="The same glove turns a ratchet on a wheel of the red car. A small readout says Bolt 3 of 5, counterclockwise, and the tool cart is close by." width="1280" height="720" loading="lazy" /><figcaption>Three of five. Don't lose them.</figcaption></figure>
+</div>
+
 It's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr).

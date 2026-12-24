@@ -54,6 +54,11 @@ The fox can earn hats too. Nine stars gets it a ranger cap, and there are flying
 
 It also runs in a headset, where spinning around on a dock that isn't there is a bad idea. So the promise is that you can finish every hunt without standing up or turning around.
 
+<figure>
+  <img src="/images/games/blood-hunt-headset.webp" alt="The view through an emulated headset. A thin line runs from a double-barreled shotgun to a ring just ahead of a mallard over the marsh at sunset, while the fox sits on the dock. A panel on the dock reads Target 0 of 5, Shots 2 of 2, Focus on." width="1280" height="720" loading="lazy" />
+  <figcaption>From the chair. No turning around required.</figcaption>
+</figure>
+
 [A test keeps that promise](https://github.com/nearbycoder/blood-hunt/blob/main/tests/seated.test.mjs#L48-L88). It sits a pretend player down, holds their head still, and plays all 108 hunts, swapping hands after each one. It has to get all three stars every time. It also measures how far the aim ever strays, and fails if that's more than 42 degrees to a side.
 
 The birds help a little. When two are about to cross, one [gently rises and the other dips](https://github.com/nearbycoder/blood-hunt/blob/main/game/flights.blood#L204-L233), so a far one doesn't hide behind a near one. They've clearly practiced.

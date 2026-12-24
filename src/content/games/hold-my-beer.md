@@ -88,4 +88,9 @@ If you lose the same one three times in a row, you can skip it, unless it's the 
 
 In a headset you hold the glass with your own wrist, either in VR or on your own table. That's been tested on a pretend Quest 3 and not a real one yet. Please don't try it with a real drink.
 
+<figure>
+  <img src="/images/games/hold-my-beer-headset.webp" alt="The view through an emulated headset. A gloved hand has tipped a pint nearly on its side in front of the mechanical bull, and beer is falling out. The sign reads 36%, 28 seconds." width="1280" height="720" loading="lazy" />
+  <figcaption>It was full a second or two ago.</figcaption>
+</figure>
+
 The sound effects and the trailer music were made with an AI tool. The code is [on GitHub](https://github.com/nearbycoder/hold-my-beer) under the MIT license, and it's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr).

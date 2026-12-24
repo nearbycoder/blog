@@ -64,6 +64,11 @@ So when your fingers close, each chain gets settled from both ends. First it wor
 
 That matters most in a headset, where one hand holds a section out and the other one cuts it. You can do that sitting down, for the whole appointment.
 
+<div class="project-media-gallery">
+  <figure><img src="/images/games/stylist-vr-hands-lock.webp" alt="The view through an emulated headset. A hand in a burgundy sleeve lifts a long lock of the client's brown hair away from her head. A sign reads Lift a lock with your free hand." width="1280" height="720" loading="lazy" /><figcaption>Same length as before.</figcaption></figure>
+  <figure><img src="/images/games/stylist-vr-hands-copper.webp" alt="A wooden palette of hair colors is held up in front of the client, whose hair is now copper. Her request card is on the left and a tray with scissors, a comb, a brush and a dryer is on the right." width="1280" height="720" loading="lazy" /><figcaption>Copper, off a palette, like a painting.</figcaption></figure>
+</div>
+
 ## Book in
 
 [Play it in your browser](https://nearbycoder.github.io/stylist-vr/play.html) on a computer or a phone. You need WebGL 2. Your salon is saved on your own device, and you can export a copy.
