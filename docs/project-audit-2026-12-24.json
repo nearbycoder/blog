@@ -57,11 +57,11 @@
     {
       "repository": "https://github.com/nearbycoder/bloodcraft",
       "createdAt": "2026-12-23T04:52:42Z",
-      "reviewedCommit": "f0f235407fc8d714cfb3417f0d284c7c63fa614f",
-      "release": "v0.2.0",
+      "reviewedCommit": "3f49bf8358f9570d6236570114387c270356fcb1",
+      "release": "v0.2.2",
       "page": "/games/bloodcraft/",
       "action": "added",
-      "notes": "The page lists what the Android version can't do (docs/PHONES.md) and that the Windows and Mac versions have barely been tried."
+      "notes": "The page lists what the Android version can't do (docs/PHONES.md) and that the Windows and Mac versions have barely been tried. Rechecked the same day after 0.2.2 added a browser version."
     },
     {
       "repository": "https://github.com/nearbycoder/hell-house",
