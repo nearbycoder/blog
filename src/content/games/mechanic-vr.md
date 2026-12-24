@@ -73,6 +73,6 @@ The numbers and procedures are simplified and made up. Please don't fix a real c
 
 [Play it in your browser](https://nearbycoder.github.io/mechanic-vr/play.html). On a computer, drag to look around. On a phone, drag, pinch and tap. Every job has a guided version if you don't want to chase bolts, and once it's finished loading it can work with no connection.
 
-In a Quest 3 or Android XR headset, open the same page and choose **Enter VR**. You can turn the wrench with your wrist. That's been tested with simulated headsets, and I still need to measure how it holds up on a real one.
+In a Quest 3 or Android XR headset, open the same page and choose **Enter VR**. You take the tools off a cart, pull the parts out by hand and swing the wrench yourself, and somebody called Mack talks you through the first repair. That's been tested with simulated headsets, and I still need to measure how it holds up on a real one.
 
 It's written in [Blood](https://blood-lang.org/) with [Blood XR](/projects/blood-xr).

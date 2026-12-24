@@ -67,7 +67,7 @@ Clients check your work about as carefully. If one wants a reading lamp by the a
 
 ## Come in
 
-[Play it in your browser](https://nearbycoder.github.io/interior-designer-vr/#play). You need WebGL 2, and your projects are saved on your device. In a headset, press **Enter XR** to stand in the room, and you can move the furniture with your hands.
+[Play it in your browser](https://nearbycoder.github.io/interior-designer-vr/#play). You need WebGL 2, and your projects are saved on your device. In a headset, press **Enter XR** to stand in the room. You move the furniture with your hands, paint with a roller, and knock through walls with a hammer.
 
 The headset side was built for Quest 3 and Android XR, and it's only been tested on an emulated one so far. The furniture and rooms are all drawn by the game. The wall art, the views outside and the sounds were made with AI tools.
 
