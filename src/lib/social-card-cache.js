@@ -38,6 +38,8 @@ const sharedInputs = [
   "package-lock.json",
   "src/lib/opengraph-renderer.js",
   "src/lib/social-card-cache.js",
+  "src/lib/accents.ts",
+  "src/data/keyboard.ts",
   "src/data/article-artwork.json",
   "src/data/project-images.json",
 ];

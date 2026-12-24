@@ -1,527 +1,497 @@
+// Social cards that look like the site: a marigold desk, and the page's picture
+// on one enormous keycap. The home card is the real keyboard, and a page without
+// a picture gets a close-up of the key for its first letter.
 import React from "react";
 import { readFileSync, readdirSync } from "node:fs";
 import sharp from "sharp";
 import artwork from "../data/article-artwork.json" with { type: "json" };
 import projectImages from "../data/project-images.json" with { type: "json" };
+import { rows } from "../data/keyboard.ts";
+import { accentHex } from "./accents.ts";
 
 const h = React.createElement;
-const artCache = new Map();
-async function coverData(src, position = "centre") {
-  const key = `${position}:${src}`;
-  if (!artCache.has(key)) {
-    artCache.set(
-      key,
-      sharp(readFileSync(new URL(`../../public${src}`, import.meta.url)))
-        .resize(440, 630, { fit: "cover", position })
-        .png()
-        .toBuffer()
-        .then((buffer) => `data:image/png;base64,${buffer.toString("base64")}`),
-    );
-  }
-  return artCache.get(key);
-}
-
-const PANEL = { width: 410, height: 630, gap: 6, background: "#050608" };
-const gamesDir = new URL("../../src/content/games/", import.meta.url);
-function gameImages(slug) {
-  const source = readFileSync(new URL(`${slug}.md`, gamesDir), "utf8");
-  const cover = source.match(/^image:\s*"([^"]+)"/m)?.[1];
-  const body = source.slice(source.indexOf("\n---", 3) + 4);
-  const shots = [
-    ...body.matchAll(/src="(\/images\/[^"]+\.(?:webp|png|jpe?g))"/g),
-  ]
-    .map((match) => match[1])
-    .filter((src) => src !== cover);
-  return [cover, ...shots].filter(Boolean);
-}
-function newestGameCovers(count) {
-  return readdirSync(gamesDir)
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => {
-      const source = readFileSync(new URL(file, gamesDir), "utf8");
-      return {
-        createdAt: source.match(/^createdAt:\s*"([^"]+)"/m)?.[1] ?? "",
-        cover: source.match(/^image:\s*"([^"]+)"/m)?.[1],
-      };
-    })
-    .filter((game) => game.cover)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, count)
-    .map((game) => game.cover);
-}
-const mosaicCache = new Map();
-function mosaicData(srcs, columns) {
-  const key = `${columns}:${srcs.join("|")}`;
-  if (!mosaicCache.has(key)) {
-    const rows = Math.ceil(srcs.length / columns);
-    const { width, height, gap, background } = PANEL;
-    const tileWidth = Math.floor((width - gap * (columns - 1)) / columns);
-    const tileHeight = Math.floor((height - gap * (rows - 1)) / rows);
-    mosaicCache.set(
-      key,
-      Promise.all(
-        srcs.map((src) =>
-          sharp(readFileSync(new URL(`../../public${src}`, import.meta.url)))
-            .resize(tileWidth, tileHeight, { fit: "cover" })
-            .toBuffer(),
-        ),
-      )
-        .then((tiles) =>
-          sharp({
-            create: { width, height, channels: 3, background },
-          })
-            .composite(
-              tiles.map((input, index) => ({
-                input,
-                left: (index % columns) * (tileWidth + gap),
-                top: Math.floor(index / columns) * (tileHeight + gap),
-              })),
-            )
-            .png()
-            .toBuffer(),
-        )
-        .then((buffer) => `data:image/png;base64,${buffer.toString("base64")}`),
-    );
-  }
-  return mosaicCache.get(key);
-}
-
-// Volcanic Ink & Liquid Glass right panel compositions
-const PW = 410,
-  PH = 630;
-function causticPanelSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}">
-  <defs>
-    <radialGradient id="c1" cx="72%" cy="32%" r="60%">
-      <stop offset="0%" stop-color="#c9ff3b" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#9c88ff" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="c2" cx="28%" cy="76%" r="55%">
-      <stop offset="0%" stop-color="#9c88ff" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c9ff3b" stop-opacity="0.72"/>
-      <stop offset="50%" stop-color="#9c88ff" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
-    </linearGradient>
-  </defs>
-  <rect width="${PW}" height="${PH}" fill="#07080d"/>
-  <rect width="${PW}" height="${PH}" fill="url(#c1)"/>
-  <rect width="${PW}" height="${PH}" fill="url(#c2)"/>
-  <path d="M350 -20 C 120 120, 390 280, 150 450 C 40 530, 180 610, 310 660" fill="none" stroke="url(#ribbon)" stroke-width="58" stroke-opacity="0.22" stroke-linecap="round"/>
-  <path d="M365 -20 C 145 125, 405 280, 165 455 C 55 535, 195 610, 325 660" fill="none" stroke="#c9ff3b" stroke-width="2.2" stroke-opacity="0.72"/>
-</svg>`;
-}
-const panelCache = new Map();
-function cachedPanel(key, make) {
-  if (!panelCache.has(key))
-    panelCache.set(
-      key,
-      make().then((buffer) => `data:image/png;base64,${buffer.toString("base64")}`),
-    );
-  return panelCache.get(key);
-}
-const circleMask = (size) =>
-  Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}"/></svg>`,
-  );
-function silkPanel() {
-  return cachedPanel("silk", () =>
-    sharp(Buffer.from(causticPanelSvg())).png().toBuffer(),
-  );
-}
-const PORTRAIT = "/images/portrait.webp";
-function portraitPanel() {
-  return cachedPanel("portrait", async () => {
-    const size = 248;
-    const photo = await sharp(
-      readFileSync(new URL(`../../public${PORTRAIT}`, import.meta.url)),
-    )
-      .resize(size - 12, size - 12, { fit: "cover" })
-      .composite([{ input: circleMask(size - 12), blend: "dest-in" }])
-      .png()
-      .toBuffer();
-    const ring = Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-        <circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - 2}" fill="none" stroke="#c9ff3b" stroke-opacity="0.75" stroke-width="2.5"/>
-      </svg>`,
-    );
-    return sharp(Buffer.from(causticPanelSvg()))
-      .composite([
-        { input: photo, left: Math.round(PW / 2 - (size - 12) / 2), top: Math.round(PH / 2 - (size - 12) / 2) },
-        { input: ring, left: Math.round(PW / 2 - size / 2), top: Math.round(PH / 2 - size / 2) },
-      ])
-      .png()
-      .toBuffer();
-  });
-}
-function vitrinePanel(src) {
-  return cachedPanel(`vitrine:${src}`, async () => {
-    const shot = await sharp(readFileSync(new URL(`../../public${src}`, import.meta.url)))
-      .resize(336, 430, { fit: "inside" })
-      .png()
-      .toBuffer();
-    const { width, height } = await sharp(shot).metadata();
-    const framed = await sharp({
-      create: {
-        width: width + 14,
-        height: height + 14,
-        channels: 4,
-        background: { r: 24, g: 27, b: 36, alpha: 0.92 },
-      },
-    })
-      .composite([{ input: shot, left: 7, top: 7 }])
-      .png()
-      .toBuffer();
-    return sharp(Buffer.from(causticPanelSvg()))
-      .composite([
-        {
-          input: framed,
-          left: Math.round(PW / 2 - (width + 14) / 2),
-          top: Math.round(PH / 2 - (height + 14) / 2),
-        },
-      ])
-      .png()
-      .toBuffer();
-  });
-}
-const projectsDir = new URL("../../src/content/projects/", import.meta.url);
-function projectCover(slug) {
-  try {
-    const source = readFileSync(new URL(`${slug}.md`, projectsDir), "utf8");
-    const image = source.match(/^image:\s*"([^"]+)"/m)?.[1];
-    if (image && !image.endsWith(".svg")) return image;
-    const mapped = projectImages[slug];
-    if (mapped)
-      return mapped
-        .replace("/images/", "/images/optimized/")
-        .replace(/\.(png|jpe?g)$/, ".webp");
-  } catch {}
-  return undefined;
-}
-
 const W = 1200,
   H = 630;
-const backgroundSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <defs>
-    <radialGradient id="g1" cx="68%" cy="18%" r="54%">
-      <stop offset="0%" stop-color="#c9ff3b" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#9c88ff" stop-opacity="0.11"/>
-      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2" cx="12%" cy="92%" r="48%">
-      <stop offset="0%" stop-color="#9c88ff" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="${W}" height="${H}" fill="#050608"/>
-  <rect width="${W}" height="${H}" fill="url(#g1)"/>
-  <rect width="${W}" height="${H}" fill="url(#g2)"/>
-</svg>`;
+// The marigold set, copied from src/styles/keys.css.
+const DESK = "#ffc21a",
+  INK = "#17181c",
+  CASE = "#24262d",
+  RED = "#d9341a",
+  SLATE = "#59637a",
+  WHITE = "#fbfbf8";
+/** @type {Record<string, string>} */
+const KEY_COLORS = { accent: RED, mod: SLATE, year: "#fbd976" };
 
-const frameSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <rect x="20" y="20" width="${W - 40}" height="${H - 40}" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
-  <line x1="790" y1="20" x2="790" y2="${H - 20}" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
-</svg>`;
+/** Darkens a color, like color-mix(in srgb, hex amount, black). */
+const shade = (/** @type {string} */ hex, /** @type {number} */ amount) =>
+  "#" +
+  [1, 3, 5]
+    .map((i) =>
+      Math.round(parseInt(hex.slice(i, i + 2), 16) * amount)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("");
 
-const markSvg = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96">
-  <rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="#11131a" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
-  <path d="M9.5 23.5V9.2c0-.7.8-1 1.3-.5l11.4 12.6c.5.5 1.3.2 1.3-.5V8.5" fill="none" stroke="#f5f2eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M9.5 23.5C13.5 19.2 18.5 12.8 22.5 8.5" fill="none" stroke="#c9ff3b" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="22.5" cy="8.5" r="2.2" fill="#c9ff3b"/>
-</svg>`;
-
-const ornaments = {};
-function ornament(name, svg) {
-  ornaments[name] ??= sharp(Buffer.from(svg()))
-    .png()
-    .toBuffer()
-    .then((buffer) => `data:image/png;base64,${buffer.toString("base64")}`);
-  return ornaments[name];
+// ── What each page's card is drawn from ──
+const contentDir = (/** @type {string} */ name) =>
+  new URL(`../../src/content/${name}/`, import.meta.url);
+/** @param {string} collection @param {string} file */
+function frontmatter(collection, file) {
+  const source = readFileSync(new URL(file, contentDir(collection)), "utf8");
+  const field = (/** @type {string} */ name) =>
+    source.match(new RegExp(`^${name}:\\s*"([^"]+)"`, "m"))?.[1];
+  return {
+    image: field("image"),
+    accent: field("accent"),
+    createdAt: field("createdAt") ?? "",
+  };
+}
+/** @param {string} collection @param {string} slug */
+function build(collection, slug) {
+  try {
+    const { image, accent, createdAt } = frontmatter(collection, `${slug}.md`);
+    const mapped = /** @type {Record<string, string>} */ (projectImages)[slug]
+      ?.replace("/images/", "/images/optimized/")
+      .replace(/\.(png|jpe?g)$/, ".webp");
+    const src = image && !image.endsWith(".svg") ? image : mapped;
+    return { src, color: accentHex(accent), createdAt };
+  } catch {
+    return undefined;
+  }
+}
+function newestBuilds(/** @type {string} */ collection) {
+  return readdirSync(contentDir(collection))
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => build(collection, file.slice(0, -3)))
+    .filter((item) => item?.src)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 9);
 }
 
-function sectionFor(path) {
-  if (path === "/") return "Nearby Atelier · Tulsa, Oklahoma";
-  const read = ["/articles", "/start-here", "/topics", "/archive", "/discover", "/search", "/reading-list", "/glossary"];
-  const workshop = ["/projects", "/games", "/layoff", "/lab", "/postmortems", "/technologies"];
-  const about = ["/about", "/resume", "/now", "/uses", "/subscribe", "/feeds"];
-  const label = path.startsWith("/articles/")
-    ? "Essays"
-    : path.startsWith("/projects/")
-      ? "Projects"
-      : path.startsWith("/games/")
-        ? "Games"
-        : path.startsWith("/layoff/")
-          ? "Layoff Log"
-          : undefined;
-  const on = (list) => list.some((root) => path === root || path.startsWith(`${root}/`));
-  if (on(read)) return `01 · Read${label ? ` · ${label}` : ""}`;
-  if (on(workshop)) return `02 · Workshop${label ? ` · ${label}` : ""}`;
-  if (on(about)) return "03 · About";
-  return "Nearby Atelier";
-}
-
-const IVORY = "#f5f2eb",
-  CHARTREUSE = "#c9ff3b",
-  MUTED = "#a6a39c";
-
-const cardPath = (pathname) =>
+const cardPath = (/** @type {string} */ pathname) =>
   "/" + (pathname || "").replace(/^\/+/, "").replace(/index\.html$/, "");
 
-export function cardArt(pathname) {
+/** The parts of a card that aren't its words. The build caches cards by this. */
+export function cardArt(/** @type {string} */ pathname) {
   const path = cardPath(pathname);
-  const articleId = path.match(/^\/articles\/([^/]+)\/?$/)?.[1];
-  const articleArt = articleId
-    ? artwork[decodeURIComponent(articleId)]
-    : undefined;
-  const gameId = path.match(/^\/games\/([^/]+)\/?$/)?.[1];
-  const shots = gameId ? gameImages(decodeURIComponent(gameId)) : [];
-  const projectId = path.match(/^\/projects\/([^/]+)\/?$/)?.[1];
-  const projectShot = projectId
-    ? projectCover(decodeURIComponent(projectId))
-    : undefined;
-  if (path === "/games/")
-    return { kind: "mosaic", columns: 2, srcs: newestGameCovers(8) };
-  if (shots.length > 1)
-    return { kind: "mosaic", columns: 1, srcs: shots.slice(0, 2) };
-  if (shots[0] || articleArt)
+  if (path === "/") return { kind: "board", srcs: [], colors: [] };
+  const list = path.match(/^\/(games|projects)\/$/)?.[1];
+  if (list) {
+    const items = newestBuilds(list);
     return {
-      kind: "cover",
-      srcs: [shots[0] ?? articleArt.src],
-      position: articleArt?.socialPosition,
+      kind: "wall",
+      srcs: items.map((item) => item.src),
+      colors: items.map((item) => item.color),
     };
-  if (projectShot) return { kind: "vitrine", srcs: [projectShot] };
-  if (path === "/" || path.startsWith("/about") || path.startsWith("/resume"))
-    return { kind: "portrait", srcs: [PORTRAIT] };
-  return { kind: "silk", srcs: [] };
+  }
+  const [, collection, slug] =
+    path.match(/^\/(games|projects|articles)\/([^/]+)\/?$/) ?? [];
+  if (collection === "articles") {
+    const art = /** @type {Record<string, any>} */ (artwork)[
+      decodeURIComponent(slug)
+    ];
+    if (art)
+      return {
+        kind: "picture",
+        srcs: [art.src],
+        colors: [RED],
+        position: art.socialPosition,
+      };
+  } else if (collection) {
+    const item = build(collection, decodeURIComponent(slug));
+    if (item?.src)
+      return {
+        kind: "picture",
+        srcs: [item.src],
+        colors: [item.color],
+        position: collection === "projects" ? "top" : undefined,
+      };
+  }
+  if (path.startsWith("/about") || path.startsWith("/resume"))
+    return {
+      kind: "picture",
+      srcs: ["/images/portrait.webp"],
+      colors: [RED],
+      position: "top",
+    };
+  return { kind: "letter", srcs: [], colors: [] };
 }
 
-function artData({ kind, columns, srcs, position }) {
-  if (kind === "mosaic") return mosaicData(srcs, columns);
-  if (kind === "cover") return coverData(srcs[0], position);
-  if (kind === "vitrine") return vitrinePanel(srcs[0]);
-  if (kind === "portrait") return portraitPanel();
-  return silkPanel();
+/** @type {Map<string, Promise<string>>} */
+const pictures = new Map();
+function picture(
+  /** @type {string} */ src,
+  /** @type {number} */ width,
+  /** @type {number} */ height,
+  position = "centre",
+) {
+  const key = [src, width, height, position].join();
+  let data = pictures.get(key);
+  if (!data) {
+    data = sharp(readFileSync(new URL(`../../public${src}`, import.meta.url)))
+      .resize(width, height, { fit: "cover", position })
+      .flatten({ background: WHITE })
+      .jpeg({ quality: 92 })
+      .toBuffer()
+      .then((buffer) => `data:image/jpeg;base64,${buffer.toString("base64")}`);
+    pictures.set(key, data);
+  }
+  return data;
+}
+
+// ── Drawing ──
+const box = (
+  /** @type {number} */ left,
+  /** @type {number} */ top,
+  /** @type {number} */ width,
+  /** @type {number} */ height,
+  style = {},
+) => ({ position: "absolute", left, top, width, height, display: "flex", ...style });
+
+/**
+ * One keycap: a darker skirt with the face sitting on it, a little high.
+ * @param {{ x: number, y: number, w: number, h: number, color?: string,
+ *   label?: string, front?: string, image?: string, size?: number }} key
+ */
+function cap({ x, y, w, h: height, color = WHITE, label, front, image, size }) {
+  const u = Math.min(w, height);
+  const side = Math.round(u * (image ? 0.055 : 0.085));
+  const face = { w: w - side * 2, h: Math.round(height * (image ? 0.85 : 0.74)) };
+  const dark = color === SLATE || color === RED;
+  return h(
+    "div",
+    {
+      key: `${x},${y}`,
+      style: box(x, y, w, height, {
+        borderRadius: u * 0.13,
+        background: `linear-gradient(${shade(color, 0.74)} 60%, ${shade(color, 0.58)})`,
+      }),
+    },
+    h(
+      "div",
+      {
+        key: "face",
+        style: box(side, Math.round(height * 0.025), face.w, face.h, {
+          overflow: "hidden",
+          boxSizing: "border-box",
+          borderRadius: u * 0.11,
+          padding: image ? 0 : `${u * 0.03}px ${u * 0.11}px`,
+          background: `linear-gradient(90deg, ${shade(color, 0.93)}, ${color} 22%, ${color} 78%, ${shade(color, 0.93)})`,
+          color: dark ? "#fff" : INK,
+          fontWeight: 700,
+          fontSize: size ?? u * 0.31,
+          lineHeight: 1.15,
+        }),
+      },
+      image
+        ? h("img", {
+            src: image,
+            width: face.w,
+            height: face.h,
+            style: { position: "absolute", left: 0, top: 0 },
+          })
+        : label,
+    ),
+    front &&
+      h(
+        "div",
+        {
+          key: "front",
+          style: box(0, Math.round(height * 0.775), w, height * 0.2, {
+            justifyContent: "center",
+            color: dark ? "#fff" : INK,
+            fontWeight: 700,
+            fontSize: u * 0.17,
+            lineHeight: 1,
+          }),
+        },
+        front,
+      ),
+  );
+}
+
+/** Every key on the homepage keyboard, `u` pixels to a normal key. */
+function keys(/** @type {number} */ u, /** @type {string | undefined} */ lit) {
+  return rows.flatMap((row, r) => {
+    let x = 0;
+    return row.map((key) => {
+      x += ((key.gap ?? 0) * u) / 4;
+      const w = ((key.width ?? 4) * u) / 4;
+      const left = x;
+      x += w;
+      const wordy = key.label.length > 1 && key.kind !== "year";
+      return {
+        code: key.code,
+        x: left,
+        y: r * u,
+        w,
+        node: (/** @type {number} */ dx, /** @type {number} */ dy) =>
+          cap({
+            x: left + dx + u * 0.03,
+            y: r * u + dy + u * 0.03,
+            w: w - u * 0.06,
+            h: u * 0.94,
+            color: key.code === lit ? RED : (KEY_COLORS[key.kind ?? ""] ?? WHITE),
+            label: key.label,
+            front: key.front,
+            size: wordy ? u * 0.2 : undefined,
+          }),
+      };
+    });
+  });
+}
+
+const plate = (
+  /** @type {number} */ left,
+  /** @type {number} */ top,
+  /** @type {number} */ width,
+  /** @type {number} */ height,
+  /** @type {React.ReactNode} */ children,
+) =>
+  h(
+    "div",
+    {
+      key: "plate",
+      style: box(left, top, width, height, {
+        overflow: "hidden",
+        borderRadius: 34,
+        background: CASE,
+      }),
+    },
+    children,
+  );
+
+/** @param {ReturnType<typeof cardArt>} art @param {string} title */
+async function drawArt({ kind, srcs, colors, position }, title) {
+  if (kind === "board") {
+    const u = 72,
+      edge = 26;
+    return plate(
+      (W - u * 15) / 2 - edge,
+      258,
+      u * 15 + edge * 2,
+      u * 6 + edge * 2,
+      keys(u, undefined).map((key) => key.node(edge, edge)),
+    );
+  }
+  if (kind === "wall")
+    return Promise.all(
+      srcs.map(async (src, i) =>
+        cap({
+          x: 584 + (i % 3) * 196,
+          y: 56 + Math.floor(i / 3) * 176,
+          w: 186,
+          h: 166,
+          color: colors[i],
+          image: await picture(src, 168, 141),
+        }),
+      ),
+    );
+  if (kind === "picture")
+    return cap({
+      x: 584,
+      y: 76,
+      w: 568,
+      h: 478,
+      color: colors[0],
+      image: await picture(srcs[0], 516, 406, position),
+    });
+  const letter = title.toUpperCase().match(/[A-Z0-9]/)?.[0] ?? "N";
+  const code = /\d/.test(letter) ? `Digit${letter}` : `Key${letter}`;
+  const u = 270;
+  const all = keys(u, code);
+  const lit = all.find((key) => key.code === code) ?? all[0];
+  const panel = { x: 620, y: -40, w: 640, h: 710 };
+  const dx = 285 - (lit.x + lit.w / 2),
+    dy = panel.h / 2 - (lit.y + u / 2);
+  return plate(
+    panel.x,
+    panel.y,
+    panel.w,
+    panel.h,
+    all
+      .filter(
+        (key) =>
+          key.x + key.w + dx > 0 &&
+          key.x + dx < panel.w &&
+          key.y + u + dy > 0 &&
+          key.y + dy < panel.h,
+      )
+      .map((key) => key.node(dx, dy)),
+  );
+}
+
+const mark = `data:image/svg+xml;base64,${Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="104" height="104"><rect x="1" y="1" width="30" height="30" rx="7" fill="${shade(RED, 0.62)}"/><rect x="4" y="2.5" width="24" height="22" rx="5" fill="${RED}"/><path d="M11.5 19V9.5M11.5 13.4c0-2.2 1.8-3.9 4.2-3.9 2.7 0 4.3 1.7 4.3 4.3V19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+).toString("base64")}`;
+const brand = h(
+  "div",
+  {
+    key: "brand",
+    style: {
+      display: "flex",
+      alignItems: "center",
+      fontSize: 34,
+      fontWeight: 800,
+      letterSpacing: "-0.7px",
+    },
+  },
+  h("img", { key: "mark", src: mark, width: 52, height: 52, style: { marginRight: 15 } }),
+  "nearbycoder",
+);
+
+/** The word on the little key at the bottom of a card. */
+function sectionFor(/** @type {string} */ path) {
+  const [, root] = path.split("/");
+  /** @type {Record<string, string>} */
+  const names = {
+    articles: "Stories",
+    projects: "Projects",
+    games: "Games",
+    layoff: "Layoff Log",
+    lab: "Lab",
+    technologies: "Technologies",
+    topics: "Topics",
+    postmortems: "Postmortems",
+  };
+  return names[root];
+}
+
+/** Keeps the sentences that fit, or cuts the first one at a word. */
+function shorten(/** @type {string} */ text, /** @type {number} */ max) {
+  if (text.length <= max) return text;
+  const whole = text.slice(0, max + 1).match(/^.*[.!?](?= )/)?.[0];
+  if (whole && whole.length > 30) return whole;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
 }
 
 /** @type {import("astro-opengraph-images").RenderFunction} */
 export async function renderNearbycoderOg({ title, description, pathname }) {
   const path = cardPath(pathname);
-  const home = path === "/";
-  const art = await artData(cardArt(pathname));
-  const [background, frame, mark] = await Promise.all([
-    ornament("background", backgroundSvg),
-    ornament("frame", frameSvg),
-    ornament("mark", markSvg),
-  ]);
-  const displayTitle = home
-    ? "Always curious."
-    : title.replace(/ · Josh Hamilton$/, "");
-  const size =
-    displayTitle.length > 95
-      ? 42
-      : displayTitle.length > 68
-        ? 48
-        : displayTitle.length > 42
-          ? 56
-          : displayTitle.length > 24
-            ? 64
-            : 78;
-  const deck = home
-    ? "Engineering, AI, and the human side of making software."
-    : description?.length > 112
-      ? description.slice(0, 110).trimEnd() + "…"
-      : description;
-
-  return h(
-    "div",
-    {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        position: "relative",
-        background: "#050608",
-        color: IVORY,
-        fontFamily: "Jost",
-      },
-    },
-    [
-      h("img", {
-        key: "background",
-        src: background,
-        width: W,
-        height: H,
-        style: { position: "absolute", left: 0, top: 0 },
-      }),
-      h("img", {
-        key: "art",
-        src: art,
-        width: 410,
-        height: 630,
-        style: { position: "absolute", left: 790, top: 0, objectFit: "cover" },
-      }),
-      h("img", {
-        key: "frame",
-        src: frame,
-        width: W,
-        height: H,
-        style: { position: "absolute", left: 0, top: 0 },
-      }),
+  const name = title.replace(/ · Josh Hamilton$/, "");
+  const art = await drawArt(cardArt(pathname), name);
+  const root = {
+    width: W,
+    height: H,
+    display: "flex",
+    position: "relative",
+    overflow: "hidden",
+    background: DESK,
+    color: INK,
+    fontFamily: "National Park",
+  };
+  if (path === "/")
+    return h("div", { style: root }, [
       h(
         "div",
-        {
-          key: "copy",
-          style: {
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: 790,
-            height: H,
-            padding: "54px 62px 52px",
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
+        { key: "words", style: box(60, 46, 1080, 190, { flexDirection: "column" }) },
+        brand,
+        h(
+          "div",
+          {
+            key: "title",
+            style: {
+              marginTop: 18,
+              fontSize: 96,
+              fontWeight: 800,
+              letterSpacing: "-3px",
+              lineHeight: 1,
+            },
           },
-        },
-        [
-          h(
-            "div",
-            {
-              key: "brand",
-              style: { display: "flex", alignItems: "center" },
+          "Go on. Press something.",
+        ),
+      ),
+      art,
+    ]);
+
+  const longest = Math.max(...name.split(/[\s-]+/).map((word) => word.length));
+  const size = Math.min(
+    name.length > 52 ? 54 : name.length > 26 ? 64 : 84,
+    Math.floor(490 / (longest * 0.6)),
+  );
+  const section = sectionFor(path);
+  return h("div", { style: root }, [
+    h(
+      "div",
+      {
+        key: "words",
+        style: box(56, 50, 496, H - 104, {
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }),
+      },
+      brand,
+      h(
+        "div",
+        { key: "copy", style: { display: "flex", flexDirection: "column" } },
+        h(
+          "div",
+          {
+            key: "title",
+            style: {
+              display: "flex",
+              fontSize: size,
+              fontWeight: 800,
+              letterSpacing: `${-size / 45}px`,
+              lineHeight: 1.03,
             },
-            [
-              h("img", {
-                key: "mark",
-                src: mark,
-                width: 40,
-                height: 40,
-                style: { marginRight: 14 },
-              }),
-              h(
-                "span",
-                {
-                  key: "word",
-                  style: { fontFamily: "Newsreader", fontSize: 30, fontWeight: 500 },
-                },
-                "Nearby",
-              ),
-              h(
-                "span",
-                {
-                  key: "coder",
-                  style: {
-                    fontFamily: "Newsreader",
-                    fontStyle: "italic",
-                    fontSize: 30,
-                    color: CHARTREUSE,
-                  },
-                },
-                "coder",
-              ),
-            ],
-          ),
-          h(
-            "div",
-            {
-              key: "pill",
-              style: {
-                display: "flex",
-                alignSelf: "flex-start",
-                flexShrink: 0,
-                marginTop: 28,
-                padding: "7px 16px",
-                borderRadius: 999,
-                border: "1px solid rgba(201, 255, 59, 0.4)",
-                background: "rgba(201, 255, 59, 0.1)",
-                color: CHARTREUSE,
-                fontSize: 14,
-                fontWeight: 500,
-                letterSpacing: "2.5px",
-                textTransform: "uppercase",
-              },
-            },
-            sectionFor(path),
-          ),
-          h(
-            "div",
-            {
-              key: "title",
-              style: {
-                display: "flex",
-                flexDirection: "column",
-                marginTop: 24,
-                fontFamily: "Newsreader",
-                fontWeight: 400,
-                fontSize: home ? 86 : size,
-                flexShrink: 0,
-                lineHeight: 1.02,
-                letterSpacing: "-2px",
-                color: IVORY,
-              },
-            },
-            home
-              ? [
-                  h("span", { key: "a" }, displayTitle),
-                  h(
-                    "span",
-                    {
-                      key: "b",
-                      style: {
-                        fontStyle: "italic",
-                        color: CHARTREUSE,
-                      },
-                    },
-                    "Still building.",
-                  ),
-                ]
-              : displayTitle,
-          ),
+          },
+          name,
+        ),
+        description &&
+          name.length <= 52 &&
           h(
             "div",
             {
               key: "description",
               style: {
                 display: "flex",
-                marginTop: 20,
-                flexShrink: 0,
-                fontFamily: "Jost",
-                fontWeight: 400,
-                fontSize: 22,
-                lineHeight: 1.45,
-                color: MUTED,
+                marginTop: 18,
+                fontFamily: "Atkinson",
+                fontSize: 27,
+                lineHeight: 1.36,
+                color: "#3a3115",
               },
             },
-            deck,
+            shorten(description, 140),
           ),
+      ),
+      h(
+        "div",
+        {
+          key: "footer",
+          style: {
+            display: "flex",
+            alignItems: "center",
+            fontFamily: "Atkinson",
+            fontSize: 25,
+            fontWeight: 600,
+          },
+        },
+        section &&
           h(
             "div",
             {
-              key: "footer",
+              key: "section",
               style: {
                 display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginTop: "auto",
-                paddingTop: 18,
-                borderTop: "1px solid rgba(255, 255, 255, 0.14)",
-                fontSize: 15,
-                fontWeight: 500,
-                letterSpacing: "2.2px",
-                textTransform: "uppercase",
-                color: MUTED,
+                marginRight: 18,
+                padding: "7px 18px 9px",
+                borderRadius: 11,
+                background: SLATE,
+                boxShadow: `0 6px 0 ${shade(SLATE, 0.55)}`,
+                color: "#fff",
+                fontFamily: "National Park",
+                fontWeight: 700,
               },
             },
-            [
-              h("span", { key: "author", style: { color: IVORY } }, "Josh Hamilton"),
-              h("span", { key: "url", style: { color: CHARTREUSE } }, "nearbycoder.com"),
-            ],
+            section,
           ),
-        ],
+        "nearbycoder.com",
       ),
-    ],
-  );
+    ),
+    art,
+  ]);
 }

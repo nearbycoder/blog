@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-const art = `data:image/webp;base64,${readFileSync("public/images/editorial-curiosity.webp").toString("base64")}`;
+import { accentHex } from "./accents";
+
 const escape = (text: string) =>
   text.replace(
     /[&<>"']/g,
@@ -20,36 +20,34 @@ function wrap(text: string, max: number) {
   if (line) lines.push(line);
   return lines;
 }
+/** Standalone SVG cards. The PNGs pages link to come from opengraph-renderer.js. */
 export function renderOgSvg({
   title,
   description,
-  eyebrow = "Nearby Atelier",
-  footer,
+  eyebrow = "nearbycoder",
+  footer = "Josh Hamilton",
+  accent = "red",
 }: {
   title: string;
   description: string;
   eyebrow?: string;
   footer?: string;
-  tags?: string[];
   accent?: string;
-  artSeed?: string;
 }) {
-  const displayTitle =
-    title.length > 130 ? "Always curious. Still building." : title;
-  const size = displayTitle.length > 85 ? 46 : 58;
-  const lines = wrap(displayTitle, size === 46 ? 30 : 24);
-  const descriptionY = 214 + lines.length * (size + 6) + 22;
-  // Volcanic Ink & Liquid Glass standalone SVG fallback; canonical PNGs come from opengraph-renderer.js.
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><radialGradient id="c" cx="65%" cy="18%" r="55%"><stop offset="0%" stop-color="#c9ff3b" stop-opacity=".18"/><stop offset="55%" stop-color="#9c88ff" stop-opacity=".12"/><stop offset="100%" stop-color="#050608" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="#050608"/><rect width="1200" height="630" fill="url(#c)"/><image href="${art}" x="790" y="0" width="410" height="630" preserveAspectRatio="xMidYMid slice"/><rect x="20" y="20" width="1160" height="590" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/><line x1="790" y1="20" x2="790" y2="610" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/><g font-family="Georgia,'Times New Roman',serif"><text x="62" y="88" fill="#f5f2eb" font-size="30">Nearby<tspan fill="#c9ff3b" font-style="italic">coder</tspan></text><text x="738" y="86" text-anchor="end" fill="#c9ff3b" font-size="14" font-family="system-ui,sans-serif" letter-spacing="2.5">NEARBYCODER.COM</text><text x="62" y="150" fill="#c9ff3b" font-size="14" font-family="system-ui,sans-serif" letter-spacing="3">${escape(eyebrow.toUpperCase())}</text>${lines.map((line, index) => `<text x="62" y="${214 + index * (size + 6)}" fill="#f5f2eb" font-size="${size}">${escape(line)}</text>`).join("")}${wrap(
+  const size = title.length > 60 ? 54 : 66;
+  const lines = wrap(title, Math.floor(1010 / (size * 0.54))).slice(0, 4);
+  const top = 196;
+  const below = top + lines.length * (size + 6) + 8;
+  const display = "'National Park',ui-rounded,system-ui,sans-serif";
+  const body = "'Atkinson Hyperlegible Next',system-ui,sans-serif";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#ffc21a"/><rect x="44" y="36" width="1112" height="552" rx="58" fill="${accentHex(accent)}"/><rect x="44" y="36" width="1112" height="552" rx="58" fill="#000" fill-opacity=".34"/><rect x="72" y="46" width="1056" height="468" rx="46" fill="#fbfbf8"/><g fill="#17181c" font-family="${display}"><text x="112" y="116" font-size="30" font-weight="700" fill="#626773">${escape(eyebrow)}</text>${lines.map((line, index) => `<text x="112" y="${top + index * (size + 6)}" font-size="${size}" font-weight="800">${escape(line)}</text>`).join("")}<text x="112" y="562" font-size="28" font-weight="700" fill="#fff">${escape(footer)}</text><text x="1088" y="562" text-anchor="end" font-size="28" font-weight="700" fill="#fff">nearbycoder.com</text></g><g fill="#4a4e58" font-family="${body}" font-size="27">${wrap(
     description,
-    56,
+    76,
   )
-    .slice(0, 2)
+    .slice(0, Math.max(0, Math.floor((506 - below) / 36)))
     .map(
       (line, index) =>
-        `<text x="62" y="${descriptionY + index * 30}" fill="#a6a39c" font-size="21" font-family="system-ui,sans-serif">${escape(line)}</text>`,
+        `<text x="112" y="${below + index * 36}">${escape(line)}</text>`,
     )
-    .join(
-      "",
-    )}<line x1="62" y1="548" x2="738" y2="548" stroke="#ffffff" stroke-opacity=".14"/><text x="62" y="586" fill="#f5f2eb" font-size="14" font-family="system-ui,sans-serif" letter-spacing="2">${escape((footer || "Josh Hamilton").toUpperCase())}</text></g></svg>`;
+    .join("")}</g></svg>`;
 }

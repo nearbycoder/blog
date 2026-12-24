@@ -28,11 +28,9 @@ export async function GET({ params }: { params: { slug?: string } }) {
   const svg = renderOgSvg({
     title: entry.data.title,
     description: entry.data.description,
-    eyebrow: "Article",
-    tags: entry.data.tags ?? [],
+    eyebrow: "Story",
     accent: resolveArticleAccent(entry),
-    footer: footerParts.join(" | "),
-    artSeed: entry.id,
+    footer: footerParts.join(" · "),
   });
 
   return new Response(svg, {
