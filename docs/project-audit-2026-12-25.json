@@ -1,0 +1,121 @@
+{
+  "reviewedOn": "2026-12-25",
+  "account": "https://github.com/nearbycoder",
+  "scope": "Four new repositories since the December 24 review, and the eight VR game pages whose games have a new release. Counts of public repositories were read from GitHub. Dates use GitHub UTC timestamps. Headset claims rest on emulated headsets only.",
+  "totalPublicRepositoriesReviewed": 269,
+  "directRepositoryLinks": 216,
+  "publishedPages": {
+    "projects": 118,
+    "games": 99
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/surgeon-vr",
+      "createdAt": "2026-12-24T17:43:27Z",
+      "reviewedCommit": "b5c9ca2d0a9afa1a7664bb6d496bc1e5f23ad0c6",
+      "release": null,
+      "page": "/games/surgeon-vr/",
+      "action": "added",
+      "notes": "The game is called Vital Error. Its trailer is for adults and the caption says so."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/shrunk-vr",
+      "createdAt": "2026-12-24T20:13:57Z",
+      "reviewedCommit": "3cf798515d026ecc6768c88124c6697f607bedf3",
+      "release": null,
+      "page": "/games/shrunk-vr/",
+      "action": "added",
+      "notes": "No trailer in the repository. The pictures come from the released build, one of them from an emulated headset."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/bloodmart",
+      "createdAt": "2026-12-24T17:47:05Z",
+      "reviewedCommit": "138e443b0a6a24ee480fc10dc3eec9aedee8ac3b",
+      "release": null,
+      "page": "/games/bloodmart/",
+      "action": "added",
+      "notes": "Walking by arm swing is for bare hands only. Controllers use the stick."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/it-department-from-hell",
+      "createdAt": "2026-12-24T17:43:27Z",
+      "reviewedCommit": "fa2c85eb5f20a08921f045b090e58e72f581ccca",
+      "release": null,
+      "page": "/games/it-department-from-hell/",
+      "action": "added",
+      "notes": "The parts check and the network check are read from the source, not from the README."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/interior-designer-vr",
+      "createdAt": "2026-12-24T01:00:34Z",
+      "reviewedCommit": "2ef2d7ba2218fc894884ae345be96041c9e8c072",
+      "release": null,
+      "page": "/games/interior-designer-vr/",
+      "action": "updated",
+      "notes": "Client visits at the door run only in a headset. The page now says so."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/forklift-uncertified",
+      "createdAt": "2026-12-24T03:59:47Z",
+      "reviewedCommit": "2ab8777611ef8b2992b70ffec501d00bf0a8c6db",
+      "release": null,
+      "page": "/games/forklift-uncertified/",
+      "action": "updated",
+      "notes": "The red cord for a replacement exists only in a headset."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/hold-my-beer",
+      "createdAt": "2026-12-24T04:40:08Z",
+      "reviewedCommit": "5fa791788f3e9ce95a56516764099b013b9ef0e7",
+      "release": null,
+      "page": "/games/hold-my-beer/",
+      "action": "updated",
+      "notes": "Mode and disaster counts, controls and pictures match the new release."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/veinshot",
+      "createdAt": "2026-12-24T02:04:28Z",
+      "reviewedCommit": "4d2c8d41ad15f382c07c18d5045d60d0b0838e3a",
+      "release": "v1.0.0",
+      "page": "/games/veinshot/",
+      "action": "updated",
+      "notes": "The desktop downloads on the v1.0.0 release are older than the browser build."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/mechanic-vr",
+      "createdAt": "2026-12-24T02:14:08Z",
+      "reviewedCommit": "a1d6df607703d38b689c509cfce456ac18d84b2d",
+      "release": null,
+      "page": "/games/mechanic-vr/",
+      "action": "updated",
+      "notes": "Suspects appear from the second job on. The first job is taught."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/stylist-vr",
+      "createdAt": "2026-12-24T02:38:10Z",
+      "reviewedCommit": "065a1470a9baf1a684298544a0b81cad9f1ebc49",
+      "release": null,
+      "page": "/games/stylist-vr/",
+      "action": "updated",
+      "notes": "The mirror scene runs only in a headset. A screen shows a before and after."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/rewind-vr",
+      "createdAt": "2026-12-24T04:13:22Z",
+      "reviewedCommit": "05887cd58b4856ed354a369d410a7d9d1733cbd0",
+      "release": null,
+      "page": "/games/rewind-vr/",
+      "action": "updated",
+      "notes": "Text and pictures match the new release."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-hunt",
+      "createdAt": "2026-12-24T01:34:36Z",
+      "reviewedCommit": "09f0593438aa49a3907fb988b0dcaded77f4fc2b",
+      "release": null,
+      "page": "/games/blood-hunt/",
+      "action": "updated",
+      "notes": "Gained a trailer, new pictures and the headset gun handling."
+    }
+  ]
+}

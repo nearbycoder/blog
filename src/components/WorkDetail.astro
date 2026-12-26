@@ -3,6 +3,7 @@ import { technologySlug } from "../lib/technologies";
 import { labs } from "../data/labs";
 import ProjectStory from "./ProjectStory.astro";
 import BlogLayout from "../layouts/BlogLayout.astro";
+import AudioPreview from "./AudioPreview.astro";
 import Icon from "./Icon.astro";
 import { render, type CollectionEntry } from "astro:content";
 import {
@@ -210,6 +211,17 @@ const workJsonLd = {
             </div>
           )
         }<div class="article-content"><Content /></div>
+        {
+          entry.data.listen && (
+            <section
+              class="project-demos"
+              aria-labelledby="project-sound-heading"
+            >
+              <h2 id="project-sound-heading">Have a listen</h2>
+              <AudioPreview title={entry.data.title} {...entry.data.listen} />
+            </section>
+          )
+        }
         {
           entry.data.demoVideos.length > 0 && (
             <section
