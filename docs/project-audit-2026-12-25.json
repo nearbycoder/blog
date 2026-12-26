@@ -6,7 +6,7 @@
   "directRepositoryLinks": 216,
   "publishedPages": {
     "projects": 118,
-    "games": 99
+    "games": 100
   },
   "entries": [
     {
@@ -116,6 +116,24 @@
       "page": "/games/blood-hunt/",
       "action": "updated",
       "notes": "Gained a trailer, new pictures and the headset gun handling."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-xr",
+      "createdAt": "2026-12-23T15:34:14Z",
+      "reviewedCommit": "ed8f82c1fddd89b85b8c6971a12653c825605f21",
+      "release": null,
+      "page": "/projects/blood-xr/",
+      "action": "updated",
+      "notes": "New pictures from the release and the current list of games built on the engine."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-xr",
+      "createdAt": "2026-12-23T15:34:14Z",
+      "reviewedCommit": "ed8f82c1fddd89b85b8c6971a12653c825605f21",
+      "release": null,
+      "page": "/games/blood-xr-games/",
+      "action": "added",
+      "notes": "One page for the thirteen games on bloodxr.com, with a section for each. Checked against the source. Headset play was tested in emulated headsets."
     }
   ]
 }
