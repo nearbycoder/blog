@@ -1,0 +1,51 @@
+---
+// A short recording from a game, with its words written out. The file loads
+// only when someone presses play. Markdown pages with several games write the
+// same markup by hand, so the styles are global.
+interface Props {
+  title: string;
+  src: string;
+  caption: string;
+  transcript: string;
+}
+const { title, src, caption, transcript } = Astro.props;
+---
+
+<figure class="audio-preview">
+  <audio
+    src={src}
+    controls
+    preload="none"
+    aria-label={`Sound from ${title}`}
+    aria-describedby="audio-preview-caption"
+  >
+    <a href={src}>Listen to {title}</a>
+  </audio>
+  <figcaption id="audio-preview-caption">
+    {caption}
+    <span class="audio-transcript"
+      ><strong>The words:</strong> “{transcript}”</span
+    >
+  </figcaption>
+</figure>
+
+<style is:global>
+  .audio-preview {
+    margin: 24px 0 0;
+  }
+  .audio-preview audio {
+    display: block;
+    width: 100%;
+    color-scheme: light dark;
+  }
+  .audio-preview figcaption {
+    margin-top: 12px;
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .audio-transcript {
+    display: block;
+    margin-top: 6px;
+  }
+</style>

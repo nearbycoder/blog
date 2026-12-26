@@ -86,6 +86,14 @@ const work = z.object({
       }),
     )
     .default([]),
+  // A short recording from the game, played only on request.
+  listen: z
+    .object({
+      src: z.string().regex(/^\/audio\/(?:[\w-]+\/)*[\w.-]+\.mp3$/),
+      caption: z.string(),
+      transcript: z.string(),
+    })
+    .optional(),
   stack: z.array(z.string()).default([]),
   impact: z.string().optional(),
   link: z.string().optional(),
