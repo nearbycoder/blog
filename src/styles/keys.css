@@ -1441,6 +1441,19 @@ body:has(.hero) .site-header {
     grid-template-columns: 1fr;
   }
 }
+/* Keep the full-size header buttons within the narrowest game screens. */
+@media (max-width: 360px) {
+  body:has(.game-detail) .header-inner {
+    width: calc(100% - 12px);
+    gap: 4px;
+  }
+  body:has(.game-detail) .header-inner .brand {
+    gap: 4px;
+  }
+  body:has(.game-detail) .header-actions {
+    gap: 0;
+  }
+}
 /* Fifteen keys across stop being pressable, so switch to a phone layout. */
 @media (max-width: 767px) {
   .header-inner {
