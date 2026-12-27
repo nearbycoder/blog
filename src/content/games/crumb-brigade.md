@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/crumb-brigade/play/"
 website: "https://nearbycoder.github.io/crumb-brigade/"
 githubLink: "https://github.com/nearbycoder/crumb-brigade"
+series: "one-more-upgrade"
 featured: false
 accent: "orange"
 draft: false

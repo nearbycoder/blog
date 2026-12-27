@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/thunder-on-a-string/play/"
 website: "https://nearbycoder.github.io/thunder-on-a-string/"
 githubLink: "https://github.com/nearbycoder/thunder-on-a-string"
+series: "one-more-upgrade"
 featured: false
 accent: "blue"
 draft: false

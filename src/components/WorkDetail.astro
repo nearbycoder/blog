@@ -210,7 +210,23 @@ const workJsonLd = {
               </>
             </div>
           )
-        }<div class="article-content"><Content /></div>
+        }<div class="article-content">
+          <Content />
+          {
+            game?.series === "one-more-upgrade" && (
+              <p>
+                There are eight games in the set.{" "}
+                <a href="https://games.nearbycoder.com/one-more-upgrade/"
+                  >Have a go at the rest of One More Upgrade</a
+                >, or{" "}
+                <a
+                  href={`https://games.nearbycoder.com/one-more-upgrade/guide/?game=${entry.id}`}
+                  >look up every upgrade in {entry.data.title}</a
+                >.
+              </p>
+            )
+          }
+        </div>
         {
           entry.data.listen && (
             <section

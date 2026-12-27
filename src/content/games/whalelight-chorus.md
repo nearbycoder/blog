@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/whalelight-chorus/play/"
 website: "https://nearbycoder.github.io/whalelight-chorus/"
 githubLink: "https://github.com/nearbycoder/whalelight-chorus"
+series: "one-more-upgrade"
 featured: false
 accent: "indigo"
 draft: false

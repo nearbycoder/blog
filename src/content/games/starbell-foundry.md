@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/starbell-foundry/play/"
 website: "https://nearbycoder.github.io/starbell-foundry/"
 githubLink: "https://github.com/nearbycoder/starbell-foundry"
+series: "one-more-upgrade"
 featured: false
 accent: "amber"
 draft: false

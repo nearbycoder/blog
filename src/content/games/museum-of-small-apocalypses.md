@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/museum-of-small-apocalypses/play/"
 website: "https://nearbycoder.github.io/museum-of-small-apocalypses/"
 githubLink: "https://github.com/nearbycoder/museum-of-small-apocalypses"
+series: "one-more-upgrade"
 featured: false
 accent: "teal"
 draft: false

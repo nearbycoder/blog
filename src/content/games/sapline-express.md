@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/sapline-express/play/"
 website: "https://nearbycoder.github.io/sapline-express/"
 githubLink: "https://github.com/nearbycoder/sapline-express"
+series: "one-more-upgrade"
 featured: false
 accent: "orange"
 draft: false

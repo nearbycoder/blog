@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Canvas2D", "JavaScript", "Web Audio API", "Game
 link: "https://nearbycoder.github.io/encore-for-one/play/"
 website: "https://nearbycoder.github.io/encore-for-one/"
 githubLink: "https://github.com/nearbycoder/encore-for-one"
+series: "one-more-upgrade"
 featured: false
 accent: "rose"
 draft: false

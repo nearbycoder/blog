@@ -11,6 +11,7 @@ stack: ["Blood", "WebAssembly", "Three.js", "WebGL2", "JavaScript", "Web Audio A
 link: "https://nearbycoder.github.io/carapace-keep/play/"
 website: "https://nearbycoder.github.io/carapace-keep/"
 githubLink: "https://github.com/nearbycoder/carapace-keep"
+series: "one-more-upgrade"
 featured: false
 accent: "blue"
 draft: false
