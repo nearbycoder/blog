@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/nightjar-salvage/"
 githubLink: "https://github.com/nearbycoder/nightjar-salvage"
 featured: false
 accent: "lime"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/nightjar-salvage.webp"
 imageAlt: "A chunky white and orange space tug with two big claws swings a broken rocket engine on a bright green cable. Sparks fly off it. There's an orange planet below and a wrecked space station behind."

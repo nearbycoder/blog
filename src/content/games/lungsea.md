@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/lungsea/"
 githubLink: "https://github.com/nearbycoder/lungsea"
 featured: false
 accent: "cyan"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/lungsea.webp"
 imageAlt: "Lantern, a small round yellow submarine with a turquoise porthole, shines its lamp over a bank of glowing pink anemones. Huge ribs arch overhead in green water, and a little claw hangs from its cable."

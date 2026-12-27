@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/errata-house/"
 githubLink: "https://github.com/nearbycoder/errata-house"
 featured: false
 accent: "orange"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/errata-house.webp"
 imageAlt: "A small black ink blob with big eyes and a long red scarf runs across an open book. A giant red pencil scribbles right behind. There's a spooky house on the hill and letters are flying about."

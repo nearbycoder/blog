@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/the-bellfounders-debt/"
 githubLink: "https://github.com/nearbycoder/the-bellfounders-debt"
 featured: false
 accent: "red"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/the-bellfounders-debt.webp"
 imageAlt: "Iona, a small figure in a torn red cape with a giant tuning fork, faces an enormous bronze giant. The giant wears a bell for a helmet, holds a hammer and has molten metal pouring from its chest."

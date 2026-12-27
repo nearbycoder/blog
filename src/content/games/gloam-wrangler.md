@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/gloam-wrangler/"
 githubLink: "https://github.com/nearbycoder/gloam-wrangler"
 featured: false
 accent: "teal"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/gloam-wrangler.webp"
 imageAlt: "A rider in a red hat and an orange poncho leans off a galloping horse with a glowing turquoise lasso. The loop goes right round a little black buffalo with a star for an eye. There's a line of wagons with their lights on along the hill behind."

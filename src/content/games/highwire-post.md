@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/highwire-post/"
 githubLink: "https://github.com/nearbycoder/highwire-post"
 featured: false
 accent: "sky"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/highwire-post.webp"
 imageAlt: "Pip, a courier in goggles and a long red scarf, swings over misty peaks on a golden strand. Letters flutter out of the satchel."

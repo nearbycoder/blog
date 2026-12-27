@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/the-last-understudy/"
 githubLink: "https://github.com/nearbycoder/the-last-understudy"
 featured: false
 accent: "rose"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/the-last-understudy.webp"
 imageAlt: "Vesper, a thief in a white beaked mask and a red cloak, crouches on a balcony above an opera stage. A see-through blue copy of Vesper pulls a rope by an open vault."

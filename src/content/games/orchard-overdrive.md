@@ -13,6 +13,7 @@ website: "https://nearbycoder.github.io/orchard-overdrive/"
 githubLink: "https://github.com/nearbycoder/orchard-overdrive"
 featured: false
 accent: "amber"
+series: "eight-ways-home"
 draft: false
 image: "/images/games/orchard-overdrive.webp"
 imageAlt: "A big red train races over shiny wet salt, pulling a long row of glass carriages full of orange and pear trees. Two blue balloons sprinkle rain on them. A huge cloud of orange dust is coming up behind."

@@ -226,6 +226,19 @@ const workJsonLd = {
               </p>
             )
           }
+          {
+            game?.series === "eight-ways-home" && (
+              <p>
+                There are eight games on one big map.{" "}
+                <a href={`https://games.nearbycoder.com/eight-ways-home/#${entry.id}`}
+                  >Find {entry.data.title} on the Eight Ways Home map</a
+                >, or{" "}
+                <a href="https://games.nearbycoder.com/eight-ways-home/#tour"
+                  >watch a little film of all eight</a
+                >.
+              </p>
+            )
+          }
         </div>
         {
           entry.data.listen && (
