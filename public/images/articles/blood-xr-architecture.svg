@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="760" viewBox="0 0 840 760" role="img" aria-labelledby="title desc">
+  <title id="title">Blood XR architecture: zero-import WebAssembly across a flat shared-memory ABI</title>
+  <desc id="desc">A world written in Blood compiles together with Blood XR engine packages into a single WebAssembly module with no imports. Each frame, the host writes head, eye, and hand input into flat shared memory, calls bxr_frame, and reads GPU-ready instance buffers, draw calls, events, and environment state directly back out. Today a plain JavaScript host connects that contract to WebXR, WebGL2 or WebGPU, and Web Audio, while an optional local live server adds hot reload and MCP coding agents; a planned native OpenXR host can fill the exact same buffers.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="m0 0 10 5-10 5z" fill="#7d2520"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="m0 0 10 5-10 5z" fill="#616952"/>
+    </marker>
+  </defs>
+  <rect width="840" height="760" rx="16" fill="#f4f0e5"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#243127">
+    <text x="420" y="48" font-size="18" font-weight="700" letter-spacing="3" fill="#7d2520">HOW A BLOOD XR WORLD RUNS</text>
+
+    <!-- Top box: Single .wasm module -->
+    <rect x="48" y="74" width="744" height="214" rx="12" fill="#fffef8" stroke="#b7bdab" stroke-width="2"/>
+    <text x="420" y="108" font-size="25" font-weight="700">One WebAssembly file · zero imports</text>
+    <text x="420" y="134" font-size="16" fill="#616952">Compiled from Blood 0.0.24 via Clang + wasm-ld · from 182 KB (74 KB compressed)</text>
+
+    <rect x="74" y="152" width="320" height="114" rx="8" fill="#fae8e6" stroke="#d5a39e" stroke-width="1.5"/>
+    <text x="234" y="186" font-size="19" font-weight="700" fill="#5e1612">Your world (.blood)</text>
+    <text x="234" y="214" font-size="15" fill="#4f3331">setup() + update(mut g, mut w, f)</text>
+    <text x="234" y="238" font-size="14" fill="#6c4d4a">No globals · state in std.hot handle</text>
+    <text x="234" y="256" font-size="14" fill="#6c4d4a">Zero heap allocations in a warm frame</text>
+
+    <rect x="414" y="152" width="352" height="114" rx="8" fill="#eef2e6" stroke="#b7bdab" stroke-width="1.5"/>
+    <text x="590" y="186" font-size="19" font-weight="700">Engine packages (bxr.*)</text>
+    <text x="590" y="213" font-size="14" fill="#3f4a3c">world · geo · input · interact · phys · fluid</text>
+    <text x="590" y="234" font-size="14" fill="#3f4a3c">anim · play · arms · bricks · model · ui</text>
+    <text x="590" y="255" font-size="14" fill="#616952">live · solid · stage · menu (separate overlay .wasm)</text>
+
+    <!-- ABI bar -->
+    <rect x="48" y="340" width="744" height="118" rx="12" fill="#2b1214" stroke="#7d2520" stroke-width="2"/>
+    <text x="420" y="374" font-size="22" font-weight="700" fill="#fff7f5">Flat Shared-Memory Contract (engine/abi/abi.blood)</text>
+    <text x="420" y="403" font-size="15" fill="#f2d2ce">Host writes input (head, views, hands, intent) → calls bxr_frame()</text>
+    <text x="420" y="427" font-size="15" fill="#f2d2ce">World writes GPU-layout inst, draws, out, events, env directly in place</text>
+    <text x="420" y="447" font-size="13" fill="#cfa29c">Never mentions a browser · host/abi.js is generated straight from abi.blood</text>
+
+    <!-- Arrows between WASM and ABI -->
+    <g fill="none" stroke="#7d2520" stroke-width="2.5">
+      <path d="M270 338v-47" marker-end="url(#arrow)"/>
+      <path d="M570 290v47" marker-end="url(#arrow)"/>
+    </g>
+    <text x="195" y="319" font-size="13" font-weight="700" fill="#7d2520">input + bxr_frame()</text>
+    <text x="665" y="319" font-size="13" font-weight="700" fill="#7d2520">GPU buffers + events</text>
+
+    <!-- Arrows from ABI to Hosts -->
+    <g fill="none" stroke="#616952" stroke-width="2.5">
+      <path d="M270 460v46" marker-end="url(#arrow-muted)"/>
+      <path d="M624 460v46" marker-end="url(#arrow-muted)"/>
+    </g>
+
+    <!-- Bottom left: Web Host -->
+    <rect x="48" y="510" width="444" height="214" rx="12" fill="#fffef8" stroke="#b7bdab" stroke-width="2"/>
+    <text x="270" y="543" font-size="21" font-weight="700">Web Host (today · plain ES modules)</text>
+    <text x="270" y="568" font-size="15" fill="#3f4a3c">&lt;blood-xr src="dist/world.wasm"&gt; · zero dependencies</text>
+    <text x="270" y="596" font-size="14" fill="#616952">WebXR (Quest 3/2, Galaxy XR, XREAL Aura) + Mouse/Touch</text>
+    <text x="270" y="618" font-size="14" fill="#616952">WebGL2 multiview default · WebGPU opt-in · Web Audio</text>
+    <text x="270" y="640" font-size="14" fill="#616952">Worker boot + 1 MB memory transfer for zero-freeze travel</text>
+    <rect x="74" y="658" width="392" height="48" rx="8" fill="#e5edf0" stroke="#a6bec7" stroke-width="1.5"/>
+    <text x="270" y="680" font-size="14" font-weight="700" fill="#243127">Dev-only Live Server (--wifi --agent)</text>
+    <text x="270" y="698" font-size="13" fill="#3f4a3c">Hot-swaps .wasm between frames · MCP tools for local AI agents</text>
+
+    <!-- Bottom right: Planned Native Host -->
+    <rect x="512" y="510" width="280" height="214" rx="12" fill="#ebe6d8" stroke="#b7bdab" stroke-width="2" stroke-dasharray="7 6"/>
+    <text x="652" y="543" font-size="21" font-weight="700" fill="#4f5646">Native Host (planned)</text>
+    <text x="652" y="576" font-size="15" fill="#4f5646">OpenXR · Vulkan · AAudio</text>
+    <text x="652" y="606" font-size="14" fill="#616952">Blood already targets</text>
+    <text x="652" y="626" font-size="14" fill="#616952">android-arm64</text>
+    <text x="652" y="658" font-size="14" fill="#616952">Same world code,</text>
+    <text x="652" y="678" font-size="14" fill="#616952">one APK for Quest &amp;</text>
+    <text x="652" y="698" font-size="14" fill="#616952">Android XR headsets</text>
+  </g>
+</svg>

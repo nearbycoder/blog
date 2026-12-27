@@ -3,11 +3,30 @@ const oilStory = {
   updates: [],
 };
 
+const bloodXrStory = {
+  articles: ["blood-xr-and-the-games-built-with-it"],
+  updates: [],
+};
+
 /** Explicit editorial relationships, independent of fuzzy search or matching titles. */
 export const projectStories: Record<
   string,
   { articles: string[]; updates: string[] }
 > = {
+  "blood-xr": bloodXrStory,
+  "blood-xr-games": bloodXrStory,
+  "forklift-uncertified": bloodXrStory,
+  "surgeon-vr": bloodXrStory,
+  "shrunk-vr": bloodXrStory,
+  "it-department-from-hell": bloodXrStory,
+  veinshot: bloodXrStory,
+  "hold-my-beer": bloodXrStory,
+  "rewind-vr": bloodXrStory,
+  "blood-hunt": bloodXrStory,
+  bloodmart: bloodXrStory,
+  "mechanic-vr": bloodXrStory,
+  "stylist-vr": bloodXrStory,
+  "interior-designer-vr": bloodXrStory,
   oil: oilStory,
   crude: oilStory,
   slick: oilStory,

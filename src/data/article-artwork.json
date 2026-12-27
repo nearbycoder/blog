@@ -154,5 +154,10 @@
     "src": "/images/articles/building-quadrillion-beets-from-a-youtube-playthrough.webp",
     "alt": "The Quadrillion Beets logo, with a B shaped like a beet, over a field of beet leaves at sunrise.",
     "kind": "existing"
+  },
+  "blood-xr-and-the-games-built-with-it": {
+    "src": "/images/articles/blood-xr-and-the-games-built-with-it.webp",
+    "alt": "A 3 by 3 grid showing the Blood XR Atrium hall in the center surrounded by eight Blood XR games: Forklift Uncertified, Veinshot, Hold My Beer, Be Kind Rewind, Blood Hunt, Shrunk VR, Mechanic VR, and Interior Designer VR.",
+    "kind": "existing"
   }
 }
