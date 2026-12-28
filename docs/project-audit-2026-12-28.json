@@ -1,0 +1,55 @@
+{
+  "reviewedOn": "2026-12-28",
+  "account": "https://github.com/nearbycoder",
+  "scope": "Every public repository was compared with the blog and with games.nearbycoder.com. Four games had no page. The Idle Hands games published earlier the same day are not listed again. Dates use GitHub UTC timestamps.",
+  "totalPublicRepositoriesReviewed": 312,
+  "directRepositoryLinks": 255,
+  "publishedPages": {
+    "projects": 118,
+    "games": 138
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/tenfall",
+      "createdAt": "2026-12-28T00:23:50Z",
+      "reviewedCommit": "0ff8d19e3bff7f0b3158679023a751662085f1a3",
+      "release": null,
+      "page": "/games/tenfall/",
+      "action": "added",
+      "notes": "The film and stills use the game's own test robot. Jump heights are medians of 20 scripted jumps on each asteroid."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-web-games",
+      "createdAt": "2026-12-28T01:57:53Z",
+      "reviewedCommit": "4294683b62c540837dfccdf3139e4a43ca2f94c2",
+      "release": null,
+      "page": "/games/blood-web-games/",
+      "action": "added",
+      "notes": "Forty games share one page. After a strike in Pins the next rack starts scattered, so Pins is not featured."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/hemogoblin",
+      "createdAt": "2026-12-28T02:21:58Z",
+      "reviewedCommit": "ec91532cc3dc67e49737c1768cc30583a20eaf9f",
+      "release": null,
+      "page": "/games/hemogoblin/",
+      "action": "added",
+      "notes": "Zit payouts were measured by stepping the game's clock on one staged save. Later stills use staged saves."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/while-youre-up-there",
+      "createdAt": "2026-12-28T04:11:15Z",
+      "reviewedCommit": "0c9c729b6d7526625127cd703f91e2fa072d394c",
+      "release": "v1.0.1",
+      "page": "/games/while-youre-up-there/",
+      "action": "added",
+      "notes": "Most stills are frames of the repository's trailer. Only the start was played by hand in the browser build."
+    }
+  ],
+  "notAdded": [
+    {
+      "repository": "https://github.com/nearbycoder/blood-aura",
+      "reason": "An operating system project for XR glasses, not a game. It has no page yet."
+    }
+  ]
+}
