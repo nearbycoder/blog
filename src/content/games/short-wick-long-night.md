@@ -117,7 +117,7 @@ In the menu you can slow the whole night down, turn off the flashes and the shak
 
 Touch and controllers have only been tested with simulated ones so far. If yours does something odd, [tell me](https://github.com/nearbycoder/short-wick-long-night/issues).
 
-Short Wick, Long Night was built with Claude Code, and it's the sixth game in a set called Idle Hands. The others are [Sweet Tether](/games/sweet-tether/), [Every Color Overboard](/games/every-color-overboard/), [Open Late](/games/open-late/), [No Stuffing Left Behind](/games/no-stuffing-left-behind/) and [Hurry Hard](/games/hurry-hard/). [Blood](https://blood-lang.org/) runs the whole cathedral in WebAssembly. JavaScript draws it, plays it and keeps your save.
+Short Wick, Long Night was built with Claude Code, and it's the sixth of eight games in a set called Idle Hands. The others are [Sweet Tether](/games/sweet-tether/), [Every Color Overboard](/games/every-color-overboard/), [Open Late](/games/open-late/), [No Stuffing Left Behind](/games/no-stuffing-left-behind/), [Hurry Hard](/games/hurry-hard/), [Mind the Varnish](/games/mind-the-varnish/) and [One Small Notch](/games/one-small-notch/). [Blood](https://blood-lang.org/) runs the whole cathedral in WebAssembly. JavaScript draws it, plays it and keeps your save.
 
 OpenAI's and ElevenLabs' audio tools made the music, the voices and the sound effects, and none of the voices copies a real person. The organ that answers each candle is made live in the page. OpenAI's image tools made the window glass and the concept art. The lettering is [Grenze and Grenze Gotisch](https://github.com/Omnibus-Type) by Omnibus-Type.
 

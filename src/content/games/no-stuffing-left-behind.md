@@ -111,7 +111,7 @@ With a mouse or a finger, drag and let go. Right click drops the thread. On a ke
 
 Touch and controllers have only been tested with simulated ones so far. If yours does something odd, [tell me](https://github.com/nearbycoder/no-stuffing-left-behind/issues).
 
-No Stuffing Left Behind was built with Claude Code, and it's the fourth game in a set called Idle Hands. The others are [Sweet Tether](/games/sweet-tether/), [Every Color Overboard](/games/every-color-overboard/) and [Open Late](/games/open-late/). [Blood](https://blood-lang.org/) runs the attic in WebAssembly. The toys and their cloth are made by code too, right down to the seams.
+No Stuffing Left Behind was built with Claude Code, and it's the fourth of eight games in a set called Idle Hands. The others are [Sweet Tether](/games/sweet-tether/), [Every Color Overboard](/games/every-color-overboard/), [Open Late](/games/open-late/), [Hurry Hard](/games/hurry-hard/), [Short Wick, Long Night](/games/short-wick-long-night/), [Mind the Varnish](/games/mind-the-varnish/) and [One Small Notch](/games/one-small-notch/). [Blood](https://blood-lang.org/) runs the attic in WebAssembly. The toys and their cloth are made by code too, right down to the seams.
 
 OpenAI's Sound tool made the music, the sound effects and most of the voices. The General, Gerald and Flutterby are ElevenLabs voices. The concept art came from OpenAI's ImageGen and isn't in the game. It isn't fully voiced: 28 lines have captions and a few notes instead. Corduroy's are plucked on a rubber band and Nell's are played on a muted horn. [They're all listed](https://github.com/nearbycoder/no-stuffing-left-behind/blob/10bbb3a/README.md#not-everything-is-voiced), but that list gives bits of the story away.
 
