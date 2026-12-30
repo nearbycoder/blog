@@ -33,6 +33,8 @@ const canonicalUrl = new URL(currentUrl.pathname, siteUrl).toString();
 const rssUrl = new URL("/rss.xml", siteUrl).toString();
 const ogImageUrl = getImagePath({ url: currentUrl, site: Astro.site });
 const twitterHandle = handle ? `@${handle}` : undefined;
+// Games themselves are never counted, only the pages about them.
+const counted = !/^\/games\/[^/]+\/play\/?$/.test(currentUrl.pathname);
 ---
 
 <!doctype html>
@@ -157,6 +159,15 @@ const twitterHandle = handle ? `@${handle}` : undefined;
     {!desktop && <SiteFooter />}
     {!desktop && <CommandPalette />}
     {!desktop && <KeyboardHelp />}
+    {
+      counted && (
+        <script
+          is:inline
+          referrerpolicy="no-referrer"
+          set:html={`(async u=>{try{await fetch(u,{referrerPolicy:"no-referrer"});await import(u)}catch{}})("https://bloodhog.com/t.js?k=bhp_Q2RWfH3d_P7y6sUSHCp8Q7rOpQ2k4AcOqLsYl7dti0Q")`}
+        />
+      )
+    }
   </body>
 </html>
 
