@@ -163,6 +163,35 @@ test("projects filtering and sorting work interactively", async ({ page }) => {
   await expect(count).toContainText("1 project");
 });
 
+test("bloodhog fits a small phone and its reports follow the theme", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/projects/bloodhog/");
+  const reports = page.locator("article picture img");
+  await expect(reports).toHaveCount(2);
+  for (const theme of ["dark", "light"]) {
+    await page.locator("[data-theme-trigger]").click();
+    await page.locator(`[data-theme-option="${theme}"]`).click();
+    for (const report of await reports.all()) {
+      await report.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          report.evaluate((img: HTMLImageElement) => {
+            if (!img.complete || !img.naturalWidth) return "loading";
+            return img.currentSrc.endsWith("-dark.webp") ? "dark" : "light";
+          }),
+        )
+        .toBe(theme);
+    }
+    const overflow = await page.evaluate(() => {
+      const root = document.documentElement;
+      return root.scrollWidth > root.clientWidth;
+    });
+    expect(overflow).toBe(false);
+  }
+});
+
 test("the Oil filter and article lead to all four builds", async ({ page }) => {
   await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
   const story = "/articles/writing-oil-crude-slick-and-pomodora";

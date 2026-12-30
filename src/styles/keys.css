@@ -1441,16 +1441,16 @@ body:has(.hero) .site-header {
     grid-template-columns: 1fr;
   }
 }
-/* Keep the full-size header buttons within the narrowest game screens. */
+/* Keep the full-size header buttons within the narrowest screens. */
 @media (max-width: 360px) {
-  body:has(.game-detail) .header-inner {
+  .site-header .header-inner {
     width: calc(100% - 12px);
     gap: 4px;
   }
-  body:has(.game-detail) .header-inner .brand {
+  .header-inner .brand {
     gap: 4px;
   }
-  body:has(.game-detail) .header-actions {
+  .header-actions {
     gap: 0;
   }
 }
