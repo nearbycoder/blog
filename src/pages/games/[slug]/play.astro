@@ -1,0 +1,174 @@
+---
+import { getCollection } from "astro:content";
+import BlogLayout from "../../../layouts/BlogLayout.astro";
+
+export async function getStaticPaths() {
+  const worlds = ["aura-pulse", "aura-tabletop"];
+  return (await getCollection("games"))
+    .filter(({ id, data }) => worlds.includes(id) && !data.draft)
+    .map(({ id, data }) => ({ params: { slug: id }, props: { game: data } }));
+}
+const { game } = Astro.props;
+const { slug } = Astro.params;
+const table = slug === "aura-tabletop";
+const notes = `/games/${slug}/`;
+---
+
+<BlogLayout title={`Play ${game.title}`} description={game.summary}>
+  <section class="player" data-world={slug} aria-labelledby="world-name">
+    <a class="nav-link" href={notes}>
+      ← About {game.title}
+    </a>
+    <header>
+      <h1 class="display" id="world-name">
+        {game.title}
+      </h1>
+      <div class="actions">
+        {table ? (
+          <>
+            <button class="btn" data-mode="0" aria-pressed="true" disabled>
+              Chess
+            </button>
+            <button class="btn" data-mode="1" aria-pressed="false" disabled>
+              Checkers
+            </button>
+          </>
+        ) : (
+          <>
+            <span id="flashes">Bright flashes</span>
+            <button
+              class="btn btn-accent"
+              id="toggle"
+              aria-describedby="flashes"
+              disabled
+            >
+              Start
+            </button>
+          </>
+        )}
+        <button class="btn" id="reset" disabled>
+          Restart
+        </button>
+      </div>
+    </header>
+    <div class="stage">
+      <canvas
+        id="world"
+        width="1350"
+        height="900"
+        tabindex="0"
+        aria-label={game.title}
+        aria-describedby="how-to-play"
+        role="application"
+      >
+        This game needs WebGL 2 and WebAssembly.
+      </canvas>
+      <p id="readout" aria-live={table ? "polite" : "off"}>
+        Loading {game.title}…
+      </p>
+    </div>
+    <p id="how-to-play">
+      {table
+        ? "Two players share the board. Cyan moves first. Drag a piece by its base, then release it over a square. Switching games starts a new board."
+        : "Press Start, then tap the coloured circles as the lights arrive. You can also hold and slide from one circle to the next."}
+    </p>
+    <p class="keys">
+      {table
+        ? "On a keyboard, focus the board and move with the arrow keys. Space picks up a piece and puts it down. Escape cancels."
+        : "On a keyboard, use the arrow keys to aim and hold Space to catch. Escape pauses."}
+    </p>
+    <noscript>
+      <p>Turn on JavaScript to play.</p>
+    </noscript>
+    <a class="text-link" href={notes + "#project-demos-heading"}>
+      Watch the captioned gameplay
+    </a>
+  </section>
+  <script is:inline type="module" src="/games/blood-aura/player.js"></script>
+</BlogLayout>
+
+<style>
+  .player {
+    margin: clamp(1.25rem, 4vw, 3rem) auto 0;
+    max-width: 960px;
+  }
+  header,
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  header {
+    justify-content: space-between;
+    margin-block: 0.75rem 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+  }
+  .btn {
+    padding: 0.5rem clamp(0.72rem, 2vw, 1rem);
+  }
+  .btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .stage {
+    background: #090c18;
+    color: #f5f7ff;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 0 var(--edge);
+    margin-bottom: 1.3rem;
+  }
+  canvas {
+    cursor: crosshair;
+    width: 100%;
+    height: min(640px, 100svh - 365px);
+    min-height: min(85vw, 320px);
+    display: block;
+    touch-action: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  [data-world="aura-tabletop"] canvas {
+    cursor: grab;
+  }
+  [data-world="aura-tabletop"] canvas:active {
+    cursor: grabbing;
+  }
+  canvas:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #readout {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #31374b;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    font-weight: 600;
+  }
+  #flashes {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .keys {
+    color: var(--fg-muted);
+    margin-block: 0.45rem 1rem;
+  }
+  @media (max-width: 740px) {
+    canvas {
+      height: min(87vw, 60svh);
+    }
+    .actions {
+      gap: 0.5rem;
+    }
+    .btn {
+      font-size: 0.94rem;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 530px) {
+    canvas {
+      height: 77svh;
+      min-height: 0;
+    }
+  }
+</style>

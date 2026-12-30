@@ -14,6 +14,7 @@ const engines = [
   { label: "All games", value: "" },
   { label: "Unity", value: "unity" },
   { label: "Three.js", value: "three" },
+  { label: "WebGPU", value: "webgpu" },
   { label: "WebGL & Canvas", value: "canvas" },
   { label: "Unreal", value: "unreal" },
   { label: "Rust & Godot", value: "rust-godot" },
@@ -113,7 +114,7 @@ const engines = [
             data-platforms={game.data.platforms.join("|").toLowerCase()}
             data-download={String(Boolean(game.data.download))}
             data-featured={String(Boolean(game.data.featured))}
-            data-search={`${game.data.title} ${game.data.summary} ${game.data.genre} ${game.data.engine} ${game.data.platforms.join(" ")} ${game.data.stack.join(" ")}`.toLowerCase()}
+            data-search={`${game.data.title} ${game.data.summary} ${game.data.genre} ${game.data.engine} ${game.data.platforms.join(" ")} ${game.data.stack.join(" ")} ${game.data.series?.replaceAll("-", " ") ?? ""}`.toLowerCase()}
           >
             <ProjectCard project={game} heading="h2" />
           </div>
@@ -157,7 +158,7 @@ const engines = [
   let currentSort = "newest";
   let inputRaf = 0;
 
-  const validEngines = ["", "unity", "three", "canvas", "unreal", "rust-godot"];
+  const validEngines = buttons.map((button) => button.dataset.engineFilter);
   const validPlatforms = platform.options.map((option) => option.value);
   const validSorts = ["newest", "oldest", "featured", "title", "title-desc"];
 
@@ -180,6 +181,7 @@ const engines = [
     if (!engine) return true;
     if (engine === "unity") return value.includes("unity");
     if (engine === "three") return value.includes("three");
+    if (engine === "webgpu") return value.includes("webgpu");
     if (engine === "canvas") return /webgl|canvas/.test(value);
     if (engine === "unreal") return value.includes("unreal");
     return /rust|godot|macroquad/.test(value);

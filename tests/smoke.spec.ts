@@ -173,7 +173,9 @@ test("the Oil filter and article lead to all four builds", async ({ page }) => {
     ).toBeVisible();
   }
   await page.locator("#project-search").fill("Pomodoro");
-  await expect(page.locator("[data-project]:visible h2")).toHaveText("Pomodora");
+  await expect(page.locator("[data-project]:visible h2")).toHaveText([
+    "Pomodora",
+  ]);
   await page.locator("[data-project]:visible h2 a").click();
   await page.locator(`.story-connections a[href="${story}"]`).click();
   for (const slug of builds) {
@@ -222,6 +224,50 @@ test("mobile filters and Unity search lead to playable, captioned games", async 
   ).toHaveAttribute("src", "/captions/hot-mitts.vtt");
 });
 
+test("a Numbers Go Up article leads back to all eight games", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  await page.goto("/games/one-good-breath/");
+  await page.getByRole("link", { name: "Numbers Go Up", exact: true }).click();
+  await expect(page.locator("#game-search")).toHaveValue("Numbers Go Up");
+  await expect(page.locator("[data-game]:visible")).toHaveCount(8);
+  await expect(
+    page.locator('[data-game]:visible[data-download="true"]'),
+  ).toHaveCount(8);
+  await expect(
+    page.getByRole("link", { name: "Ten Foot Drifts", exact: true }),
+  ).toBeVisible();
+});
+
+test("WebGPU filtering survives reload and Unreal includes download-only games", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  await page.goto("/games/");
+  const filter = page.getByRole("button", { name: "WebGPU", exact: true });
+  await filter.click();
+  await expect(page).toHaveURL(/engine=webgpu/);
+  await page.reload();
+  await expect(filter).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("link", { name: "Sky Relay", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator('[data-game][data-title="Beet 64"]')).toBeHidden();
+  await page.getByRole("button", { name: "Unreal", exact: true }).click();
+  await page.getByRole("link", { name: "Beet 64", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "Play in your browser" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Download", exact: true }),
+  ).toHaveAttribute("href", /github\.com\/nearbycoder\/beet-64\/releases\//);
+  await expect(page.locator('video track[kind="captions"]')).toHaveAttribute(
+    "src",
+    "/captions/beet-64.vtt",
+  );
+});
+
 test("EBBFALL offers a gameplay preview and a playable build", async ({
   page,
 }) => {
@@ -264,5 +310,66 @@ test("desktop search finds game titles, summaries and keywords without the full-
   await search.fill("Bumbershooter umbrellas Unity");
   await expect(
     page.locator("[data-file]:visible .file-copy strong"),
-  ).toHaveText("Bumbershooter");
+  ).toHaveText(["Bumbershooter"]);
+  await search.fill("Numbers Go Up");
+  await expect(
+    page.locator("[data-file]:visible .file-copy strong"),
+  ).toHaveCount(8);
+});
+
+test("Aura Tabletop accepts a keyboard move, switches games and resets", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  await page.goto("/games/aura-tabletop/play/");
+  const status = page.locator("#readout");
+  await expect(status).toContainText("Cyan to move");
+  const board = page.locator("#world");
+  await board.focus();
+  for (const key of ["Space", "ArrowUp", "ArrowUp", "Space"]) {
+    await page.keyboard.press(key);
+  }
+  await expect(status).toContainText("Crimson to move · 1 move");
+  const checkers = page.getByRole("button", { name: "Checkers" });
+  await checkers.click();
+  await expect(checkers).toHaveAttribute("aria-pressed", "true");
+  await expect(status).toContainText("Cyan to move · 0 moves");
+  await board.focus();
+  for (const key of [
+    "ArrowUp",
+    "ArrowLeft",
+    "ArrowLeft",
+    "ArrowLeft",
+    "Space",
+    "ArrowUp",
+    "ArrowLeft",
+    "Space",
+  ]) {
+    await page.keyboard.press(key);
+  }
+  await expect(status).toContainText("Crimson to move · 1 move");
+  await page.getByRole("button", { name: "Restart" }).click();
+  await expect(checkers).toHaveAttribute("aria-pressed", "true");
+  await expect(status).toContainText("Cyan to move · 0 moves");
+});
+
+test("Aura Pulse scores, pauses and resets in the flat player", async ({
+  page,
+}) => {
+  await page.route("https://tic.nrby.xyz/**", (route) => route.abort());
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/games/aura-pulse/play/");
+  const status = page.locator("#readout");
+  await expect(status).toContainText("Wave 1 · 0 points");
+  await page.locator("#toggle").click();
+  await page.keyboard.down("Space");
+  await expect(status).toContainText(/[1-9]\d* points/);
+  await page.keyboard.up("Space");
+  await page.keyboard.press("Escape");
+  await expect(status).toContainText("Paused");
+  await page.locator("#reset").click();
+  await expect(status).toContainText("Wave 1 · 0 points");
+  await expect(page.locator("#toggle")).toHaveText("Start");
+  expect(errors).toEqual([]);
 });

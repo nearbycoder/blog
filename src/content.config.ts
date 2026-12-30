@@ -118,7 +118,9 @@ const games = defineCollection({
     // The game's own marketing site, when it has one apart from `link`.
     website: z.url().optional(),
     // Adds a closing line that links the rest of the set.
-    series: z.enum(["one-more-upgrade", "eight-ways-home"]).optional(),
+    series: z
+      .enum(["one-more-upgrade", "eight-ways-home", "numbers-go-up"])
+      .optional(),
   }),
 });
 

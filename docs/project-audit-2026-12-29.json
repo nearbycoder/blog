@@ -1,0 +1,274 @@
+{
+  "reviewedOn": "2026-12-29",
+  "account": "https://github.com/nearbycoder",
+  "scope": "Compared the account's public repositories with published game and project pages. Added 19 standalone games and two games inside Blood Aura. The two local players use the same WebAssembly files as Blood Aura's published site. Dates come from GitHub in UTC.",
+  "totalPublicRepositoriesReviewed": 329,
+  "directRepositoryLinks": 276,
+  "distinctLinkedRepositories": 274,
+  "publishedPages": {
+    "games": 159,
+    "projects": 118
+  },
+  "entries": [
+    {
+      "repository": "https://github.com/nearbycoder/blood-aura",
+      "createdAt": "2026-12-27T03:50:13Z",
+      "reviewedCommit": "dbf5ca352fb5b36048320a2b5de6fa27547183ca",
+      "release": null,
+      "page": "/games/aura-pulse/",
+      "action": "added",
+      "title": "Aura Pulse",
+      "play": "/games/aura-pulse/play/",
+      "notes": "Blood Aura's reflex game. The blog runs the published WebAssembly with the matching Blood XR WebGL renderer and a silent flat player. Compared three scripted pointers over 15 seconds. The recording follows the incoming lights."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/blood-aura",
+      "createdAt": "2026-12-27T03:50:13Z",
+      "reviewedCommit": "dbf5ca352fb5b36048320a2b5de6fa27547183ca",
+      "release": null,
+      "page": "/games/aura-tabletop/",
+      "action": "added",
+      "title": "Aura Tabletop",
+      "play": "/games/aura-tabletop/play/",
+      "notes": "Blood Aura's two-player chess and checkers board. Tested pointer releases either side of the 68 mm snap distance, the moves in the film and a four-move checkmate. The flat player shares Pulse's renderer. Both recordings use scripted inputs."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/uprift",
+      "createdAt": "2026-12-28T22:48:22Z",
+      "reviewedCommit": "28d8cae426771462659499239070896ddf3a75fb",
+      "release": null,
+      "page": "/games/uprift/",
+      "action": "added",
+      "title": "UPRIFT",
+      "play": "https://nearbycoder.github.io/uprift/play/",
+      "notes": "Measured four jump holds from the same run-up with the movement code. Includes the game's own captioned flight reel."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/sky-relay",
+      "createdAt": "2026-12-28T23:19:59Z",
+      "reviewedCommit": "061463374d79ca3a0c89b9b53c5c963895fb1ba9",
+      "release": null,
+      "page": "/games/sky-relay/",
+      "action": "added",
+      "title": "Sky Relay",
+      "play": "https://nearbycoder.github.io/sky-relay/play/",
+      "notes": "Repeated the opening courier trip three times. Compared a direct jump, the launch pad route and a slower repeat after the faster trip was recorded."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/afterglow-circuit",
+      "createdAt": "2026-12-28T23:50:34Z",
+      "reviewedCommit": "14a8f6510360988d211500d322267dcab2c1b6e8",
+      "release": null,
+      "page": "/games/afterglow-circuit/",
+      "action": "added",
+      "title": "Afterglow Circuit",
+      "play": "https://nearbycoder.github.io/afterglow-circuit/play/",
+      "notes": "Covers the races and the timed delivery in Prism Bay. The browser game is playable directly. The Linux build is available from source."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/beet-64",
+      "createdAt": "2026-12-29T00:14:19Z",
+      "reviewedCommit": "49b2678f904f0eced6f622ea80031200560552d8",
+      "release": "v1.0.0",
+      "page": "/games/beet-64/",
+      "action": "added",
+      "title": "Beet 64",
+      "download": "https://github.com/nearbycoder/beet-64/releases/tag/v1.0.0",
+      "notes": "Windows download only. Tested jumping in the C++ simulation and checked 24 courses across 721 starting ticks each. The footage and captions come from the project. The Windows application was not run."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/sunskim",
+      "createdAt": "2026-12-29T00:59:25Z",
+      "reviewedCommit": "ac649716f1a1bd925a18982a3650d27a66c55468",
+      "release": "v2.0.0",
+      "page": "/games/sunskim/",
+      "action": "added",
+      "title": "SUNSKIM",
+      "play": "https://nearbycoder.github.io/sunskim/play/",
+      "download": "https://nearbycoder.github.io/sunskim/#download",
+      "notes": "Ran four seeded simulation campaigns. Kept the current web and portable editions distinct from the Unreal Windows release and used the site download selector."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/escapement",
+      "createdAt": "2026-12-29T07:28:13Z",
+      "reviewedCommit": "1fc2e7f2f44e80dc3835c756ca83b411d98334ed",
+      "release": null,
+      "page": "/games/escapement/",
+      "action": "added",
+      "title": "Escapement",
+      "play": "https://nearbycoder.github.io/escapement/play/",
+      "notes": "Timed the scripted opening on three maps. The longer estimate comes from the pacing model."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/one-bot-too-many",
+      "createdAt": "2026-12-29T09:05:24Z",
+      "reviewedCommit": "040d494c79d49072f2fc48469ca349bbdec64b39",
+      "release": null,
+      "page": "/games/one-bot-too-many/",
+      "action": "added",
+      "title": "One Bot Too Many",
+      "play": "https://nearbycoder.github.io/one-bot-too-many/play/",
+      "notes": "Captured the browser game at different colony sizes, including staged saves. The article distinguishes individual robots from the larger population count."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/deliver-or-die",
+      "createdAt": "2026-12-29T09:55:50Z",
+      "reviewedCommit": "3c377783f885426cc6f4926caa565ff23ffc8672",
+      "release": "v1.2.0",
+      "page": "/games/deliver-or-die/",
+      "action": "added",
+      "title": "Deliver or Die",
+      "play": "https://nearbycoder.github.io/deliver-or-die/play/",
+      "notes": "Repeated a drop with a soup tin at three heights in the package simulation. The article links to the delivery rules and browser build."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/everything-is-huge",
+      "createdAt": "2026-12-29T10:10:24Z",
+      "reviewedCommit": "df1c88cdc95b2d02b068666ae2c2b592fcbaad05",
+      "release": "v0.3.0",
+      "page": "/games/everything-is-huge/",
+      "action": "added",
+      "title": "Everything Is Huge",
+      "play": "https://nearbycoder.github.io/everything-is-huge/play/",
+      "notes": "Ran 66 simulation tests against the browser build. The article follows a route in the house and links to the game's clock and movement code."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/infinite-dread",
+      "createdAt": "2026-12-29T15:47:55Z",
+      "reviewedCommit": "91ffaf661d7f17d8084d12c1f7e6846acf72cff0",
+      "release": null,
+      "page": "/games/infinite-dread/",
+      "action": "added",
+      "title": "Infinite Dread",
+      "play": "https://nearbycoder.github.io/infinite-dread/play/",
+      "notes": "Recorded the game in the browser. Later views use staged saves to show different stages of the same world."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/the-long-way-round",
+      "createdAt": "2026-12-29T16:11:26Z",
+      "reviewedCommit": "8238300258895c25b18ec4dbf232222c0a358249",
+      "release": "v1.0.1",
+      "page": "/games/the-long-way-round/",
+      "action": "added",
+      "title": "The Long Way Round",
+      "play": "https://nearbycoder.github.io/the-long-way-round/play/",
+      "download": "https://github.com/nearbycoder/the-long-way-round/releases/tag/v1.0.1",
+      "series": "numbers-go-up",
+      "notes": "Explains how the clock rounds a trip and how the journey changes what is waiting at home."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/ten-thousand-starlings",
+      "createdAt": "2026-12-29T16:11:36Z",
+      "reviewedCommit": "7b60c36b8f8f33f54b89fd31859b175f5d8dcedc",
+      "release": "v1.0.1",
+      "page": "/games/ten-thousand-starlings/",
+      "action": "added",
+      "title": "Ten Thousand Starlings",
+      "play": "https://nearbycoder.github.io/ten-thousand-starlings/play/",
+      "download": "https://github.com/nearbycoder/ten-thousand-starlings/releases/tag/v1.0.1",
+      "series": "numbers-go-up",
+      "notes": "Covers the flock, the falcon and how the simulation chooses nearby birds."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/one-good-breath",
+      "createdAt": "2026-12-29T16:13:10Z",
+      "reviewedCommit": "73406110f2401b9c740c7e66a68f194775fa832e",
+      "release": "v1.0.2",
+      "page": "/games/one-good-breath/",
+      "action": "added",
+      "title": "One Good Breath",
+      "play": "https://nearbycoder.github.io/one-good-breath/play/",
+      "download": "https://github.com/nearbycoder/one-good-breath/releases/tag/v1.0.2",
+      "series": "numbers-go-up",
+      "notes": "Traces the turning pipe, the shape of the glass and the first orders through Unity source and game footage."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/new-land-smell",
+      "createdAt": "2026-12-29T16:13:27Z",
+      "reviewedCommit": "5d93e645d301e9e887db78b8e4a112ff9bd94ec5",
+      "release": "v1.0.1",
+      "page": "/games/new-land-smell/",
+      "action": "added",
+      "title": "New Land Smell",
+      "play": "https://nearbycoder.github.io/new-land-smell/play/",
+      "download": "https://github.com/nearbycoder/new-land-smell/releases/tag/v1.0.1",
+      "series": "numbers-go-up",
+      "notes": "Explains how the Unity simulation decides that a stretch of coast is a bay. Includes the project's English caption track."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/ten-foot-drifts",
+      "createdAt": "2026-12-29T16:19:09Z",
+      "reviewedCommit": "e74e2eaf5d6ffe95090dec9617db6ce53a4c6cb2",
+      "release": "v1.0.1",
+      "page": "/games/ten-foot-drifts/",
+      "action": "added",
+      "title": "Ten Foot Drifts",
+      "play": "https://nearbycoder.github.io/ten-foot-drifts/play/",
+      "download": "https://github.com/nearbycoder/ten-foot-drifts/releases/tag/v1.0.1",
+      "series": "numbers-go-up",
+      "notes": "Follows the first upgrades and the snowplough routes. The comparison between drivers is based on the project's balance runs."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/bail-out-the-sea",
+      "createdAt": "2026-12-29T16:20:42Z",
+      "reviewedCommit": "e02e445b069157c66bce0ed0e5bc67530a5e6cfc",
+      "release": "v1.0.1",
+      "page": "/games/bail-out-the-sea/",
+      "action": "added",
+      "title": "Bail Out the Sea",
+      "play": "https://nearbycoder.github.io/bail-out-the-sea/play/",
+      "download": "https://github.com/nearbycoder/bail-out-the-sea/releases/tag/v1.0.1",
+      "series": "numbers-go-up",
+      "notes": "The depth and route comparison uses the game's balance notes. The timings describe its simulated players."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/bigger-than-the-barn",
+      "createdAt": "2026-12-29T16:47:35Z",
+      "reviewedCommit": "e0196ada78d7f556d098813d25c6cccf8ee7af5f",
+      "release": "v1.0.1",
+      "page": "/games/bigger-than-the-barn/",
+      "action": "added",
+      "title": "Bigger Than the Barn",
+      "play": "https://nearbycoder.github.io/bigger-than-the-barn/play/",
+      "download": "https://github.com/nearbycoder/bigger-than-the-barn/releases/tag/v1.0.1",
+      "series": "numbers-go-up",
+      "notes": "Traces the first spoon, the shelf it belongs to and the dragon's growth using the Unity content and simulation code."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/down-by-friday",
+      "createdAt": "2026-12-29T17:12:53Z",
+      "reviewedCommit": "c98923d210486ea88138c6ad8bfdcbc38abba940",
+      "release": "v1.0.2",
+      "page": "/games/down-by-friday/",
+      "action": "added",
+      "title": "Down by Friday",
+      "play": "https://nearbycoder.github.io/down-by-friday/play/",
+      "download": "https://github.com/nearbycoder/down-by-friday/releases/tag/v1.0.2",
+      "series": "numbers-go-up",
+      "notes": "Uses the demolition rules and the first shift to explain what happens after a strike and how the Friday deadline works."
+    },
+    {
+      "repository": "https://github.com/nearbycoder/last-warning",
+      "createdAt": "2026-12-29T18:28:59Z",
+      "reviewedCommit": "9ce11c8c3befdf7ea7c61a94e4ee9d0e234afc2e",
+      "release": null,
+      "page": "/games/last-warning/",
+      "action": "added",
+      "title": "Last Warning",
+      "play": "https://nearbycoder.github.io/last-warning/play/",
+      "notes": "Covers the playable opening at the Velvet Room and links to the code that chooses what Vale does with an empty gun."
+    }
+  ],
+  "notAdded": [
+    {
+      "repository": "https://github.com/nearbycoder/numbers-go-up",
+      "reviewedCommit": "eafb44a735569a405df06143e328e88050f52de9",
+      "reason": "The collection website links to eight Unity games. All eight have their own articles and link back to the collection.",
+      "filter": "/games/?q=Numbers+Go+Up"
+    },
+    {
+      "repository": "https://github.com/nearbycoder/wickreef",
+      "reason": "The public repository has a description but no commits, branches or build. The GitHub Pages URL returned 404 at review time."
+    }
+  ]
+}

@@ -2096,13 +2096,13 @@
   box-shadow: inset 2px 0 var(--desk-accent);
   color: var(--desk-accent);
 }
-.file-icon-projects {
+[data-file-folder="projects"] .file-icon {
   color: var(--desk-icon-projects);
 }
-.file-icon-lab {
+[data-file-folder="lab"] .file-icon {
   color: var(--desk-icon-lab);
 }
-.file-icon-pages {
+[data-file-folder="pages"] .file-icon {
   color: var(--desk-icon-pages);
 }
 .desktop-snap-preview {

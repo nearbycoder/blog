@@ -74,7 +74,8 @@ const cardPath = (/** @type {string} */ pathname) =>
 
 /** The parts of a card that aren't its words. The build caches cards by this. */
 export function cardArt(/** @type {string} */ pathname) {
-  const path = cardPath(pathname);
+  // A playable view shares its game’s cover and keeps its own page title.
+  const path = cardPath(pathname).replace(/^(\/games\/[^/]+)\/play\/?$/, "$1/");
   if (path === "/") return { kind: "board", srcs: [], colors: [] };
   const list = path.match(/^\/(games|projects)\/$/)?.[1];
   if (list) {

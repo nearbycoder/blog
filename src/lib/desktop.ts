@@ -94,6 +94,7 @@ export async function getDesktopFiles() {
           entry.data.engine,
           ...entry.data.platforms,
           ...entry.data.stack,
+          ...(entry.data.series ? [entry.data.series.replaceAll("-", " ")] : []),
         ].join(" "),
       })),
     ...layoff

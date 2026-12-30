@@ -335,16 +335,13 @@ const folderFor = (id: string) =>
                       data-desktop-file
                       data-file-title={file.title}
                     >
-                      <span
-                        class:list={["file-icon", `file-icon-${file.folder}`]}
-                      >
-                        <DesktopIcon name={folderFor(file.folder).icon} />
-                      </span>
+                      <DesktopIcon
+                        class="file-icon"
+                        name={folderFor(file.folder).icon}
+                      />
                       <span class="file-copy">
-                        <>
-                          <strong>{file.title}</strong>
-                          <span>{file.description}</span>
-                        </>
+                        <strong>{file.title}</strong>
+                        <span>{file.description}</span>
                       </span>
                       <span class="file-kind">{file.kind}</span>
                       <span class="file-date">{file.detail || "—"}</span>

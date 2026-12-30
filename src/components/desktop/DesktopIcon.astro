@@ -2,10 +2,11 @@
 import type { DesktopIconName } from "../../lib/desktop-icon-symbols";
 interface Props {
   name: DesktopIconName;
+  class?: string;
 }
-const { name } = Astro.props;
+const { name, class: className } = Astro.props;
 ---
 
-<span class="desktop-icon" aria-hidden="true"
+<span class:list={["desktop-icon", className]} aria-hidden="true"
   ><svg viewBox="0 0 24 24"><use href={`#desk-icon-${name}`}></use></svg></span
 >

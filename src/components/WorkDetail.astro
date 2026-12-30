@@ -239,6 +239,17 @@ const workJsonLd = {
               </p>
             )
           }
+          {
+            game?.series === "numbers-go-up" && (
+              <p>
+                {entry.data.title} is one of eight games in{" "}
+                <a href="/games/?q=Numbers+Go+Up">Numbers Go Up</a>. The{" "}
+                <a href={`https://nearbycoder.github.io/numbers-go-up/#${entry.id}`}
+                  >collection site</a
+                > has the downloads and a look at how the games were drawn.
+              </p>
+            )
+          }
         </div>
         {
           entry.data.listen && (
