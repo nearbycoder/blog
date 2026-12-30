@@ -25,7 +25,7 @@ function served(path: string) {
 
 // Tests are not visitors, and must not wait for the counter either.
 test.beforeEach(async ({ page }) => {
-  await page.route("https://bloodhog.com/**", (route) => route.abort());
+  await page.route("https://app.bloodhog.com/**", (route) => route.abort());
 });
 
 test("every page has one heading, a social card, and local links that resolve", () => {
